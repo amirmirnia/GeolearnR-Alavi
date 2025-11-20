@@ -1,0 +1,79 @@
+﻿@inject Core.TMU.Service.ITMUService.INews news
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+@{
+    List<Data.TMU.Model.News.ListNewsViewModel> _news = new List<Data.TMU.Model.News.ListNewsViewModel>()
+    {
+      news.GetAllNews(1, null, null, 6, false,null,false),
+      news.GetAllNews(1, null, null, 6, false, null, true)
+    };
+
+}
+<div class="titel">
+    <h2 class="titelcourse">
+        مقالات  GeoLearnR
+    </h2>
+    <div class="tabtitel">
+        @{
+            int i = 1;
+            foreach (var item in nametab)
+            {
+                int counter = i;
+                <button class=@((isnavtrueidnews==counter)?"active":"") value="@i" @onclick=@(e => SetActivenav(counter))>@item</button>
+                i++;
+            }
+        }
+    </div>
+</div>
+@{
+
+    foreach (var itemT in _news)
+    {
+        <div class=@((isnavtrueidnews==countnavnews)?"card2-course Active-card-course":"card2-course NoActive-card-course")>
+            @{
+                countnavnews++;
+                foreach (var item in itemT.ListNews)
+                {
+
+                    <a href="/N/@item.ShortKey" title="@item.TitelNews">
+                        <div class="card2">
+                            <img  src=@((item.image!=null)?"/Img/News/thum/"+item.image:"/Img/default.jpg") alt="@item.TitelNews" title="@item.TitelNews">
+                            <div class="body">
+                                <h2>@item.TitelNews</h2>
+                                <p>
+                                    @item.DESeo
+                                </p>
+                                <div class="view">
+                                    <i class="fa fa-eye"></i><span id="View">@item.CountView</span>
+                                    <a href="/MoreNews?author=@item.author">
+                                       <i class="fa fa-user-o"></i><span id="author">@(_user.FindUser(item.author).FullName)</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                }
+            }
+        </div>
+    }
+}
+@code {
+    int isnavtrueidnews = 1;
+    int countnavnews = 1;
+    [Parameter]
+    public List<string> nametab { get; set; }
+    // [Parameter]
+    // public List<Data.TMU.Model.News.ListNewsViewModel> _news { get; set; }
+    public void SetActivenav(int id)
+    {
+        isnavtrueidnews = id;
+        countnavnews = 1;
+    }
+    protected override Task OnInitializedAsync()
+    {
+        countnavnews = 1;
+        return base.OnInitializedAsync();
+
+    }
+
+}

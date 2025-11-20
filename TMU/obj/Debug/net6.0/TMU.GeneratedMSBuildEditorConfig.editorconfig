@@ -1,0 +1,521 @@
+is_global = true
+build_property.TargetFramework = net6.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = TMU
+build_property.RootNamespace = TMU
+build_property.ProjectDir = D:\Amir\Project\Run\GeoLearnR\TMU\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 6.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = true
+build_property.MSBuildProjectDirectory = D:\Amir\Project\Run\GeoLearnR\TMU
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 6.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/Alert/ShowAlert.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XEFsZXJ0XFNob3dBbGVydC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/CopyLink/Copylink.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XENvcHlMaW5rXENvcHlsaW5rLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/R.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/Share/CourseRow.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFNoYXJlXENvdXJzZVJvdy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/Share/Responsiv.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFNoYXJlXFJlc3BvbnNpdi5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/Share/Slider.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFNoYXJlXFNsaWRlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/Share/TabNavigationCourse.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFNoYXJlXFRhYk5hdmlnYXRpb25Db3Vyc2UucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/Share/TabNavigationnews.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFNoYXJlXFRhYk5hdmlnYXRpb25uZXdzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/Share/Timer.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFNoYXJlXFRpbWVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/Share/VideoCourse.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFNoYXJlXFZpZGVvQ291cnNlLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/Share/Viewnews.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFNoYXJlXFZpZXduZXdzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Component/ShortLink.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50XFNob3J0TGluay5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Pages/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Account/Confirm.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxDb25maXJtLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/A.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/AllCourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBbGxDb3Vyc2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/contactus.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxjb250YWN0dXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/Course.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDb3Vyc2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxFcnJvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/FileDownload.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxGaWxlRG93bmxvYWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/MoreFileDownload.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxNb3JlRmlsZURvd25sb2FkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/MoreNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxNb3JlTmV3cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/News.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxOZXdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/Page.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/showcomment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxzaG93Y29tbWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/showcommentNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxzaG93Y29tbWVudE5ld3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/sitemap.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxzaXRlbWFwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/sitemapcourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxzaXRlbWFwY291cnNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Home/sitemapnews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxzaXRlbWFwbmV3cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/AccesslevelUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQWNjZXNzbGV2ZWxVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/AddMenu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQWRkTWVudS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/AddmonyWalletAdmin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQWRkbW9ueVdhbGxldEFkbWluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/AnswercommentCourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQW5zd2VyY29tbWVudENvdXJzZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/AnswercommentNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQW5zd2VyY29tbWVudE5ld3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Cart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ2FydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Chat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ2hhdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/CommentCourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ29tbWVudENvdXJzZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/CommentNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ29tbWVudE5ld3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Creatbaner.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ3JlYXRiYW5lci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/creatcourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcY3JlYXRjb3Vyc2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/creatDiscount.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcY3JlYXREaXNjb3VudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/creatFileDownload.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcY3JlYXRGaWxlRG93bmxvYWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/CreatImageNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ3JlYXRJbWFnZU5ld3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/CreatImagePage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ3JlYXRJbWFnZVBhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/CreatImageServer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ3JlYXRJbWFnZVNlcnZlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/CreatNav.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ3JlYXROYXYuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/CreatNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ3JlYXROZXdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/CreatPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ3JlYXRQYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/CreatSlider.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcQ3JlYXRTbGlkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/creatVideocourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcY3JlYXRWaWRlb2NvdXJzZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/DetailImageNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcRGV0YWlsSW1hZ2VOZXdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/DetailImagePage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcRGV0YWlsSW1hZ2VQYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/EditeUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcRWRpdGVVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Factor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcRmFjdG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/InsertImagePage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcSW5zZXJ0SW1hZ2VQYWdlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/listbaner.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcbGlzdGJhbmVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Listcourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdGNvdXJzZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListcoursUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdGNvdXJzVXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListDisCount.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdERpc0NvdW50LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListFileDownload.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdEZpbGVEb3dubG9hZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListFileDownloadUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdEZpbGVEb3dubG9hZFVzZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListImageServer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdEltYWdlU2VydmVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListMenu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdE1lbnUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListNavbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdE5hdmJhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdE5ld3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdFBhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListSlider.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdFNsaWRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdFVzZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ListVideocourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcTGlzdFZpZGVvY291cnNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/PaymentFactor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcUGF5bWVudEZhY3Rvci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Permision.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcUGVybWlzaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/profilesettings.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxccHJvZmlsZXNldHRpbmdzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/registerUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxccmVnaXN0ZXJVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcUmVzZXRQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Resetpassworduser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcUmVzZXRwYXNzd29yZHVzZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/ShowImagePage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcU2hvd0ltYWdlUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Updatebaner.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlYmFuZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Updatecourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlY291cnNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/UpdateDiscount.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlRGlzY291bnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/UpdateFileDownload.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlRmlsZURvd25sb2FkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/UpdateMenu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlTWVudS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/UpdateNavbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlTmF2YmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/UpdateNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlTmV3cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/UpdatePage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/UpdateSlider.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlU2xpZGVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/UpdateVideocourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcVXBkYXRlVmlkZW9jb3Vyc2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Panel/Wallet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFuZWxcV2FsbGV0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Payment/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Payment/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/Components/AdvertisingFirst/AdvertisingFirst.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcQWR2ZXJ0aXNpbmdGaXJzdFxBZHZlcnRpc2luZ0ZpcnN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/Components/FavariteCourse/FavariteCourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcRmF2YXJpdGVDb3Vyc2VcRmF2YXJpdGVDb3Vyc2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/Components/LastCourse/LastCourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTGFzdENvdXJzZVxMYXN0Q291cnNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/Components/LastNews/LastNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTGFzdE5ld3NcTGFzdE5ld3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/Components/LinkCourse/LinkCourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTGlua0NvdXJzZVxMaW5rQ291cnNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/Components/LinkNews/LinkNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcTGlua05ld3NcTGlua05ld3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/panelPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHBhbmVsUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/ResponsivelPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXFJlc3BvbnNpdmVsUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_ActiveEmail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BY3RpdmVFbWFpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_Advertising.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZHZlcnRpc2luZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_contact-UsEmail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9jb250YWN0LVVzRW1haWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_DNTCaptcha.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9ETlRDYXB0Y2hhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_EmailNews.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9FbWFpbE5ld3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_FooterLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Gb290ZXJMYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_HomeLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ib21lTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_HomeScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ib21lU2NyaXB0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_HomeStyle.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ib21lU3R5bGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_NavbarHome.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9OYXZiYXJIb21lLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_UpdateCourse.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9VcGRhdGVDb3Vyc2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Verifypage/btnVerification_Click.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVyaWZ5cGFnZVxidG5WZXJpZmljYXRpb25fQ2xpY2suY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/Verifypage/Verify.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVyaWZ5cGFnZVxWZXJpZnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Amir/Project/Run/GeoLearnR/TMU/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

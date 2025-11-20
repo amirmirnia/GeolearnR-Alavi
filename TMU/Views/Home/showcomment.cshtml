@@ -1,0 +1,84 @@
+﻿@model Tuple<List<Data.TMU.Model.Course.CourseComment>, int, int>
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.ICourse _Course
+
+
+@{
+    Layout = null;
+}
+
+@{
+    foreach (var item in Model.Item1)
+    {
+        if (item.IsAllow == false && item.User.IdCode == User.Identity.Name)
+        {
+            <div class="CDetail">
+                <div id="User">
+                    <img src=@((_user.FindUser(item.User.IdCode).UserAvatar!=null)?"/Img/Userprofile/"+@_user.FindUser(item.User.IdCode).UserAvatar:"/Img/Userprofile/DefultAvatar.jpg") alt="@_user.FindUser(item.User.IdCode).FullName">
+                    <span>@item.User.FullName</span>
+                    <span class="spanalert-red">تا تایید ادمین پیام نمایش داده نخواهد شد</span>
+                </div>
+                <p>
+                    @Html.Raw(item.comment)
+                </p>
+                <span>@item.Date.ToPeString("dddd, dd, MMMM,yyyy")</span>
+            </div>
+        }
+        if (item.IsAllow == true)
+        {
+            <div class="CDetail">
+                <div id="User">
+                    <img src=@((_user.FindUser(item.User.IdCode).UserAvatar!=null)?"/Img/Userprofile/"+@_user.FindUser(item.User.IdCode).UserAvatar:"/Img/Userprofile/DefultAvatar.jpg") alt="@_user.FindUser(item.User.IdCode).FullName">
+                    <span>@item.User.FullName</span>
+                </div>
+                <p>
+                    @Html.Raw(item.comment)
+                </p>
+                <span>@item.Date.ToPeString("dddd, dd, MMMM,yyyy")</span>
+            </div>
+        }
+
+        @if (_Course.IsSubcomment(item.Id))
+        {
+            var getpaarentcourse = _Course.GetParentCourseComment(item.Id);
+            foreach (var item2 in getpaarentcourse)
+            {
+                <div class="CDetailanswer">
+                    <div id="User">
+                        <img src=@((_user.FindUser(item2.User.IdCode).UserAvatar!=null)?"/Img/Userprofile/"+@_user.FindUser(item2.User.IdCode).UserAvatar:"/Img/Userprofile/DefultAvatar.jpg") alt="@_user.FindUser(item2.User.IdCode).FullName">
+                        <span>@item2.User.FullName</span>
+                    </div>
+                    <p>
+                        @Html.Raw(item2.comment)
+                    </p>
+                    <span>@item2.Date.ToPeString("dddd, dd, MMMM,yyyy")</span>
+                </div>
+            }
+        }
+    }
+}
+
+<nav aria-label="Table Paging" class="my-3">
+    <ul class="pagination justify-content-end mb-0">
+        @{
+
+            int Activeid = 1;
+            <li class="page-item"><a class="page-link" onclick="countpagePrev(@Activeid)">قبلی</a></li>
+            for (int i = 1; i <= Model.Item2; i++)
+            {
+                <li class=@(Model.Item3==i?"page-item-active" :"page-item")><a class="page-link" onclick="countpage(@i)">@i</a></li>
+
+                if (Model.Item3 == i)
+                {
+                    Activeid = i;
+                }
+
+            }
+            <li class="page-item"><a class="page-link" onclick="countpageNext(@Activeid,@Model.Item2)">بعدی</a></li>
+
+        }
+    </ul>
+</nav>
+
+
+

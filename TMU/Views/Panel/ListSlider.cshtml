@@ -1,0 +1,159 @@
+﻿@model Data.TMU.Model.Slider.ListSliderViewModel
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+@using Core.TMU.Convertor
+@{
+    ViewData["Title"] = "لیست اسلایدر";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+
+@{
+    if (ViewBag.Notification != "")
+    {
+        @(await Html.RenderComponentAsync<TMU.Component.Alert.ShowAlert>(RenderMode.ServerPrerendered, new { textError = ViewBag.Notification }))
+
+    }
+}
+<main class="ContentPanel">
+
+    <partial name="panelPartial" />
+    @{
+        if (Model.CountPage > 0)
+        {
+            <div class="mainPanel">
+                <div class="IconPanel">
+                    <a href="/panel/CreatSlider" type="button" class="IC1"><span class="fe fe-filter fe-12 mr-2"></span>ایجاد اسلایدر</a>
+                </div>
+                <div class="IconPanel">
+                    <div class="form-row-search">
+                        <form asp-action="ListSlider" method="get" id="form">
+
+                            <input type="hidden" id="pageid" name="pageid" value="1" />
+                            <div class="form-row-search">
+                                <label>عنوان</label>
+                                <input type="text" class="form-control" id="inputAddress" name="filtertitel" value="@ViewBag.filtertitel" placeholder="عنوان اسلایدر را وارد کنید">
+
+                                <button type="submit" class="btnblue">جستجو</button>
+
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+                <div class="contentfull">
+                    <header>
+                        <h2>اسلایدر</h2>
+                    </header>
+
+                    <div class="linner">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>عکس</th>
+                                    <th>عنوان</th>
+                                    <th>تارخ ثبت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <form asp-action="" method="post">
+                            <tbody>
+                                    @{
+                                        foreach (var item in Model.ListSlider)
+                                        {
+                                        <tr>
+
+                                            <td>
+                                                <div class="avatarwhitoutborder-m">
+                                                    <img src="/Img/Slider/thum/@item.FileName" alt="@item.NameSlider">
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted"><strong>@item.NameSlider</strong></p>
+                                            </td>
+
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.DetaSlider.ToPeString("dddd, dd, MMMM,yyyy")</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td>
+
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <a class="dropdown-item-blue" href="/panel/UpdateSlider?id=@item.Id">ویرایش اسلایدر</a>
+                                                    <a class="dropdown-item-red" href="" onclick="confirmAction(@item.Id)">حذف اسلایدر</a>
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        }
+                                    }
+
+
+
+                            </tbody>
+                            </form>
+
+
+                        </table>
+                    </div>
+                    @{
+                        if (Model.CountPage > 0)
+                        {
+                            <nav aria-label="Table Paging" class="my-3">
+                                <ul class="pagination justify-content-end mb-0">
+                                    @{
+
+                                        int Activeid = 1;
+                                        <a class="page-link" onclick="countpagePrev(@Activeid)">
+                                        <li class="page-item">قبلی</li></a>
+
+                                        for (int i = 1; i <= Model.CountPage; i++)
+                                        {
+                                            <a class="page-link" onclick="countpage(@i)">
+                                            <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                                            if (Model.IdPage == i)
+                                            {
+                                                Activeid = i;
+                                            }
+
+                                        }
+                                        <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                                        <li class="page-item">بعدی</li></a>
+
+                                    }
+                                </ul>
+                            </nav>
+                        }
+                    }
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="error-msg-box">
+                <p>@_user.FindUser(User.Identity.Name).FullName عزیز اسلایدری در حال حاضر ثبت نشده است.</p>
+
+            </div>
+        }
+    }
+
+
+
+</main>
+
+
+<script src="~/js/Home/NumberpagePanel.js"></script>
+<script>
+    function confirmAction(id) {
+           let confirmAction = confirm("آیا از حذف اطمینان دارید");
+           if (confirmAction) {
+             window.open("/panel/DeleteSlider/"+id);
+           } else {
+             alert("حذف لغو شد");
+           }
+         }
+</script>
+

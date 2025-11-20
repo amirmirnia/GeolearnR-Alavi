@@ -1,0 +1,248 @@
+﻿@model Data.TMU.Model.Wallet.ChargeWalletViewMode
+@inject Core.TMU.Service.ITMUService.IUser _user
+@{
+    ViewData["Title"] = "کیف پول";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+    var wlallet = ViewBag.wallet as Tuple<List<Data.TMU.Model.Wallet.Wallet>, int, int>
+        ;
+
+
+}
+
+<main class="ContentPanel">
+
+    <partial name="panelPartial" />
+    <div class="mainPanel">
+        <form asp-action="Wallet" method="get" id="form">
+            <input type="hidden" id="pageid" name="pageid" value="1" />
+        </form>
+        <div class="contentfull">
+            <header>
+                <h2>شارژحساب</h2>
+                <p>@ViewBag.Error</p>
+            </header>
+            <div class="linner">
+                <form asp-action="ChargeWallet" id="Wallet" method="post">
+
+                    <label>مبلغ شارژ(تومان)</label>
+                    <input asp-for="Amount" type="number" class="form-control" id="yourTextBox">
+                    @Html.ValidationMessageFor(tuple => tuple.Amount)
+
+
+                    <button disabled type="submit" id="yourButton" class="btn btnGreen">شارژ کیف پول</button>
+                    <span id="notiSpan1">حداقل مبلغ شارژ 5,000 تومان می باشد</span>
+                </form>
+            </div>
+
+        </div>
+
+        @{
+
+            @if (wlallet != null)
+            {
+                <div class="contentfull">
+                    <header>
+                        <h2>تراکنش های انجام شده</h2>
+                    </header>
+                    <div class="linner">
+
+                        <div class="cardpanel">
+                            <div>
+                                <table>
+                                    <tr>
+                                        <th>ردیف</th>
+                                        <th>مبلغ</th>
+                                        <th>تاریخ</th>
+                                        <th>انجام</th>
+                                        <th>نوع تراکنش</th>
+                                        <th>شماره مرجع</th>
+                                        <th>شماره پیگیری</th>
+                                        <th>کد برگشتی</th>
+                                        <th>شرح</th>
+                                        
+
+                                    </tr>
+
+
+                                    @{
+                                        int row = 0;
+                                        foreach (var item in wlallet.Item1)
+                                        {
+                                            row++;
+                                            <tr>
+                                                <td>
+                                                    @row
+                                                </td>
+
+                                                <td>@item.Amount.ToString("#,0 تومان")</td>
+                                                <td class="text-muted">@item.DetaTime.ToPeString("dddd, dd, MMMM,yyyy")</td>
+
+                                                @{
+                                                    if (item.IsPay == true)
+                                                    {
+                                                        <td class="success">
+                                                            <p>موفق</p>
+                                                        </td>
+                                                    }
+                                                    if (item.IsPay == false)
+                                                    {
+                                                        <td class="Unsuccess">
+                                                            <p>نا موفق</p>
+                                                        </td>
+                                                    }
+                                                }
+
+
+                                                <td>
+                                                    @{
+                                                        if (item.TypeId == 1)
+                                                        {
+                                                            <p>واریز</p>
+                                                        }
+                                                        if (item.TypeId == 2)
+                                                        {
+                                                            <p>برداشت</p>
+                                                        }
+                                                    }
+                                                </td>
+
+                                                @{
+                                                    if (item.retrievalReferenceNumber != "")
+                                                    {
+                                                        <td>
+
+                                                            @item.retrievalReferenceNumber
+                                                        </td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>
+                                                            -
+                                                        </td>
+                                                    }
+
+
+                                                }
+                                                @{
+                                                    if (item.systemTraceAuditNumber != "")
+                                                    {
+                                                        <td>
+                                                            @item.systemTraceAuditNumber
+                                                        </td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>
+                                                            -
+                                                        </td>
+                                                    }
+
+
+                                                }
+                                                @{
+                                                    if (item.responseCode != "")
+                                                    {
+                                                        <td>
+                                                            @_user.GetresponsefrombankIrankish(item.responseCode).Result.Item2
+
+                                                        </td>
+                                                    }
+                                                    else
+                                                    {
+                                                        <td>
+                                                            -
+                                                        </td>
+                                                    }
+
+
+                                                }
+
+                                                <td>
+                                                    @item.Description
+                                                </td>
+
+                                                @*<td>
+                                                    <a href="/panel/Factor/@item.walletid">فاکتور</a>
+
+                                                </td>*@
+
+                                            </tr>
+
+                                        }
+                                    }
+                                </table>
+                            </div>
+
+                        </div>
+
+
+                        @{
+                            if (wlallet.Item2 > 0)
+                            {
+                                <nav aria-label="Table Paging" class="my-3">
+                                    <ul class="pagination justify-content-end mb-0">
+                                        @{
+
+                                            int Activeid = 1;
+                                            <a class="page-link" onclick="countpagePrev(@Activeid)">
+                                            <li class="page-item">قبلی</li></a>
+
+                                            for (int i = 1; i <= wlallet.Item2; i++)
+                                            {
+                                                <a class="page-link" onclick="countpage(@i)">
+                                                <li class=@(wlallet.Item3==i?"page-item-active" :"page-item")>@i</li></a>
+                                                if (wlallet.Item2 == i)
+                                                {
+                                                    Activeid = i;
+                                                }
+
+                                            }
+                                            <a class="page-link" onclick="countpageNext(@Activeid,@wlallet.Item2)">
+                                            <li class="page-item">بعدی</li></a>
+
+                                        }
+                                    </ul>
+                                </nav>
+                            }
+                        }
+
+                    </div>
+
+                </div>
+
+            }
+        }
+    </div>
+
+    <script src="~/js/Home/NumberpagePanel.js"></script>
+    <script>
+        const inputBox = document.getElementById("yourTextBox");
+        const button = document.getElementById("yourButton");
+
+        inputBox.addEventListener("input", () => {
+          if (inputBox.value > 5000) {
+            button.disabled = false;
+          } else {
+            button.disabled = true;
+          }
+        });
+
+    </script>
+
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

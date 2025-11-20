@@ -1,0 +1,86 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser _user
+<a id="chatshowicon">
+    <div class="divchat">
+        <i class="fa fa-headphones" aria-hidden="true"></i>
+    </div>
+</a>
+<div class="chatroom" id="chatshow" style="display: none;">
+    <div class="chat">
+        <div class="chattop" id="chattop">
+            <div>
+                @*                 <img src="~/Img/Userprofile/DefultAvatar.jpg" alt="" srcset="">
+                *@               @*  @{
+                if (User.Identity.IsAuthenticated)
+                {
+                <p id="nameuser">لطفا مشخصات خود را وارد نمایید</p>
+
+                }
+                else
+                {
+                *@
+                <p id="nameuser">
+                    پاسخگوی سوالات شما هستیم
+                </p>
+
+                @* } *@
+                @* } *@
+            </div>
+            <div class="close" id="close">
+                <i class="fa fa-times" aria-hidden="true"></i>
+            </div>
+        </div>
+        <div class="chatbody" id="chatbody">
+            @*<div class="youchat">
+            <img src="~/img/USTMB_LOGO.png" alt="" srcset="">
+            <div class="chattext">
+            <span>امیر حسین میر نیا</span>
+            <p>با سلام و وقت بخیر خدمت شما</p>
+            <span>18:20:25</span>
+            </div>
+            </div>
+            <div class="adminchat">
+            <img src="~/img/avatar.jpg" alt="" srcset="">
+            <div class="chattext">
+            <span>امیر حسین میر نیا</span>
+            <p>با سلام و وقت بخیر خدمت شما</p>
+            <span>18:20:25</span>
+            </div>
+            </div>
+            <div class="youchat">
+            <img src="~/img/avatar.jpg" alt="" srcset="">
+            <div class="chattext">
+            <span>امیر حسین میر نیا</span>
+            <p>با سلام و وقت بخیر خدمت ش  وقت بخیر خدمت شم وقت بخیر خدمت شم وقت بخیر خدمت شمما</p>
+            <span>18:20:25</span>
+            </div>
+            </div>*@
+
+        </div>
+
+        <form id="chatform">
+            <div class="chatfooter">
+                @{
+                    if (User.Identity.IsAuthenticated)
+                    {
+                        <input type="hidden" id="nameinput" value="@(_user.FindUser(User.Identity.Name).FullName)">
+                        <input type="hidden" id="emailinput" value="@(_user.FindUser(User.Identity.Name).Email)">
+
+                    }
+                    else
+                    {
+                        <input type="hidden" id="nameinput"  placeholder="نام و نام خانوادگی">
+                        <input type="hidden" id="emailinput" placeholder="پست الکترونیکی">
+                    }
+                }
+                <input autocomplete="off" type="text" id="textinput" placeholder="پیام را بنویسید">
+
+                <button type="submit" class="submit-btn">
+                    <i class="fa fa-arrow-left"></i>
+
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>

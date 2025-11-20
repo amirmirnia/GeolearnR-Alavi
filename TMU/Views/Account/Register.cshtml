@@ -1,0 +1,93 @@
+﻿@using Core.TMU.Genarator;
+@using Data.TMU.Model
+@model registerUser
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/Panel/login.css">
+    <link href="~/css/fontsite.css" rel="stylesheet" />
+    <link rel="icon" type="image/ico" href="/Img/More/favicon.ico">
+
+
+    <title>عضویت</title>
+</head>
+<body>
+    <section class="LoginRejister">
+        <div class="divtotal">
+            <form asp-action="Register" method="post">
+                <div class="Logintext">
+                    <input type="hidden" asp-for="IsNormalUser" value="true" />
+                    <input type="hidden" asp-for="CaptchaCode" value="s" />
+                    <input type="hidden" asp-for="Mobile" value="09111111111" />
+                    <input type="hidden" asp-for="IdCode" value="@ShortLink.Make(10)" />
+                    <div class="headerimage">
+                        <a href="/"><img src="~/icon/login/Logo.png" alt="" class="logo"></a>
+                    </div>
+                    <div class="input">
+                        <img src="~/icon/login/Profile.png" alt="" class="faicon">
+                        <input asp-for="Email" type="email" placeholder="ایمیل">
+                        @Html.ValidationMessageFor(tuple => tuple.Email)
+                    </div>
+                    <div class="input">
+                        <img src="~/icon/login/Profile.png" alt="" class="faicon">
+                        <input asp-for="FullName" type="text" placeholder="نام">
+                        @Html.ValidationMessageFor(tuple => tuple.FullName)
+                    </div>
+                    @* <div class="input">
+                    <img src="~/icon/login/Profile.png" alt="" class="faicon">
+                    <input asp-for="Mobile" type="text" placeholder="موبایل">
+                    @Html.ValidationMessageFor(tuple => tuple.Mobile)
+                    </div>
+                    <div class="input">
+                    <img src="~/icon/login/Profile.png" alt="" class="faicon">
+                    <input asp-for="IdCode" type="text" placeholder="کدملی">
+                    @Html.ValidationMessageFor(tuple => tuple.IdCode)
+                    </div> *@
+                    <div class="input">
+                        <img src="~/icon/login/Lock.png" alt="" class="faicon">
+
+                        <input asp-for="Password" type="password" placeholder="کلمه عبور">
+                        @Html.ValidationMessageFor(tuple => tuple.Password)
+                    </div>
+                    <div class="input">
+                        <img src="~/icon/login/Lock.png" alt="" class="faicon">
+
+                        <input asp-for="RePassword" type="password" placeholder="تکرار کلمه عبور">
+                        @Html.ValidationMessageFor(tuple => tuple.RePassword)
+                    </div>
+                    <div class="LinlSocial">
+                        <div class="checkbox-remember">
+                            <input type="checkbox" id="AcceptRules" name="AcceptRules" value="true">
+                            <label for="AcceptRules">
+                                <a target="_blank" href="/page/1/terms">شرایط و قوانین</a> استفاده از سایت ژئولرن آر را میپذیرم
+                            </label>
+                        </div>
+                    </div>
+                    <div class="buttonrejister">
+                        <input type="submit" disabled="disabled" id="rebutton" value="ایجاد حساب کاربری" />
+                        <a href="/Rprovider/Google" id="relink" disabled="disabled">
+                            <img src="/icon/login/Google.png" alt="google" class="Google"><p>
+                                Sign up with Google
+                            </p>
+                        </a>                        
+                        <a href="/Login">ورود به حساب کاربری</a>
+                    </div>
+
+                </div>
+            </form>
+           @*  <div class="image">
+                <img src="~/icon/login/Sumbit.png" alt="ژئولرن آر">
+
+            </div> *@
+        </div>
+
+    </section>
+    <script>
+        document.getElementById('AcceptRules').addEventListener('change', function () {
+            document.getElementById('rebutton').disabled = !this.checked;
+            document.getElementById('relink').disabled = !this.checked;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+﻿@model Data.TMU.Model.Course.Course
+
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.ICourse _course
+@inject Core.TMU.Service.ITMUService.INews _news
+@inject Core.TMU.Service.ITMUService.IDiscount discount
+@using Microsoft.AspNetCore.Authorization;
+@using Core.TMU.Genarator
+@using Core.TMU.Convertor
+
+@{
+    ViewData["Title"] = @Model.name;
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+    var VC = ViewBag.videocourse as Data.TMU.Model.Course.ListCourseVideoViewModel;
+}
+
+@section metatag {
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name=googlebot content=index,follow>
+    <meta name=robots content=noodp,noydir>
+    <link rel="canonical" href="https://geolearnr.ir/C/@Model.ShortKey" />
+    <meta name=description content="@Model.DESeo">
+    <meta property=og:site_name value="GeoLeranR.ir">
+    <meta property=og:title content="@Model.name">
+    <meta property=og:url content="https://geolearnr.ir/C/@Model.ShortKey" />
+    <meta property=og:image content="https://geolearnr.ir/Img/course/thum/@Model.img">
+    <meta property=og:image:url content="https://geolearnr.ir/Img/course/thum/@Model.img" />
+    <meta property=og:image:width content="700">
+    <meta property=og:image:type content="image/jpg">
+    <meta property=og:description content="@Model.DESeo">
+    <meta property=og:price:currency content="IRR">
+    <meta property=og:locale content="ir_FA">
+    <meta name="author" content="@_user.FindUser(Model.author).FullName">
+    <meta name="owner" content="@_user.FindUser(Model.author).FullName">
+}
+
+
+<div id="NotificationJs" class="Notification">
+    <div class="Notificationdiv">
+        <p>دوره شما به سبد خرید اضافه شد</p>
+        <i class="fa fa-check" aria-hidden="true"></i>
+    </div>
+</div>
+
+<div class="Pagecourse">
+    <div class="detyailcourse">
+        @{
+
+            var time = "";
+            if (_course.IsandcountCourseVideo(Model.Id).Item1)
+            {
+                (string x, string y, string z) = _course.GetTimeCourse(Model.Id);
+                time = x + ":" + y + ":" + z;
+            }
+            else
+            {
+                time = "00:00:00";
+            }
+        }
+        @(await Html.RenderComponentAsync<TMU.Component.ShortLink>(RenderMode.ServerPrerendered, new { Name = Model.name, Controller = "C", Slink = Model.ShortKey }))
+        <div class="infocourse">
+            @{
+                if (Model.Lock == false)
+                {
+                    <h2>قیمت دوره:<span>رایگان</span></h2>
+                }
+                else
+                {
+                    <h2>
+                        قیمت دوره:
+                        @{
+                            if (discount.IsActiveDiscountForCourse(Model.ShortKey).Item1)
+                            {
+                                <span>@discount.actionsDiscount(float.Parse(Model.price), int.Parse(discount.IsActiveDiscountForCourse(Model.ShortKey).Item2.PercentDiscount)).ToString("#,0 تومان")</span>
+
+                            }
+                        }
+                        <span class=@((discount.IsActiveDiscountForCourse(Model.ShortKey).Item1==true)?"spanoff":"mony")>@((float.Parse(Model.price)).ToString("#,0 تومان"))</span>
+
+                    </h2>
+                }
+            }
+
+            <p>مدرس دوره:<a href="/AllCourse?author=@Model.author">(دوره‌ها)</a>@(_user.FindUser(Model.author).FullName) <i class="fa fa-user-o" aria-hidden="true"></i></p>
+            <p>تعداد ویدیو:@_course.GetCoutVideoCourse(Model.Id)<i class="fa fa-video-camera" aria-hidden="true"></i> </p>
+            <p>مدت زمان:@time <i class="fa fa-clock-o" aria-hidden="true"></i> </p>
+            <p>وضعیت دوره:@((Model.Status == false) ? "در حال برگزاری" : "اتمام دوره") <i class="fa fa-play" aria-hidden="true"></i> </p>
+            <p>سطح دوره:@Model.level <i class="fa fa-tachometer" aria-hidden="true"></i></p>
+            <p> بروزرسانی :@Model.Date.ToPeString("dddd, dd, MMMM,yyyy")<i class="fa fa-calendar" aria-hidden="true"></i>  </p>
+            @{
+                if (User.Identity.IsAuthenticated)
+                {
+                    if (Model.Lock == true)
+                    {
+                        if (_course.IsBuyCurseuser(User.Identity.Name, Model.Id))
+                        {
+                            <p> دوره قبلا خریداری شده است<i class="fa fa-check" aria-hidden="true"></i>  </p>
+                        }
+                        else
+                        {
+                            //<a href="/AddcourseUser/@Model.Id/@Model.Titel" class="btnregistercourse">ثبت نام دوره</a>
+                            int u = 1;//course
+                            <a onclick="Addcart(@Model.Id@u)" class="btnregistercourse" id="ButtonNotificationJs">ثبت نام دوره</a>
+
+
+                        }
+
+                    }
+                }
+                else
+                {
+                    <a href="/login" class="btnregistercourse">جهت خرید وارد سایت شوید</a>
+                }
+
+
+
+            }
+        </div>
+        <div class="tagcourse">
+            <h2> برچسب ها<i class="fa fa-hashtag" aria-hidden="true"></i> </h2>
+            <div class="tag">
+                @{
+                    int i = 0;
+                    foreach (var item in SpelitTag.tag(Model.Tag))
+                    {
+                        if (i == 8)
+                        {
+                            break;
+                        }
+                        <a href="/Allcourse?tag=@item">@System.Net.WebUtility.HtmlEncode(item)</a>
+                        i++;
+                    }
+                }
+
+            </div>
+        </div>
+        <div class="Sharearticle">
+            <h2> اشتراک گذاری</h2>
+            <a href="https://t.me/share/url?url=https://geolearnr.ir/C/@Model.ShortKey"> <i class="fa fa-telegram"></i></a>
+            <a href="https://twitter.com/intent/tweet?url=https://geolearnr.ir/C/@Model.ShortKey"><i class="fa fa-twitter"></i> </a>
+            <a href="#" class="box-shadow"><i class="fa fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://geolearnr.ir/C/@Model.ShortKey" class="box-shadow"><i class="fa fa-facebook-f"></i></a>
+        </div>
+        @await Component.InvokeAsync("LinkCourse", _course.GetAllCourse(1, null, null, 8, null))
+@*         @await Component.InvokeAsync("FavariteCourse", _course.GetAllCourse(1, null, null, 8, null))
+ *@        @await Component.InvokeAsync("LinkNews", _news.GetAllNews(1, null, null, 8, false, null))
+
+    </div>
+    <div class="Coursevideo">
+        <div class="infovideo">
+            <article>
+                <div class="divinfoCourse">
+
+                    <figure>
+                        <img src="~/Img/course/Org/@Model.img" title="@Model.Titel" alt="@Model.Titel" />
+                    </figure>
+                    <h1 class="mr-2 mt-2">@Model.Titel</h1>
+                    <div class="discriptionnews">
+                        <p>خلاصه دوره</p>
+                        <p>@Model.DESeo</p>
+                    </div>
+                </div>
+
+
+                <div class="text-container" style="max-height: 440px;">
+                    <p class="mr-1">@Html.Raw(Model.Description)</p>
+                    <button id="toggle-button">مطالب بیشتر<i class='fa fa-chevron-down'></i></button>
+                </div>
+
+
+            </article>
+
+
+            @{
+                if (Model.DemoFile != null)
+                {
+                    <div id="divvideo">
+                        <h3>خلاصه دوره</h3>
+                        <video width="40em" controls>
+                            <source src="~/video/CourseDemo/@Model.DemoFile" title="@Model.Tag" />
+                        </video>
+                    </div>
+                }
+            }
+        </div>
+
+
+        <div class="moreVideo">
+            @{
+                if (ViewBag.filecourse != null)
+                {
+                    var filecourse = ViewBag.filecourse as Data.TMU.Model.Course.FileCourse;
+                    <div id="divvideo">
+                        <h3>@filecourse.name</h3>
+                        <h3>@filecourse.description</h3>
+                        <video width="60%" controls>
+                            <source src="~/video/Course/@filecourse.file" />
+                        </video>
+                    </div>
+                }
+            }
+            <div class="titelVideo">
+                <p>فهرست ویدیو ها</p>
+                <p>مدت زمان ویدیو: @time</p>
+            </div>
+            @{
+                if (VC.ListcourseVideo.Count() > 0)
+                {
+                    // <cache expires-after="@TimeSpan.FromSeconds(5)">
+
+                    //     @(await Html.RenderComponentAsync<TMU.Component.Share.CourseRow>(RenderMode.ServerPrerendered, new { VC = VC.ListcourseVideo, UserIdentityName = User.Identity.Name, UserIdentityIsAuthenticated = User.Identity.IsAuthenticated, Idcourse = Model.Id }))
+                    // </cache>
+
+
+
+                    int row = 0;
+                    foreach (var item in VC.ListcourseVideo)
+                    {
+                        var timevideo = "";
+                        row++;
+                        if (_course.IsandcountCourseVideo(item.IdC).Item1)
+                        {
+                            string hour = item.Hour;
+                            string minet = item.minet;
+                            string secend = item.secend;
+                            Core.TMU.Convertor.ConvertTime.ConvertTimeSpan(ref hour, ref minet, ref secend);
+                            timevideo = hour + ":" + minet + ":" + secend;
+                        }
+                        else
+                        {
+                            timevideo = "00:00:00";
+                        }
+                        Data.TMU.Model.Course.ListCourseRowBlazorVideoViewModel LCRB = new Data.TMU.Model.Course.ListCourseRowBlazorVideoViewModel()
+                    {
+                        description = item.description,
+                        IdFC = item.IdFC,
+                        IsLock = item.Lock,//قفل ویدیو
+                        ModelId = Model.Id,
+                        row = row,
+                        Pathvideo = item.file,
+                        timevideo = timevideo,
+                        titel = item.name,
+                        UserIdentityIsAuthenticated = User.Identity.IsAuthenticated,
+                        UserIdentityName = User.Identity.Name
+
+
+                    };
+
+
+                        @(await Html.RenderComponentAsync<TMU.Component.Share.VideoCourse>(RenderMode.ServerPrerendered, new { LCRB = LCRB }))
+
+                    }
+
+                }
+
+                else
+                {
+                    <div class="detailmoreVideo">
+
+                        <div>
+                            <span>1</span>
+                            <p>منتظر باش تا دوره آپدیت بشه...</p>
+
+                        </div>
+                        <div>
+                            <span>00:00:00</span>
+                        </div>
+                    </div>
+                }
+            }
+
+        </div>
+
+        <div class="Comment">
+            <h3>نظرات کاربران</h3>
+            <p class="noti">
+                کاربر گرامی،
+                این بخش صرفاً برای اشتراک‌گذاری نظرات و تجربیات شما در مورد مطالب وب سایت است. در صورت وجود هرگونه سوال، ابهام یا نیاز به
+                راهنمایی در رابطه با مطالب ارائه شده در این آموزش، لطفاً به بخش سامانه پاسخگویی مراجعه فرمایید. توجه داشته باشید که به سوالات مطرح شده در قسمت نظرات، پاسخ داده نخواهد شد. این بخش به منظور ایجاد بستری برای تعامل علمی و آموزشی شما در نظر گرفته شده است.
+            </p>
+            @{
+                if (User.Identity.IsAuthenticated)
+                {
+                    <form asp-action="addcomment"
+                          data-ajax="true"
+                          data-ajax-method="post"
+                          data-ajax-mode="replace"
+                          data-ajax-update="#listComment"
+                          data-ajax-success="success">
+                        <input type="hidden" name="userid" value="@(_user.FindUser(User.Identity.Name).Id)" />
+                        <input type="hidden" name="courseid" value="@Model.Id" />
+                        <div class="text-comment">
+                            <textarea name="CMText" id="CMText"></textarea>
+                            <input class="btnInsertcomment" type="submit" value="ثبت نظر" />
+                        </div>
+                    </form>
+                }
+                else
+                {
+                    <p class="noti2">جهت ثبت نظر وارد سایت شوید: <a href="/login">ورود</a></p>
+
+                }
+                if (User.Identity.IsAuthenticated)
+                {
+                    <div class="comment" id="listComment">
+                        <article class="comment-article">
+                        </article>
+                    </div>
+                }
+
+            }
+
+
+        </div>
+    </div>
+</div>
+@section script {
+    <script src="~/js/Home/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="~/js/Ceditor/CKUser.js"></script>
+    <script>
+        function success() {
+            $("#CMText").value("");
+        }
+        $(function () {
+            $("#listComment").load("/showcomment/" + @Model.Id);
+        });
+
+
+        const textContainer = document.querySelector('.text-container');
+        const toggleButton = document.getElementById('toggle-button');
+
+        toggleButton.addEventListener('click', () => {
+            if (textContainer.style.maxHeight == '440px') {
+
+                textContainer.style.maxHeight = 'max-content'; // Hide excess text
+                toggleButton.textContent = 'بستن';
+            } else {
+                textContainer.style.maxHeight = '440px'; // Show full text
+                toggleButton.textContent = 'مطالب بیشتر';
+            }
+        });
+
+
+        function countpage(pageid) {
+            Sendpageid(pageid);
+
+        }
+        function countpageNext(Activeid, maxcountpageid) {
+            if (Activeid + 1 > maxcountpageid) {
+                Sendpageid(1);
+
+            }
+            else {
+                Sendpageid(Activeid + 1);
+            }
+        }
+        function countpagePrev(Activeid) {
+            if (Activeid - 1 < 1) {
+                Sendpageid(1);
+            }
+            else {
+                Sendpageid(Activeid - 1);
+
+            }
+        }
+
+        function Sendpageid(id) {
+            $(function () {
+                $("#listComment").load("/showcomment/" + @Model.Id+"/" + id);
+            });
+        }
+
+
+
+
+    </script>
+}
+
+

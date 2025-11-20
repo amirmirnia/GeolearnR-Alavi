@@ -1,0 +1,46 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser _user
+@model ShopWebFormV3.Models.RequestVerify
+@{
+    ViewData["Title"] = "تایید";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+    var result = await _user.GetresponsefrombankIrankish(Model.responseCode);
+}
+
+
+@* <form id="getTokenForm" method='post' action="/Verifypage/btnVerification_Click">
+ *@    <div class="alert-success">
+        <input style="text-align:right" asp-for="@Model.terminalId" type="hidden" readonly="readonly" class="form-control" id="txtAmount">
+        @*//کدبرگشتی*@
+        <input style="text-align:right" asp-for="@Model.responseCode" type="hidden" readonly="readonly" class="form-control" id="txtAmount">
+        @*//شماره مرجع*@
+        <input style="text-align:right" asp-for="@Model.retrievalReferenceNumber" type="hidden" readonly="readonly" class="form-control" id="txtTerminalId">
+        <input style="text-align:right" asp-for="@Model.tokenIdentity" type="hidden" readonly="readonly" class="form-control" id="txtAcceptorID">
+        @*//شماره پیگیری*@
+        <input style="text-align:right" asp-for="@Model.systemTraceAuditNumber" type="hidden" readonly="readonly" class="form-control" id="exampleInputPassword1">
+
+        @{
+            if (result.Item1)
+            {
+                <h2 class="emoji">&#128512;</h2>
+                <p>تراکنش با موفقیت انجام شد</p>
+                <p>شماره پیگیری : @Model.systemTraceAuditNumber</p>
+                <p>شماره مرجع : @Model.retrievalReferenceNumber</p>
+                <p>دوره مورد نظر اضافه شد</p>
+                <a href="/" class="btn-blue">رفتن به خانه</a>
+                //<button type="submit" class="btnInsertcomment">  تکمیل پرداخت </button>
+            }
+            else
+            {
+                <h2 class="emoji">&#128533;</h2>
+                <p>تراکنش با موفقیت انجام نشد</p>
+                <p>@result.Item2</p>
+                <a href="/" class="btn-blue">رفتن به خانه</a>
+                //<button type="submit" class="btnInsertcomment">  تکمیل </button>
+            }
+        }
+
+
+    </div>
+@* </form>
+ *@
+

@@ -1,0 +1,192 @@
+﻿@model Data.TMU.Model.News.News
+@inject Core.TMU.Service.ITMUService.INews Inews;
+@inject Core.TMU.Service.ITMUService.ICourse _course
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+
+@using Core.TMU.Genarator
+@using Core.TMU.Convertor
+
+
+@{
+    ViewData["Title"] = " مقاله " + @Model.TitelNews;
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+    var image = Inews.GetImageNews(Model.IdNews);
+}
+
+@section metatag {
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name=googlebot content=index,follow>
+    <meta name=robots content=noodp,noydir>
+    <meta name=description content="@Model.DESeo">
+    <link rel="canonical" href="https://geolearnr.ir/N/@Model.ShortKey" />
+    <meta property=og:site_name value="GeoLeranR.ir">
+    <meta property=og:title content="@Model.TitelNews">
+    <meta property=og:url content="https://geolearnr.ir/N/@Model.ShortKey" />
+    <meta property=og:image content=@((Inews.NewsIsImage(Model.IdNews))?"https://geolearnr.ir/Img/News/Org/"+(Inews.GetImageFirstnews(Model.IdNews).PathFile):"https://geolearnr.ir/Img/default.jpg")>
+    <meta property=og:image:url content=@((Inews.NewsIsImage(Model.IdNews))?"https://geolearnr.ir/Img/News/Org/"+(Inews.GetImageFirstnews(Model.IdNews).PathFile):"https://geolearnr.ir/Img/default.jpg") />
+    <meta property=og:image:width content="700">
+
+    <meta property=og:image:type content="image/jpg">
+    <meta property=og:description content="">
+    <meta property=og:price:currency content="IRR">
+    <meta property=og:locale content="ir_FA">
+    <meta name="author" content="@_user.FindUser(Model.author).FullName">
+    <meta name="owner" content="@_user.FindUser(Model.author).FullName">
+}
+
+<main>
+
+    <section class="news">
+        <div class="moredetali">
+
+            @(await Html.RenderComponentAsync<TMU.Component.ShortLink>(RenderMode.ServerPrerendered, new { Name = Model.TitelNews, Controller = "N", Slink = Model.ShortKey }))
+
+            <div class="infocourse">
+                @* <img src="~/Img/Userprofile/@_user.FindUser(Model.author).UserAvatar" />*@
+                <p><i class="fa fa-user-o" aria-hidden="true"></i>نویسنده:@_user.FindUser(Model.author).FullName</p>
+                <p><i class="fa fa-eye" aria-hidden="true"></i>بازدید:@Model.CountView </p>
+                <p><i class="fa fa-calendar" aria-hidden="true"></i> ثبت :@Model.DetaNews.ToPeString("dddd, dd, MMMM,yyyy")  </p>
+
+            </div>
+            <div class="Navbartag">
+                <h2>برچسب ها</h2>
+                <div class="tag">
+                    @{
+                        int i = 0;
+                        foreach (var item in SpelitTag.tag(Model.Tags))
+                        {
+                            if (i == 8)
+                            {
+                                break;
+                            }
+                            <a class="btn btn-outline-secondary" href="/MoreNews?tag=@item">@System.Net.WebUtility.HtmlEncode(item)</a>
+                            i++;
+                        }
+                    }
+
+                </div>
+            </div>
+            <div class="Sharearticle">
+                <h2> اشتراک گذاری</h2>
+                <a href="https://t.me/share/url?url=https://geolearnr.ir/N/@Model.ShortKey"> <i class="fa fa-telegram"></i></a>
+                <a href="https://twitter.com/intent/tweet?url=https://geolearnr.ir/N/@Model.ShortKey"><i class="fa fa-twitter"></i> </a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://geolearnr.ir/N/@Model.ShortKey" class="box-shadow"><i class="fa fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://geolearnr.ir/N/@Model.ShortKey" class="box-shadow"><i class="fa fa-facebook-f"></i></a>
+            </div>
+            @await Component.InvokeAsync("LinkCourse", _course.GetAllCourse(1, null, null, 8, null))
+            @await Component.InvokeAsync("FavariteCourse", _course.GetAllCourse(1, null, null, 8, null))
+            @await Component.InvokeAsync("LinkNews", Inews.GetAllNews(1, null, null, 8, false, null))
+        </div>
+        <div class="article">
+
+            <article>
+                <div class="divinfonews">
+
+                    <figure>
+                        <img src=@((Inews.NewsIsImage(Model.IdNews))?"/Img/News/Org/"+(Inews.GetImageFirstnews(Model.IdNews).PathFile):"/Img/default.jpg") title="@Model.TitelNews" alt="@Model.TitelNews" />
+                    </figure>
+                    <h1 class="mr-2 mt-2">@Model.SubjectNews</h1>
+                    <div class="discriptionnews">
+                        <p>خلاصه مقاله</p>
+                        <br>
+                        <p>@Model.DESeo</p>
+                    </div>
+                </div>
+
+
+                <p class="mr-1">
+                    @Html.Raw(Model.DescriptionNews)
+
+                </p>
+            </article>
+
+            <div class="Comment">
+                <h3>نظرات کاربران</h3>
+                <p class="noti">کاربر گرامی، این بخش صرفاً برای اشتراک‌گذاری نظرات و تجربیات شما در مورد مطالب وب سایت است. در صورت وجود هرگونه سوال، ابهام یا نیاز به راهنمایی در رابطه با مطالب ارائه شده در این آموزش، لطفاً به بخش سامانه پاسخگویی مراجعه فرمایید. توجه داشته باشید که به سوالات مطرح شده در قسمت نظرات، پاسخ داده نخواهد شد. این بخش به منظور ایجاد بستری برای تعامل علمی و آموزشی شما در نظر گرفته شده است.</p>
+                @{
+                    if (User.Identity.IsAuthenticated)
+                    {
+                        <form asp-action="addcommentNews"
+                              data-ajax="true"
+                              data-ajax-method="post"
+                              data-ajax-mode="replace"
+                              data-ajax-update="#listComment"
+                              data-ajax-success="success">
+                            <input type="hidden" name="userid" value="@(_user.FindUser(User.Identity.Name).Id)" />
+                            <input type="hidden" name="Newsid" value="@Model.IdNews" />
+                            <div class="text-comment">
+                                <textarea name="CMText" id="CMText"></textarea>
+                                <input class="btnInsertcomment" type="submit" value="ثبت نظر" />
+                            </div>
+                        </form>
+                    }
+                    else
+                    {
+                        <p class="noti2">جهت ثبت نظر وارد سایت شوید <a href="/login">ورود</a></p>
+
+                    }
+                    if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="comment" id="listComment">
+                            <article class="comment-article">
+                            </article>
+                        </div>
+                    }
+
+                }
+
+
+            </div>
+        </div>
+    </section>
+
+</main>
+@section script {
+    <script src="~/js/Home/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="~/js/Ceditor/CKUser.js"></script>
+
+    <script>
+        function success() {
+            $("#CMText").value("");
+        }
+        $(function () {
+            $("#listComment").load("/showcommentNews/" + @Model.IdNews);
+        });
+
+
+
+        function countpage(pageid) {
+            Sendpageid(pageid);
+
+        }
+        function countpageNext(Activeid, maxcountpageid) {
+            if (Activeid + 1 > maxcountpageid) {
+                Sendpageid(1);
+
+            }
+            else {
+                Sendpageid(Activeid + 1);
+            }
+        }
+        function countpagePrev(Activeid) {
+            if (Activeid - 1 < 1) {
+                Sendpageid(1);
+            }
+            else {
+                Sendpageid(Activeid - 1);
+
+            }
+        }
+
+
+        function Sendpageid(id) {
+            $(function () {
+                $("#listComment").load("/showcomment/" + @Model.IdNews+"/" + id);
+            });
+        }
+
+    </script>
+}
+

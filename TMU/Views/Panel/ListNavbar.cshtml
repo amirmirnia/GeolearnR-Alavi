@@ -1,0 +1,169 @@
+﻿@model Data.TMU.Model.Nav.ListNavbarViewModel
+@inject Core.TMU.Service.ITMUService.INavbar Navbar
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+@{
+    ViewData["Title"] = "لیست نوبار";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+
+@{
+    if (ViewBag.Notification != "")
+    {
+        @(await Html.RenderComponentAsync<TMU.Component.Alert.ShowAlert>(RenderMode.ServerPrerendered, new { textError = ViewBag.Notification }))
+
+    }
+}
+<main class="ContentPanel">
+
+    <partial name="panelPartial" />
+    @{
+        if (Model.CountPage > 0)
+        {
+            <div class="mainPanel">
+                <div class="IconPanel">
+                    <a href="/panel/CreatNavbar" type="button" class="IC1"><span class="fe fe-filter fe-12 mr-2"></span>ایجاد منو</a>
+
+                </div>
+                <div class="IconPanel">
+                    <div class="form-row-search">
+                        <form asp-action="ListNavbar" method="get" id="form">
+
+                            <input type="hidden" id="pageid" name="pageid" value="1" />
+                            <div class="form-row-search">
+                                <div class="form-panel-row">
+                                    <label for="inputEmail4">عنوان</label>
+                                    <input type="text" class="form-control" id="inputAddress" value="@ViewBag.filtertitel" name="filtertitel" placeholder="عنوان  را وارد کنید">
+                                    <label></label>
+                                    <button type="submit" class="btnblue">جستجو</button>
+                                </div>
+
+
+
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+                <div class="contentfull">
+                    <header>
+                        <h2>منو های سایت</h2>
+                    </header>
+                   
+                    <div class="linner">
+                        <table>
+
+                            <tr>
+                                <th>ردیف</th>
+                                <th>عنوان</th>
+                                <th>لینک</th>
+                                <th>عملیات</th>
+                            </tr>
+                            <form asp-action="DeleteListUser" method="post">
+                            <tbody>
+                                    @{
+                                        int row = 0;
+                                        foreach (var item in Model.ListNavbar)
+                                        {
+                                            row++;
+                                        <tr>
+
+                                            <td>
+                                                    @row
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted"><strong>@item.TitelNav</strong></p>
+                                            </td>
+                                            <td>
+
+                                                <a href=" @(@item.linkAdres==null||@item.linkAdres=="-"?"":@item.linkAdres)">@(@item.linkAdres==null||@item.linkAdres=="-"?"آدرس ندارد":"کلیک کنید")</a>
+                                            </td>
+
+                                            <td>
+
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <a class="dropdown-item" href="/panel/UpdateNavbar/@item.Id"><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                                                        @{
+                                                            if (!Navbar.IsParent(item.Id))
+                                                            {
+                                                            <a class="dropdown-item" href="" onclick="confirmAction(@item.Id)"><i class="fa fa-remove"></i></a>
+                                                            }
+                                                        }
+
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        }
+                                    }
+
+
+                            </tbody>
+                            </form>
+
+
+                        </table>
+                        @{
+                            if (Model.CountPage > 0)
+                            {
+                                <nav aria-label="Table Paging" class="my-3">
+                                    <ul class="pagination justify-content-end mb-0">
+                                        @{
+
+                                            int Activeid = 1;
+                                            <a class="page-link" onclick="countpagePrev(@Activeid)">
+                                            <li class="page-item">قبلی</li></a>
+
+                                            for (int i = 1; i <= Model.CountPage; i++)
+                                            {
+                                                <a class="page-link" onclick="countpage(@i)">
+                                                <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                                                if (Model.IdPage == i)
+                                                {
+                                                    Activeid = i;
+                                                }
+
+                                            }
+                                            <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                                            <li class="page-item">بعدی</li></a>
+
+                                        }
+                                    </ul>
+                                </nav>
+                            }
+                        }
+                    </div>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <div class="error-msg-box">
+                        <p>@_user.FindUser(User.Identity.Name).FullName عزیز منوی در حال حاضر ثبت نشده است.</p>
+
+                    </div>
+        }
+    }
+
+
+
+</main>
+
+
+<script src="~/js/Home/NumberpagePanel.js"></script>
+
+<script>
+    function confirmAction(id) {
+           let confirmAction = confirm("آیا از حذف اطمینان دارید");
+           if (confirmAction) {
+             window.open("/panel/DeleteNavbar/"+id);
+           } else {
+             alert("حذف لغو شد");
+           }
+         }
+</script>
+

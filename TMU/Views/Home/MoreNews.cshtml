@@ -1,0 +1,119 @@
+﻿@model Data.TMU.Model.News.ListNewsViewModel
+@using Core.TMU.Convertor
+@inject Core.TMU.Service.ITMUService.INews _news
+@using System.Text.Encodings.Web;
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+@section metatag {
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name=googlebot content=index,follow>
+    <meta name=description content="@ViewBag.tag">
+    <meta name="keywords" content="مقالات Geolearnr,@ViewBag.tag">
+}
+@{
+    ViewData["Title"] = "مقاله ها";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+
+<section class="Lastcourse Lastcourse2">
+    <div class="filterMore">
+        <form asp-action="MoreNews" method="get" id="form">
+            <input type="hidden" name="filtertitel" value="@ViewBag.filtertitel" />
+             <input type="hidden" name="author" value="@ViewBag.author" />
+            <input type="hidden" id="pageid" name="pageid" value="1" />
+        </form>
+    </div>
+    @{
+
+        <div class="card2-course Active-card-course">
+            @{
+                foreach (var item in Model.ListNews)
+                {
+
+                    <a href="/N/@item.ShortKey" title="@item.TitelNews">
+                        <div class="card2">
+                            <img src=@((item.image!=null)?"/Img/News/thum/"+item.image:"/Img/default.jpg") alt="@item.TitelNews">
+                            <div class="body">
+                                <h2>@item.TitelNews</h2>
+                                <p>
+                                    @item.DESeo
+                                </p>
+                                <div class="view">
+                                    <i class="fa fa-eye"></i><span id="View">@item.CountView</span>
+                                    <i class="fa fa-user-o"></i><span id="author">@(_user.FindUser(item.author).FullName)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+
+                }
+            }
+        </div>
+
+
+    }
+    <nav aria-label="Table Paging" class="my-3">
+        <ul class="pagination justify-content-end mb-0">
+            @{
+
+                int Activeid = 1;
+                <a class="page-link" onclick="countpagePrev(@Activeid)">
+                <li class="page-item">قبلی</li></a>
+
+                for (int i = 1; i <= Model.CountPage; i++)
+                {
+                    <a class="page-link" onclick="countpage(@i)">
+                    <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                    if (Model.IdPage == i)
+                    {
+                        Activeid = i;
+                    }
+
+                }
+                <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                <li class="page-item">بعدی</li></a>
+
+
+            }
+        </ul>
+    </nav>
+
+</section>
+
+@section script{
+    <script>
+        function countpage(pageid) {
+            $("#pageid").val(pageid);
+            $("#form").submit();
+        }
+        function countpageNext(Activeid, maxcountpageid) {
+            if (Activeid + 1 > maxcountpageid) {
+                $("#pageid").val(1);
+
+            }
+            else {
+                $("#pageid").val(Activeid + 1);
+            }
+            $("#form").submit();
+        }
+        function countpagePrev(Activeid) {
+            if (Activeid - 1 < 1) {
+                $("#pageid").val(Activeid);
+            }
+            else {
+                $("#pageid").val(Activeid - 1);
+
+            }
+            $("#form").submit();
+        }
+
+    </script>
+
+}
+
+
+
+
+

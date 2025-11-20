@@ -1,0 +1,4 @@
+User-agent: *
+allow:/
+Disallow:/panel
+sitemap: https://geolearnr.ir/sitmap.xml

@@ -1,0 +1,34 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser user
+
+@{
+    ViewData["Title"] = "ارسال از درگاه";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<main class="ContentPanel">
+
+    <partial name="panelPartial" />
+    <div class="mainPanel">
+        <div class="content">
+            <div class="facttor">
+                @{
+                    if (ViewBag.refid != null)
+                    {
+                        <p class="noti">@user.FindUser(User.Identity.Name).FullName گرامی پرداخت با موفقیت انجام شد </p>
+                        <p class="noti">کد رهگیری از بانک @ViewBag.refid </p>
+                        <a href="/panel/Wallet">به کیف پول خود مراجعه کنید </a>
+                    }
+                    else
+                    {
+                        <p class="noti2">@user.FindUser(User.Identity.Name).FullName گرامی پرداخت با موفقیت انجام نشد </p>
+                        <a href="/panel/Wallet">به کیف پول خود مراجعه کنید </a>
+
+                    }
+                }
+
+
+            </div>
+        </div>
+    </div>
+</main>
+

@@ -1,0 +1,135 @@
+﻿@model Tuple<List<Data.TMU.Model.News.NewsComment>, int,int>
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.Model.News.News> _gnews
+@{
+    var news = _gnews.GetById(ViewBag.idnews);
+    ViewData["Title"] = "نظرات";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+
+<main class="ContentPanel">
+
+    <partial name="panelPartial" />
+
+    <div class="mainPanel">
+        <div class="contentfull">
+            @{
+                @if (Model.Item1.Count() != 0)
+                {
+                    <header>
+                        <h2>نظرات @news.TitelNews</h2>
+                    </header>
+                    <form asp-action="CommentNews" method="get" id="form">
+                        <input type="hidden" id="pageid" name="pageid" value="1" />
+                    </form>
+                    <div class="linner">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>
+                                        ردیف
+                                    </th>
+                                    <th>نام</th>
+                                    <th>تارخ ثبت</th>
+                                    <th>بازدید</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <form asp-action="" method="post">
+                            <tbody>
+                                    @{
+                                        int row = 0;
+                                        foreach (var item in Model.Item1)
+                                        {
+                                            row++;
+                                        <tr class=@((item.IsVisit==false)?"onvisit":"")>
+                                            <td>
+                                                    @row
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted"><strong>@_user.FindUser(item.idU).FullName</strong></p>
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.Date.ToPeString("dddd, dd, MMMM,yyyy")</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td>
+                                                    @{
+                                                        if (item.IsVisit != false)
+                                                        {
+                                                        <i class="fa fa-check" aria-hidden="true"></i>
+
+                                                        }
+                                                        else
+                                                        {
+                                                        <i class="fa fa-eye" aria-hidden="true"></i>
+
+                                                        }
+                                                    }
+                                            </td>
+                                            <td>
+
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <a href="/panel/AnswercommentNews?idcomment=@item.Id" title="پاسخ "><i class="fa fa-pencil" aria-hidden="true"></i> </a>
+                                                    <a href="/panel/DeletecommentNews?idcomment=@item.Id" title="حذف "><i class="fa fa-remove" aria-hidden="true"></i> </a>
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        }
+                                    }
+
+
+                            </tbody>
+                            </form>
+
+
+                        </table>
+                    </div>
+                    <nav aria-label="Table Paging" class="my-3">
+                        <ul class="pagination justify-content-end mb-0">
+                            @{
+
+                                int Activeid = 1;
+                                <a class="page-link" onclick="countpagePrev(@Activeid)">
+                                <li class="page-item">قبلی</li></a>
+
+                                for (int i = 1; i <= Model.Item2; i++)
+                                {
+                                    <a class="page-link" onclick="countpage(@i)">
+                                    <li class=@(Model.Item3==i?"page-item-active" :"page-item")>@i</li></a>
+                                    if (Model.Item3 == i)
+                                    {
+                                        Activeid = i;
+                                    }
+
+                                }
+                                <a class="page-link" onclick="countpageNext(@Activeid,@Model.Item2)">
+                                <li class="page-item">بعدی</li></a>
+
+                            }
+                        </ul>
+                    </nav>
+                }
+                else
+                {
+                    <div class="error-msg-box">
+                        <p>@_user.FindUser(User.Identity.Name).FullName عزیز نظری در حال حاضر ثبت نشده است</p>
+
+                    </div>
+                }
+
+            }
+            
+
+
+        </div>
+
+    </div>
+
+
+</main>
+<script src="~/js/Home/NumberpagePanel.js"></script>
+

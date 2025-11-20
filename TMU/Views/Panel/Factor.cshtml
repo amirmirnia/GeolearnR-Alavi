@@ -1,0 +1,166 @@
+﻿@model Data.TMU.Model.Wallet.Wallet
+@inject Core.TMU.Service.ITMUService.ICourse _course
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.Model.Course.Course> _GCourse
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IDiscount discount
+
+@{
+    ViewData["Title"] = "فاکتور";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+    var cours = Core.TMU.Genarator.SpelitTag.tag(Model.CourseId);
+    var discountoff = Core.TMU.Genarator.SpelitTag.tag(Model.Descountoff);
+    var Allpricecource = Core.TMU.Genarator.SpelitTag.tag(Model.Allpricecource);
+}
+
+<main role="main" class="main-content">
+    @{
+        if (Model.IsPay == false)
+        {
+            <div class="error-msg-box-red">
+                <p>@_user.FindUser(User.Identity.Name).FullName عزیر پرداخت با موفقیت انجام نشده است </p>
+
+            </div>
+        }
+        if (cours[0] != "")
+        {
+            <section id="content">
+                <div class="headerFactor mb-5 ">
+                    <div class="Date">
+                        <table>
+                            <tr>
+                                <td>@DateTime.Now.ToPeString("yy")</td>
+                                <td>@Model.UserId</td>
+                                <td>@Model.walletid</td>
+                                <td>شماره</td>
+                            </tr>
+                            <tr>
+                                <td>@DateTime.Now.ToPeString("yyyy")</td>
+                                <td>@DateTime.Now.ToPeString("MMMM")</td>
+                                <td>@DateTime.Now.ToPeString("dd")</td>
+                                <td>تاریخ</td>
+                            </tr>
+
+
+                        </table>
+                    </div>
+                    <div class="logo">
+                        @*                    <img src="~/Img/More/MSClogo.png" title=""/>
+                *@
+                    </div>
+                    <div class="name" style="width: auto;">
+                        <p><b>فاکتور خرید دوره</b></p>
+                        <p><b>www.GeoLearnR.ir </b></p>
+                    </div>
+                </div>
+
+                <div class="bodytabelfactor mt-5">
+
+                    <div class="mb-5">
+                        <table>
+                            <tr id="headtable">
+                                <th>ردیف</th>
+                                <th>نام</th>
+                                <th>استاد</th>
+                                <th>تاریخ خرید</th>
+                                <th>قیمت واحد (ریال)</th>
+                                <th>درصد تخفیف</th>
+                                <th>قیمت با تخفیف</th>
+
+                            </tr>
+                            @{
+                                int l = 0;
+                                foreach (var itemA in cours)
+                                {
+                                    var finalprice = 0.0;
+                                    if (itemA == "")
+                                    {
+                                        break;
+                                    }
+
+
+                                    <tr>
+                                        <td>@(l+1)</td>
+                                        <td>@_GCourse.GetById(int.Parse(itemA)).Titel</td>
+                                        <td>@_user.FindUser(_GCourse.GetById(int.Parse(itemA)).author).FullName</td>
+                                        <td>@Model.DetaTime.ToPeString("dddd, dd, MMMM,yyyy")</td>
+                                        <td>@((double.Parse(Allpricecource[l])).ToString("#,0 تومان"))</td>
+                                        <td>@((discountoff[l] != null) ? discountoff[l] : "0")</td>
+                                        @{
+                                            var isdiscount = discount.IsActiveDiscountForCourse(_GCourse.GetById(int.Parse(itemA)).ShortKey);
+
+                                            if (discountoff[l] != null && isdiscount.Item1)
+                                            {
+                                                finalprice = discount.actionsDiscount(float.Parse(Allpricecource[l]), int.Parse(discountoff[l]));
+                                                <td>@finalprice.ToString("#,0 تومان")</td>
+                                            }
+                                            else
+                                            {
+                                                <td>@((double.Parse(Allpricecource[l])).ToString("#,0 تومان"))</td>
+                                            }
+                                        }
+
+                                    </tr>
+
+                                    l++;
+                                }
+                                <tr class="totaltr">
+                                    <td colspan="5"></td>
+                                    <td colspan="1">مجموع</td>
+                                    <td colspan="1">@Model.Amount.ToString("#,0 تومان")</td>
+                                </tr>
+                            }
+
+
+                        </table>
+                    </div>
+
+
+                </div>
+                <div class="signuchre">
+
+                    <div class="namesi">
+                        <p>مهر و امضا</p>
+                        @DateTime.Now.ToPeString("yyyy/MM/dd")
+                    </div>
+
+
+
+                </div>
+            </section>
+            <section class="selectprint">
+                <button id="print" onclick="printdiv()">پرینت</button>
+            </section>
+        }
+        else
+        {
+
+            if (Model.retrievalReferenceNumber != null)
+            {
+                <div class="error-msg-box">
+                    <p>@_user.FindUser(User.Identity.Name).FullName عزیر شما کیف پول خود را    </p>
+                    <p>به مبلغ @Model.Amount.ToString("#,0 تومان") </p>
+                    <p> به شماره پیگیری @Model.systemTraceAuditNumber ثبت گردیده اید</p>
+                </div>
+            }
+            <div class="error-msg-box">
+                    <p>@_user.FindUser(User.Identity.Name).FullName عزیر شما کیف پول خود را    </p>
+                    <p>به مبلغ @Model.Amount.ToString("#,0 تومان") </p>
+                    <p> شارژ کرده اید</p>
+                </div>
+
+        }
+    }
+
+</main>
+<script>
+    function printdiv() {
+        var printContents = document.getElementById('content').innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+</script>
+
+
+

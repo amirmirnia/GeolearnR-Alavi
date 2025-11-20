@@ -1,0 +1,117 @@
+﻿@inject Core.TMU.Service.ITMUService.ICourse _course
+@inject Core.TMU.Service.ITMUService.IDiscount discount
+@using System.Text.Encodings.Web
+
+@{
+    List<Data.TMU.Model.Course.ListCourseViewModel> course = new List<Data.TMU.Model.Course.ListCourseViewModel>()
+    {
+      _course.GetAllCourse(1, null, null, 8, null,null,false),
+      _course.GetAllCourse(1, null, null, 8, null,null,true)
+    };
+
+}
+
+<div class="titel">
+    <h2 class="titelcourse">
+        دوره های آموزشی
+    </h2>
+    <div class="tabtitel">
+        @{
+            int i = 1;
+            foreach (var item in nametab)
+            {
+                int counter = i;
+                <button class=@((isnavtrueid==counter)?"active":"") value="@i" @onclick=@(e => SetActivenav(counter))>@item</button>
+                i++;
+            }
+        }
+    </div>
+</div>
+@{
+
+    foreach (var itemT in course)
+    {
+        <div class=@((isnavtrueid==countnav)?"card-course Active-card-course":"card-course NoActive-card-course")>
+            @{
+                countnav++;
+                foreach (var item in itemT.Listcourse)
+                {
+
+                    <a href="/C/@item.ShortKey" title="@item.name">
+                        <div class="card">
+                            @{
+                                if (discount.IsActiveDiscountForCourse(item.ShortKey).Item1)
+                                {
+                                    <span class="dicount"> %@(discount.IsActiveDiscountForCourse(item.ShortKey).Item2.PercentDiscount) تخفیف</span>
+                                }
+                            }
+
+                            <img id="cardcourseimg" src=@((item.img!=null)?"/Img/course/thum/"+item.img:"/Img/default.jpg") alt="@item.name" title="@item.name">
+                            <h2>@item.name</h2>
+                            <p>
+                                @item.Titel
+                            </p>
+                            <div class="payment">
+                                @{
+                                    var time = "";
+                                    if (_course.IsandcountCourseVideo(item.Id).Item1)
+                                    {
+
+                                        (string x, string y, string z) = _course.GetTimeCourse(item.Id);
+                                        time = x + ":" + y + ":" + z;
+                                    }
+                                    else
+                                    {
+                                        time = "00:00:00";
+                                    }
+                                }
+                                <span class="time"><i class="fa fa-clock-o" aria-hidden="true"></i>@time</span>
+                                @{
+                                    if (item.Lock == false)
+                                    {
+                                        <span class="mony">رایگان</span>
+                                    }
+                                    else
+                                    {
+                                        <div>
+                                            <span class=@((discount.IsActiveDiscountForCourse(item.ShortKey).Item1==true)?"mony spanoff":"mony")>
+                                                @((float.Parse(item.price)).ToString("#,0 تومان"))
+                                            </span>
+
+                                            @if (discount.IsActiveDiscountForCourse(item.ShortKey).Item1)
+                                            {
+                                                <span>@discount.actionsDiscount(float.Parse(item.price), int.Parse(discount.IsActiveDiscountForCourse(item.ShortKey).Item2.PercentDiscount)).ToString("#,0 تومان")</span>
+
+                                            }
+                                        </div>
+
+                                    }
+                                }
+
+                            </div>
+                        </div>
+                    </a>
+                }
+            }
+        </div>
+
+    }
+}
+@code {
+    int isnavtrueid = 1;
+    int countnav = 1;
+    [Parameter]
+    public List<string> nametab { get; set; }
+    public List<Data.TMU.Model.Course.ListCourseViewModel> course { get; set; }
+    public void SetActivenav(int id)
+    {
+        isnavtrueid = id;
+        countnav = 1;
+    }
+    protected override Task OnInitializedAsync()
+    {
+        countnav = 1;
+        return base.OnInitializedAsync();
+    }
+
+}

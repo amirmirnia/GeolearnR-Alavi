@@ -1,0 +1,152 @@
+﻿@model Data.TMU.Model.FileDownload.FileDownload
+@using Core.TMU.Convertor
+@inject Core.TMU.Service.ITMUService.IUser user
+@inject Core.TMU.Service.ITMUService.IFDownload IFDownload
+@{
+    ViewData["Title"] = "ایجاد فایل ";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<link href="~/ckeditor/contents.css" rel="stylesheet" />
+<script src="~/ckeditor/ckeditor.js"></script>
+
+
+<main class="ContentPanel">
+    <partial name="panelPartial" />
+
+    <div class="mainPanel">
+        <div class="contentfull">
+            <header>
+                <h2>مشخصات فایل</h2>
+            </header>
+            <form asp-action="creatFileDownload" method="post" enctype="multipart/form-data" enctype="multipart/form-data">
+                <div class="col-12 col-xl-10">
+                    <input asp-for="author" type="hidden" value="@(User.Identity.Name)">
+                    <input asp-for="ShortKey" type="hidden" value="a">
+                    <input type="hidden" asp-for="Date" value="@DateTime.Now">
+                    <input type="hidden" asp-for="Status" value=true>
+
+
+
+                    <p class="mb-4">اطلاعات خواسته شده را تکمیل نمایید.</p>
+                    <div class="form-row form-panel">
+                        <div class="form-input">
+                            <label for="firstname">نام فایل-سربرگ صفحه</label>
+                            <input asp-for="name" type="text" id="firstname" class="form-control">
+                            <span asp-validation-for="name"></span>
+                        </div>
+                        <div class="form-input">
+                            <label for="firstname">تیتر صفحه</label>
+                            <input asp-for="Titel" type="text" id="firstname" class="form-control">
+                            <span asp-validation-for="Titel"></span>
+                        </div>
+
+
+                        <div class="form-input">
+                            <label for="lastname">کلمات کلیدی را با - انتخاب کنید</label>
+                            <input asp-for="Tag" type="text" id="lastname" class="form-control">
+                            <span asp-validation-for="Tag"></span>
+                        </div>
+                        <div class="form-input">
+                            <label for="lastname">لینک فضای ابری-درصورت اختیار</label>
+                            <input asp-for="urlcloud" type="text" id="lastname" class="form-control">
+                        </div>
+                        <div class="form-input">
+                            <label for="lastname">قیمت فایل</label>
+                            <input asp-for="price" onchange="price()" onkeyup="price()" type="text" value=0 id="mony" class="form-control">
+                            <span asp-validation-for="price"></span>
+                        </div>
+                        <div class="form-input">
+                            <input type="checkbox" asp-for="Lock" class="lock" value="true">
+                            <label> پرداخت هزینه </label><br>
+                        </div>
+                        
+
+                    </div>
+                    <hr class="my-4">
+                    <p>توضیح فایل-سئو-160 تا 360</p>
+                    <textarea asp-for="DESeo" type="text" rows="8" cols="50" id="firstname"></textarea>
+                    <span asp-validation-for="DESeo"></span>
+                    <hr class="my-4">
+
+                    <p>متن مورد نیاز خود را در ویرایشگر زیر وارد کنید</p>
+                    <!-- Create the editor container -->
+                    <textarea asp-for="Description" id="editor"></textarea>
+                    <span asp-validation-for="Description"></span>
+
+                    <hr class="my-4">
+                    <div class="form-group">
+                        <div class="form-group mb-3">
+                            <label for="customFile">فایل عکس را انتخاب کنید</label>
+                            <div class="custom-file">
+                                <input name="imgF" type="file" multiple class="custom-file-input" id="customFile">
+                                <label class="custom-file-label" for="customFile">انتخاب عکس</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12 text-center mb-5">
+                            <div class="avatarwhitoutborder">
+                                <img src="/Img/Logo.png" class="imagecorsepanel" alt="" id="img">
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="form-group">
+                        <div class="form-group mb-3">
+                            <label for="customFile">فایل دانلود را انتخاب کنید-اجباری</label>
+                            <div class="custom-file">
+                                <input name="fileD" type="file" multiple class="custom-file-input" id="customFile">
+                                <label class="custom-file-label" for="customFile">انتخاب فایل</label>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-row">
+                        <div class="col-md-6">
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btnInsertcomment">ثبت</button>
+                        </div>
+                    </div>
+
+            </form>
+
+        </div>
+
+
+
+
+    </div>
+
+
+</main>
+<script src="~/js/jquery-1.9.1.min.js"></script>
+<script>
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#img').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#customFile").change(function () {
+        readURL(this);
+    });
+</script>
+@section script {
+    @* <script src="~/js/Ceditor/CKpanel.js"></script> *@
+    <script>
+        CKEDITOR.replace('editor', {
+
+            height: 220,
+            allowedContent: true
+        });
+    </script>
+
+}
+

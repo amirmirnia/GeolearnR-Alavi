@@ -1,0 +1,82 @@
+﻿@using System.Text.Encodings.Web;
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.ICourse _course
+
+
+@{
+    ViewData["Title"] = "آموزش برنامه نویسی- R";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+    var slider = ViewBag.slider as Data.TMU.Model.Slider.ListSliderViewModel;
+    List<string> nametab = new List<string>()
+    {
+      "آخرین",
+      "محبوب ترین"
+    };
+    List<string> nametabnews = new List<string>()
+    {
+      "آخرین",
+      "پربازدیدترین"
+    };
+
+}
+
+@section metatag{
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta name=googlebot content=index,follow>
+<meta name=robots content=noodp,noydir>
+<link rel="canonical" href="https://geolearnr.ir" />
+<meta name=description content="خود آموز آموز برنامه نویسی R  که کمک می کند در حوزه داده کاوی و DataMining و هوش مصنوعی بتواند دانشجو پرورش دهد">
+<meta property=og:site_name value="GeoLeranR.ir">
+<meta property=og:title content="سایت آموزش برنامه نویسی R">
+<meta property=og:url content="https://geolearnr.ir" />
+<meta property=og:image content="https://geolearnr.ir/Img/More/Loader.png">
+<meta property=og:image:url content="https://geolearnr.ir/Img/More/Loader.png" />
+<meta property=og:image:width content="700">
+<meta property=og:image:type content="image/jpg">
+<meta property=og:description content="">
+<meta property=og:price:currency content="IRR">
+<meta property=og:locale content="ir_FA">
+}
+@{
+    if (ViewBag.Notification != "" )
+    {
+        @(await Html.RenderComponentAsync<TMU.Component.Alert.ShowAlert>(RenderMode.ServerPrerendered, new { textError = ViewBag.Notification }))
+
+    }
+}
+@* @await Html.PartialAsync("_Advertising")
+ *@
+
+
+
+<section class="slider">
+    @(await Html.RenderComponentAsync<TMU.Component.Share.Slider>(RenderMode.ServerPrerendered, new { listimg = slider, isVideo = false }))
+
+</section>
+
+<section class="Lastcourse">
+
+    <cache expires-after="@TimeSpan.FromSeconds(5)">
+        @* @await Component.InvokeAsync("LastCourse",course)*@
+        @(await Html.RenderComponentAsync<TMU.Component.Share.TabNavigationCourse>(RenderMode.ServerPrerendered, new { nametab = nametab}))
+
+    </cache>
+    <div class="more">
+
+        <a href="/Allcourse">دوره های بیشتر <i class="fa fa-angle-left"></i></a>
+    </div>
+</section>
+
+<section class="Lastcourse Lastcourse2">
+    <cache expires-after="@TimeSpan.FromSeconds(5)">
+        @(await Html.RenderComponentAsync<TMU.Component.Share.TabNavigationnews>(RenderMode.ServerPrerendered, new { nametab = nametabnews }))
+    </cache>
+    <div class="more">
+        @*<h2 class="textmore">
+            مقالات بیشتر
+            </h2>*@
+        <a href="/MoreNews">مقالات بیشتر <i class="fa fa-angle-left"></i></a>
+    </div>
+</section>
+

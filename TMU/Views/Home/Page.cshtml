@@ -1,0 +1,34 @@
+﻿@model Data.TMU.Model.Page.Page
+@inject Core.TMU.Service.ITMUService.IPage ipage;
+@using Core.TMU.Genarator
+@using Core.TMU.Convertor
+@using System.Text.Encodings.Web;
+
+@{
+    ViewData["Title"] = " " + @Model.TitelPage;
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<main role="main" class="container m-5">
+    <div class="row">
+            @*<h3 class="pb-3 mb-4 font-italic border-bottom">
+
+                </h3>*@
+
+            <div class="blog-post page" >
+                <h2 class="blog-post-title">@System.Net.WebUtility.HtmlEncode(Model.TitelPage)</h2>
+                <br />
+                @*
+                    <div class="mb-5">
+
+                    </div>*@
+
+                @Html.Raw(Model.Description)
+
+
+            </div><!-- /.blog-post -->
+
+    </div><!-- /.row -->
+</main>
+
+

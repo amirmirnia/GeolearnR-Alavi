@@ -1,0 +1,150 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IPermision Permision
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor accessor
+@inject Core.TMU.Service.ITMUService.ICourse _CComment
+@inject Core.TMU.Service.ITMUService.INews _NComment
+@inject Core.TMU.Service.ITMUService.IChat _CChat
+
+
+
+<div class="PartialMenu">
+    <figure>
+        <img src=@((_user.FindUser(User.Identity.Name).UserAvatar!=null)?"/Img/Userprofile/"+@_user.FindUser(User.Identity.Name).UserAvatar:"/Img/Userprofile/DefultAvatar.jpg") alt="@_user.FindUser(User.Identity.Name).FullName">
+    </figure>
+    <p class="walletShowP">کیف پول:@(_user.BalanceWalletUser(User.Identity.Name).ToString("#,0 تومان"))</p>
+    <a href="/panel">
+        <i class="fa fa-television"></i>
+        <li>میزکار</li>
+    </a>
+    <a href="/panel/Wallet">
+        <i class="fa fa-money"></i>
+        <li>کیف پول</li>
+    </a>
+    <a href="/panel/ListcoursUser">
+        <i class="fa fa-coffee"></i>
+        <li>دوره های من</li>
+    </a>
+    <a href="/panel/ListFileDownloadUser">
+        <i class="fa fa-database"></i>
+        <li>فایل های من</li>
+    </a>
+    @{
+
+        if (Permision.CheakPermissionAllow(4, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+
+            <a href="/panel/ListUser">
+                <i class="fa fa-group"></i>
+                <li>مدیریت پرسنل</li>
+            </a>
+        }
+        if (Permision.CheakPermissionAllow(4, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+
+            <a href="/panel/permision">
+                <i class="fa fa-eye"></i>
+                <li>تعریف و تغییر نقشهای پرسنلی</li>
+            </a>
+        }
+    }
+    @{
+        if (Permision.CheakPermissionAllow(7, _user.FindUser(User.Identity.Name).Id) == true || Permision.CheakPermissionAllow(2, _user.FindUser(User.Identity.Name).Id) == true || Permision.CheakPermissionAllow(1, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/ListImageServer" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-image"></i>
+
+                <li>ثبت عکس</li>
+            </a>
+        }
+    }
+    @{
+        if (Permision.CheakPermissionAllow(7, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/ListPage" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-files-o"></i>
+
+                <li>صفحه</li>
+            </a>
+        }
+    }
+    @{
+        if (Permision.CheakPermissionAllow(9, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/Chat" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-comments"></i>
+                <li>سامانه پاسخگویی</li>
+                <span>@_CChat.GetAllroomActive()</span>
+
+            </a>
+        }
+    }
+    @{
+        if (Permision.CheakPermissionAllow(5, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/ListDisCount" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-usd"></i>
+                <li>ثبت کد تخفیف</li>
+            </a>
+        }
+    }
+    @{
+        if (Permision.CheakPermissionAllow(8, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/ListSlider" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-sliders"></i>
+                <li>ثبت اسلایدر</li>
+            </a>
+        }
+    }
+    @{
+        if (Permision.CheakPermissionAllow(3, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/Listbaner" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-object-group"></i>
+                <li>ثبت بنر</li>
+            </a>
+        }
+    }
+    @{
+        if (Permision.CheakPermissionAllow(3, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/ListNavbar" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-list"></i>
+                <li>ثبت منو</li>
+            </a>
+        }
+    }
+    @{
+        if (Permision.CheakPermissionAllow(2, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/ListNews" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-book"></i>
+                <li>مقالات</li>
+                <span>@_NComment.GetCountCommentAllNews(_user.FindUser(User.Identity.Name).Id ,0,false)</span>
+
+            </a>
+        }
+    }
+
+    @{
+        
+    if (Permision.CheakPermissionAllow(1, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/Listcourse" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-graduation-cap"></i>
+                <li>دوره ها</li>
+                <span>@_CComment.GetCountCommentAllCourse(_user.FindUser(User.Identity.Name).Id ,0,false)</span>
+            </a>
+        }
+    }
+    @{
+
+        if (Permision.CheakPermissionAllow(1, _user.FindUser(User.Identity.Name).Id) == true)
+        {
+            <a href="/panel/ListFileDownload" class=@((_user.FindUser(User.Identity.Name).post=="0" || _user.FindUser(User.Identity.Name).level==null)?"disabled":"")>
+                <i class="fa fa-file"></i>
+                <li>آپلود فایل</li>
+            </a>
+        }
+    }
+</div>

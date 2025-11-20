@@ -1,0 +1,68 @@
+﻿@model Data.TMU.Model.News.NewsEmail
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/fontsite.css" rel="stylesheet" />
+    <title>@Model.TitelN</title>
+    <style>
+        .main {
+            display: block;
+    border: 2px solid #e9e9e9;
+    float: right;
+    padding: 2em;
+    width: auto;
+    background-color: aliceblue;
+            direction: rtl;
+        }
+
+            .main .btn {
+                text-decoration: none;
+                padding: 1em;
+                background-color: #ffffff;
+                font-size: larger;
+                color: black;
+            }
+
+            .main .btn1 {
+                text-decoration: none;
+                padding: 1em;
+                margin: 0 1em;
+                color: black;
+                background-color: #fff39f;
+                font-size: larger;
+
+            }
+
+        .link {
+            display: flex;
+            margin: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h2>
+          مقاله @Model.TitelN
+        </h2>
+
+        <p>کاربر عزیز سایت </p>
+        <p>مقاله جدید در سایت ایجاد شد. </p>
+        <p>جهت مشاهده مقاله وارد لینک زیر شوید.</p>
+        <p>نام مقاله : @Model.TitelN</p>
+        <p>نویسنده  : @_user.FindUser(@Model.author).FullName</p>
+        <p>تاریخ ثبت : @Model.Date.ToPeString("dddd, dd, MMMM,yyyy")</p>
+        <div class="link">
+            @{
+                string url = "https://geolearnr.ir/N/" + Model.ShortKey;
+            }
+            <a href=@url class="btn">مقاله</a>
+            <a href="www.geolearnr.ir" class="btn1">صفحه اصلی</a>
+        </div>
+    </div>
+</body>
+</html>

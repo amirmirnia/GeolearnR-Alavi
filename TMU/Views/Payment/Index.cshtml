@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "سامانه پرداخت";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+@inject Core.TMU.Service.ITMUService.IUser _user
+@model ShopWebFormV3.Models.IPGDataModel
+
+
+<section class="section-center">
+    <div class="alert-success">
+        <p>دوست عزیز @_user.FindUser(User.Identity.Name).FullName</p>
+        <p> مبلغ قابل پرداخت: @Model.Amount.ToString("#,0 ریال") می باشد</p>
+        <p>لطفا جهت پرداخت لینک زیر را کلیک نمایید</p>
+        <form id="paymentForm" method='post' action="@ViewBag.urlpayment">
+            @*<form id="getTokenForm" method='post' action="/payment/getToken_onclick">*@
+            <input type="hidden" style="text-align:right" class="form-control" id="tokenIdentity" name="tokenIdentity" readonly>
+            <button type="submit" class="btnInsertcomment">  پرداخت </button>
+        </form>
+    </div>
+
+    <div class="row">
+
+        <div class="col-3"> </div>
+        <div class="col-6">
+            @*********************کیف پول***********************@
+            <div class="form-group">
+
+                <input readonly style="text-align:right" value="@ViewBag.idwallet" type="hidden" class="form-control" id="txtidwalet">
+            </div>
+            @*********************مقدار -ریال***********************@
+            <div class="form-group">
+                @*            <label style="float:right" asp-for="@Model.Amount" class="control-label">مقدار -ریال </label>
+                *@            @*  <input asp-for="@Model.Amount" type="text" class="form-control" id="txtAmount" >*@
+                <input readonly style="text-align:right" asp-for="@Model.Amount" type="hidden" class="form-control" id="txtAmount">
+            </div>
+            @**********************کد پایانه*******************@
+            <div type="hidden" class="form-group">
+                @*            <label style="float:right" asp-for="@Model.TerminalId" class="control-label">کد پایانه</label>
+                *@            <input readonly type="hidden" style="text-align:right" asp-for="@Model.TerminalId" class="form-control" id="txtTerminalId">
+
+            </div>
+
+            @*********************کد پذیرنده****************@
+            <div type="hidden" class="form-group">
+                @*<label style="float:right" asp-for="@Model.AcceptorId" for="exampleInputPassword1">کد پذیرنده</label>*@
+                <input readonly type="hidden" style="text-align:right" asp-for="@Model.AcceptorId" class="form-control" id="txtAcceptorID">
+            </div>
+
+            @*********************عبارت عبور****************@
+            <div type="hidden" class="form-group">
+                @*            <label style="float:right" asp-for="@Model.PassPhrase" for="exampleInputPassword1">عبارت عبور</label>
+                *@            <input readonly type="hidden" style="text-align:right" asp-for="@Model.PassPhrase" class="form-control" id="exampleInputPassword1">
+            </div>
+            @*        <button   hiddentype="button" class="btn btn-success btn-lg btn-block" onclick="getToke()"> دریافت توکن</button>
+            *@
+        </div>
+        <div class="col-3"> </div>
+
+    </div>
+</section>
+
+
+@section Script
+{
+<script>
+
+    debugger;
+     var IPGData ={};
+          IPGData.amount=parseInt( document.getElementById("txtAmount").value);
+             IPGData.TerminalId=document.getElementById("txtTerminalId").value;
+             IPGData.acceptorId=document.getElementById("txtAcceptorID").value;
+             IPGData.passPhrase=document.getElementById("exampleInputPassword1").value;
+             IPGData.IDWallet=document.getElementById("txtidwalet").value;
+             var jsonValue = JSON.stringify(IPGData);
+             console.log(jsonValue);
+             getToke();
+             function getToke()
+             {
+                 $.ajax({
+                    type: "POST",
+                    url: "https://geolearnr.ir/Payment/getToken_onclick",
+                    // The key needs to match your method's input parameter (case-sensitive).
+
+                    data:jsonValue ,
+                    contentType: "application/json; charset=utf-8",
+                    success: function(data){
+                    document.getElementById("tokenIdentity").value=data.token;
+                    console.log(data);
+                    },
+                    error: function(errMsg) {
+                        alert(errMsg);
+                    }
+                 });
+             }
+
+</script>
+}
+
+
+

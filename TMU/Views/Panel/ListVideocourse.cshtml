@@ -1,0 +1,196 @@
+﻿@model Data.TMU.Model.Course.ListCourseVideoViewModel
+@using Core.TMU.Convertor
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IPermision _Permition
+@inject Core.TMU.Service.ITMUService.ICourse _Course
+
+@{
+    var course = ViewBag.course as Data.TMU.Model.Course.Course;
+
+    ViewData["Title"] = @course.name + " لیست ";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+
+<main class="ContentPanel">
+    @{
+        if (Model.CountPage > 0)
+        {
+            <form asp-action="ListVideocourse" method="get" id="form">
+
+                <input type="hidden" id="pageid" name="pageid" value="1" />
+
+            </form>
+            <partial name="panelPartial" />
+
+            <div class="mainPanel">
+                <div class="IconPanel">
+                    <a href="/panel/creatVideocourse/@course.Id/@course.name" type="button" class="IC1"><span class="fe fe-filter fe-12 mr-2"></span>ویدیو جدید</a>
+
+                </div>
+                <div class="IconPanel">
+                    <div class="form-row-search">
+                        <form asp-action="ListVideocourse" method="get" id="form">
+                            <input type="hidden" asp-for="@course.Id" />
+                            <input type="hidden" id="pageid" name="pageid" value="1" />
+                            <div class="form-row-search">
+                                <label for="inputEmail4">نام ویدیو</label>
+                                <input type="text" class="form-control" id="inputAddress" value="@ViewBag.filtertitel" name="filtertitel" placeholder="نام ویدیو">
+                                <button type="submit" class="btngray">جستجو</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+                <div class="contentfull">
+                    <header>
+                        <h2> ویدیو @course.name</h2>
+                    </header>
+                    
+                    <div class="linner">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>وضعیت</th>
+                                    <th>نام ویدیو</th>
+                                    <th>زمان ویدیو</th>
+                                    <th>تاریخ ثبت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <form asp-action="Delet" method="post">
+                            <tbody id="myTable">
+                                    @{
+                                        foreach (var item in Model.ListcourseVideo)
+
+                                        {
+
+                                        <tr>
+                                            <td>
+                                                <div class=" custom-checkbox mb-3">
+                                                    <div class="custom-control custom-switch">
+                                                            @{
+                                                            <small class="mb-0 text-muted">@((item.Lock == true) ? "رایگان" : "قفل")</small>
+
+                                                            }
+
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.name</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                                @{
+                                                    string hour = item.Hour;
+                                                    string minet = item.minet;
+                                                    string secend = item.secend;
+                                                    Core.TMU.Convertor.ConvertTime.ConvertTimeSpan(ref hour, ref minet, ref secend);
+                                                    var time = hour + ":" + minet + ":" + secend;
+                                                }
+                                            <td>
+                                                <p class="mb-0 text-muted">@time</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td class="text-muted">@item.Date.ToPeString("dddd, dd, MMMM,yyyy")</td>
+                                            <td>
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                        @{
+
+                                                        <a href="/panel/UpdateVideocourse/@item.IdFC" title="ویرایش "><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                                                        <a href="" onclick="confirmAction(@item.IdFC)" title="حذف ویدیو "><i class="fa fa-remove"></i></a>
+                                                            if (item.fileCode != null)
+                                                            {
+                                                                if (_Course.IsFileExistByPath("wwwroot/video/FileCode", item.fileCode))
+                                                                {
+                                                                <a href="" onclick="Deletefilecourse(@item.IdFC)" title="حذف فایل ضمیمه ">
+                                                                    <i class="fa fa-file-archive-o"></i>
+                                                                </a>
+                                                                }
+                                                            }
+
+                                                        }
+
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        }
+                                    }
+
+
+                            </tbody>
+                            </form>
+
+
+                        </table>
+
+                    </div>
+                    @{
+                        if (Model.CountPage > 0)
+                        {
+                            <nav aria-label="Table Paging" class="my-3">
+                                <ul class="pagination justify-content-end mb-0">
+                                    @{
+
+                                        int Activeid = 1;
+                                        <a class="page-link" onclick="countpagePrev(@Activeid)">
+                                        <li class="page-item">قبلی</li></a>
+
+                                        for (int i = 1; i <= Model.CountPage; i++)
+                                        {
+                                            <a class="page-link" onclick="countpage(@i)">
+                                            <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                                            if (Model.IdPage == i)
+                                            {
+                                                Activeid = i;
+                                            }
+
+                                        }
+                                        <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                                        <li class="page-item">بعدی</li></a>
+
+                                    }
+                                </ul>
+                            </nav>
+                        }
+                    }
+                </div>
+
+            </div>
+        }
+        else
+        {
+              <div class="error-msg-box">
+                        <p>@_user.FindUser(User.Identity.Name).FullName عزیز ویدیویی در حال حاضر ثبت نشده است.</p>
+
+                    </div>
+        }
+    }
+
+</main>
+
+<script src="~/js/Home/NumberpagePanel.js"></script>
+<script>
+
+    function confirmAction(id) {
+        let confirmAction = confirm("آیا از حذف اطمینان دارید");
+        if (confirmAction) {
+            window.open("/panel/Deletevideocourse/" + id);
+        } else {
+            alert("حذف لغو شد");
+        }
+    }
+
+
+    function Deletefilecourse(id) {
+        let confirmAction = confirm("آیا از حذف فایل ضمیمه اطمینان دارید");
+        if (confirmAction) {
+            window.open("/panel/Deletefilecourse/" + id);
+        } else {
+            alert("حذف لغو شد");
+        }
+    }
+</script>

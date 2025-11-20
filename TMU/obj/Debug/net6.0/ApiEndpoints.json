@@ -1,0 +1,12 @@
+[
+  {
+    "ContainingType": "TMU.Controllers.CourseApiController",
+    "Method": "Search",
+    "RelativePath": "api/CourseApi/Search",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

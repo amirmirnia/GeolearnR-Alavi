@@ -1,0 +1,19 @@
+﻿<!-- Views/Sitemap/Sitemap.cshtml -->
+@model IEnumerable<Data.TMU.Model.sitemap.SitemapUrl>
+@{
+    var httpContext = ViewBag.HttpContext;
+    httpContext.Response.ContentType = "application/xml";
+}
+
+@*<?xml version="1.0" encoding="UTF-8"?>
+*@<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    @foreach (var url in Model)
+    {
+        <url>
+            <loc>@url.Loc</loc>
+            <lastmod>@(url.LastModified?.ToString("yyyy-MM-dd"))</lastmod>
+            <changefreq>@url.ChangeFrequency</changefreq>
+            <priority>@url.Priority</priority>
+        </url>
+    }
+</urlset>

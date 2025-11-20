@@ -1,0 +1,190 @@
+﻿@inject Core.TMU.Service.ITMUService.ICourse _course
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.Model.Course.Course> _gcourse
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.Model.Course.FileCourse> _gFcourse
+
+
+<div class="detailmoreVideobody">
+    @{
+        if (LCRB.UserIdentityIsAuthenticated)
+        {
+            if (_gcourse.GetById(LCRB.ModelId).Lock == false || _course.IsBuyCurseuser(LCRB.UserIdentityName, LCRB.ModelId) || (LCRB.IsLock == true && _gcourse.GetById(LCRB.ModelId).Lock == true))
+            {
+
+                <div class="videocoursevideo" id=@display>
+                    <video width="40%" controls>
+                        <source src="/video/Course/@LCRB.Pathvideo" type="video/mp4" />
+                    </video>
+                </div>
+            }
+        }
+    }
+    <div class="detailmoreVideo">
+
+        <div>
+            <span class="spancolor">@LCRB.row</span>
+            <p>@LCRB.titel</p>
+            @{
+                if (LCRB.UserIdentityIsAuthenticated)
+                {
+                    if (_gcourse.GetById(LCRB.ModelId).Lock == false)
+                    {
+                        <i class="fa fa-unlock" aria-hidden="true"></i>
+
+                    }
+                    else
+                    {
+                        if ((LCRB.IsLock == true && _gcourse.GetById(LCRB.ModelId).Lock == true))
+                        {
+                            <i class="fa fa-unlock" aria-hidden="true"></i>
+
+                        }
+                        else if ((_course.IsBuyCurseuser(LCRB.UserIdentityName, LCRB.ModelId) && _gcourse.GetById(LCRB.ModelId).Lock == true))
+                        {
+                            <i class="fa fa-unlock" aria-hidden="true"></i>
+
+                        }
+                        else if ((!_course.IsBuyCurseuser(LCRB.UserIdentityName, LCRB.ModelId) && _gcourse.GetById(LCRB.ModelId).Lock == true))
+                        {
+                            <i class="fa fa-lock" aria-hidden="true"></i>
+
+                        }
+
+
+                    }
+                }
+                else
+                {
+
+                    <i class="fa fa-lock" aria-hidden="true"></i>
+
+
+                }
+
+            }
+
+        </div>
+
+        <div>
+
+            <span class="spancolor">@LCRB.timevideo</span>
+            @{
+
+                <button class="btnparagraphcourse" @onclick="ShowDescription">توضیحات</button>
+                if (LCRB.UserIdentityIsAuthenticated)
+                {
+                    if (_gcourse.GetById(LCRB.ModelId).Lock == false || _course.IsBuyCurseuser(LCRB.UserIdentityName, LCRB.ModelId) || (LCRB.IsLock == true && _gcourse.GetById(LCRB.ModelId).Lock == true))
+                    {
+
+                        <span @onclick="play"><img src="/icon/iconVideo/Play.png" title="نمایش"/></span>
+                        <div class="HDCourse">
+                            <img src="/icon/iconVideo/Folder.png" title="فایل" />
+                            <a title="دانلود ویدیو دوره" href="@((_gcourse.GetById(LCRB.ModelId).Lock == false || _course.IsBuyCurseuser(LCRB.UserIdentityName, LCRB.ModelId)||(LCRB.IsLock == true && _gcourse.GetById(LCRB.ModelId).Lock==true))?"/Course/Download/"+LCRB.IdFC:"/")"><img src="/icon/iconVideo/download.png" title="دانلود"/></a>
+                            @{
+                                if (_gFcourse.GetById(LCRB.IdFC).fileCode != "" && _gFcourse.GetById(LCRB.IdFC).fileCode != null)
+                                {
+                                    <a title="دانلود فایل دوره" href="@((_gcourse.GetById(LCRB.ModelId).Lock == false || _course.IsBuyCurseuser(LCRB.UserIdentityName, LCRB.ModelId)|| (LCRB.IsLock == true && _gcourse.GetById(LCRB.ModelId).Lock == true))?"/Course/DownloadCode/"+LCRB.IdFC:"/")"><img src="/icon/iconVideo/Data.png" title="پیوست" /></a>
+
+                                }
+                            }
+                        </div>
+
+
+
+                    }
+                    else
+                    {
+                        <span @onclick="@(e=> playNotifikation("جهت مشاهده باید دوره را خریداری کنید","",""))"><img src="/icon/iconVideo/Play.png" title="نمایش" /></span>
+                        <span @onclick="@(e=> playNotifikation("جهت دانلود باید دوره را خریداری کنید","",""))"><img src="/icon/iconVideo/download.png" title="دانلود"/></span>
+
+                    }
+
+                }
+                else
+                {
+                    <span @onclick="@(e=> playNotifikation("برای استفاده از این قسمت ابتدا باید وارد سایت شوید","/Login","برای ورود از این لینک استفاده کنید"))"><img src="/icon/iconVideo/Play.png" title="نمایش"/></span>
+                    <span @onclick="@(e=> playNotifikation("برای استفاده از این قسمت ابتدا باید وارد سایت شوید","/Login","برای ورود از این لینک استفاده کنید"))"><img src="/icon/iconVideo/download.png" title="دانلود"/></span>
+
+                }
+            }
+
+
+        </div>
+
+    </div>
+
+    <div id=@displayDescriptin class="paragraphcourse">@((MarkupString)LCRB.description)</div>
+    <div id=@displayNotification class="paragraphcourseblue">
+        <p>@textnotification</p>
+        @{
+            if (namelinknotification != null && linknotification != null)
+            {
+                <a href="@linknotification">@namelinknotification</a>
+            }
+        }
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+@code {
+    string display = "videocoursevideohiden";
+    string displayDescriptin = "paragraphcoursehiden";
+    string displayNotification = "Notificationhiden";
+    string textnotification = "";
+    string namelinknotification = "";
+    string linknotification = "";
+    [Parameter]
+    public Data.TMU.Model.Course.ListCourseRowBlazorVideoViewModel LCRB { get; set; }
+
+
+}
+@functions {
+    public async Task play()
+    {
+        if (display == "videocoursevideoshow")
+        {
+            display = "videocoursevideohiden";
+        }
+        else
+        {
+            display = "videocoursevideoshow";
+
+        }
+
+    }
+    public async Task ShowDescription()
+    {
+        if (displayDescriptin == "paragraphcourseshow")
+        {
+            displayDescriptin = "paragraphcoursehiden";
+        }
+        else
+        {
+            displayDescriptin = "paragraphcourseshow";
+
+        }
+
+    }
+    public async Task playNotifikation(string text, string link, string namelink)
+    {
+        if (displayNotification == "Notificationshow")
+        {
+            displayNotification = "Notificationhiden";
+        }
+        else
+        {
+            displayNotification = "Notificationshow";
+            textnotification = text;
+            namelinknotification = namelink;
+            linknotification = link;
+
+        }
+
+    }
+}

@@ -1,0 +1,229 @@
+﻿@model Data.TMU.Model.Course.ListCourseViewModel
+@using Core.TMU.Convertor
+@using Data.TMU.Model.Course;
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IPermision _Permition
+@inject Core.TMU.Service.ITMUService.ICourse Course
+@inject Core.TMU.Service.ITMUService.IGeneric<UserCourse> _gUserCourse
+@inject Core.TMU.Service.ITMUService.ICourse _CComment
+
+
+@{
+    ViewData["Title"] = "لیست دوره ها";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+
+
+}
+@{
+    if (ViewBag.Notification != "")
+    {
+        @(await Html.RenderComponentAsync<TMU.Component.Alert.ShowAlert>(RenderMode.ServerPrerendered, new { textError = ViewBag.Notification }))
+
+    }
+}
+<main class="ContentPanel">
+    <form asp-action="Listcourse" method="get" id="form">
+
+        <input type="hidden" id="IdActive" name="IdActive" value="none" />
+        <input type="hidden" id="pageid" name="pageid" value="1" />
+
+    </form>
+    <partial name="panelPartial" />
+@*    <div class="errorBpanel">
+        @{
+            if (ViewBag.error != "")
+            {
+                @(await Html.RenderComponentAsync<TMU.Component.Alert.ShowErrorPanel>(RenderMode.ServerPrerendered, new { textError = ViewBag.error }))
+
+            }
+        }
+    </div>*@
+    <div class="mainPanel">
+        <div class="IconPanel">
+            <a href="/panel/creatcourse" type="button" class="IC1"><span class="fe fe-filter fe-12 mr-2"></span>ایجاد دوره جدید</a>
+
+        </div>
+        <div class="IconPanel">
+            <div class="form-row-search">
+                <form asp-action="Listcourse" method="get" id="form">
+                    <input type="hidden" id="IdActive" name="IdActive" value="none" />
+                    <input type="hidden" id="pageid" name="pageid" value="1" />
+                    <div class="form-row-search">
+                        <label>نام دوره</label>
+                        <input type="text" class="form-control" id="inputAddress" value="@ViewBag.filtertitel" name="filtertitel" placeholder="نام دوره">
+                        <label>تگ</label>
+                        <input type="text" class="form-control" id="inputAddress" value="@ViewBag.tag" name="tag" placeholder="تگ دوره">
+                        <button type="submit" class="btnblue">جستجو</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+        <div class="contentfull">
+            @{
+                @if (Model.Listcourse.Count() != 0)
+                {
+                    <header>
+                        <h2>لیست دوره ها</h2>
+                    </header>
+                    
+                    <div class="linner">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ردیف</th>
+                                    <th>وضعیت</th>
+                                    <th>عکس</th>
+                                    <th>نام دوره</th>
+                                    <th>قیمت دوره</th>
+                                    <th>مدرس</th>
+                                    <th>تاریخ ثبت</th>
+                                    <th>پیام</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myTable">
+                                    @{
+                                        int row = 0;
+                                        foreach (var item in Model.Listcourse)
+                                        {
+                                            row++;
+                                        <tr>
+                                            <td>
+                                                    @row
+                                            </td>
+                                            <td>
+                                                <div class=" custom-checkbox mb-3">
+                                                    <div class="custom-control custom-switch">
+                                                            @{
+                                                            <small class="mb-0 text-muted">@((item.Status == false) ? "در حال برگزاری" : "اتمام دوره")</small>
+                                                            }
+
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="avatarwhitoutborder-s">
+                                                    <img src="/Img/course/thum/@item.img" alt="@item.Titel">
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.name</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td>
+                                                @{
+                                                    if (float.Parse(item.price) == 0)
+                                                    {
+                                                        <p> رایگان</p>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p class="mb-0 text-muted">@((float.Parse(item.price)).ToString("N0"))</p>
+
+                                                    }
+                                                }
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@_user.FindUser(item.author).FullName</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td class="text-muted">@item.Date.ToPeString("dddd, dd, MMMM,yyyy")</td>
+                                            <td class="text-muted">@_CComment.GetCountCommentCourse(_user.FindUser(User.Identity.Name).Id,item.Id ,0,false)</td>
+                                            <td>
+
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                        @{
+                                                        <a class="dropdown-item-yellow" href="/panel/Updatecourse?id=@item.Id" title="ویرایش "><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                                                        <a href="/panel/Commentcourse?id=@item.Id" title="نظرات "><i class="fa fa-comments-o" aria-hidden="true"></i> </a>
+
+                                                            if (Course.GetCoutVideoCourse(item.Id) == 0)
+                                                            {
+                                                            <a class="dropdown-item-green" href="/panel/creatVideocourse/@item.Id" title="ثبت ویدیو"><i class="fa fa-video-camera" aria-hidden="true"></i></a>
+
+                                                                if (_gUserCourse.GetEntity(p => p.CourseId == item.Id) == null)
+                                                                {
+                                                                <a class="dropdown-item-red" href="" onclick="confirmAction(@item.Id)" title="حذف دوره "><i class="fa fa-remove"></i></a>
+
+                                                                }
+                                                                else
+                                                                {
+                                                                <a class="dropdown-item-red" href="" title="امکان حذف وجود ندارد-کاربری دوره را ثبت نام کرده است "><i class="fa fa-minus-circle"></i></a>
+
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+                                                            <a class="dropdown-item-blue" href="/panel/ListVideocourse/@item.Id" title="لیست ویدیو">
+                                                                <i class="fa fa-server" aria-hidden="true"></i>
+                                                            </a>
+                                                            }
+
+                                                        }
+
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        }
+                                    }
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+                    <nav aria-label="Table Paging" class="my-3">
+                        <ul class="pagination justify-content-end mb-0">
+                            @{
+
+                                int Activeid = 1;
+                                <a class="page-link" onclick="countpagePrev(@Activeid)">
+                                <li class="page-item">قبلی</li></a>
+
+                                for (int i = 1; i <= Model.CountPage; i++)
+                                {
+                                    <a class="page-link" onclick="countpage(@i)">
+                                    <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                                    if (Model.IdPage == i)
+                                    {
+                                        Activeid = i;
+                                    }
+
+                                }
+                                <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                                <li class="page-item">بعدی</li></a>
+
+                            }
+                        </ul>
+                    </nav>
+                }
+                else
+                {
+                    <div class="error-msg-box">
+                        <p>@_user.FindUser(User.Identity.Name).FullName عزیز دوره ای در حال حاضر ثبت نکرده اید</p>
+
+                    </div>
+                }
+            }
+
+        </div>
+
+    </div>
+
+    <script src="~/js/Home/NumberpagePanel.js"></script>
+    <script>
+        function confirmAction(id) {
+            let confirmAction = confirm("آیا از حذف اطمینان دارید");
+            if (confirmAction) {
+                window.open("/panel/Deletecourse/" + id);
+            } else {
+                alert("حذف لغو شد");
+            }
+        }
+    </script>
+</main>
+

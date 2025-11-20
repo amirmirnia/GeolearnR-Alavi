@@ -1,0 +1,95 @@
+﻿@model Data.TMU.Model.LoginViewModel
+@using DNTCaptcha.Core
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/Panel/login.css">
+    <link href="~/css/fontsite.css" rel="stylesheet" />
+    <link rel="icon" type="image/ico" href="/Img/More/favicon.ico">
+
+
+    <title>ورود</title>
+</head>
+
+<body>
+
+    <section class="LoginRejister">
+        <div class="divtotal">
+            <form asp-action="Login" method="post">
+                <div class="Logintext">
+                    <div class="headerimage">
+                        <a href="/"><img src="~/icon/login/Logo.png" alt="لوگو" class="logo"></a>
+                    </div>
+                    @{
+                        if (ViewBag.error!="")
+                        {
+                            <h1 class="h6 mb-3">@ViewBag.error</h1>
+                        }
+                        if (ViewBag.IsResetpassword == true)
+                        {
+                            <h1 class="h6 mb-3">تغییر پسورد با موفقیت انجام شد</h1>
+                        }
+                    }
+                    <input name="returnUrl" type="hidden" value="@ViewBag.returnUrl">
+                    <div class="input">
+                        <img src="~/icon/login/Profile.png" alt="" class="faicon">
+                        <input type="email" asp-for="Email" placeholder="ایمیل">
+                        <span asp-validation-for="Email"></span>
+                    </div>
+                    <div class="input">
+                        <img src="~/icon/login/Lock.png" alt="" class="faicon">
+
+                        <input type="password" asp-for="Password" placeholder="کلمه عبور">
+                    </div>
+
+                    <dnt-captcha asp-captcha-generator-max="9000"
+                                 asp-captcha-generator-min="1000"
+                                 asp-captcha-generator-language="Persian"
+                                 asp-captcha-generator-display-mode="ShowDigits"
+                                 asp-use-relative-urls="false"
+                                 asp-placeholder="کد امنیتی را وارد کنید"
+                                 asp-validation-error-message="کد امنیتی را درست وارد کنید"
+                                 asp-font-name="Tahoma"
+                                 asp-font-size="20"
+                                 asp-fore-color="#00000"
+                                 asp-back-color="red"
+                                 asp-text-box-class="text-box single-line form-control col-md-4"
+                                 asp-text-box-template="<div class='input-group col-md-4'><span class='input-group-addon'><span class='glyphicon glyphicon-lock'></span></span>{0}</div>"
+                                 asp-validation-message-class="text-danger"
+                                 asp-refresh-button-class="fa fa-refresh btn-sm"
+                                 asp-show-refresh-button="true"
+                                 asp-dir="rtl"
+                                 asp-use-noise="false" />
+                    <div class="LinlSocial">
+                        <div class="checkbox-remember">
+                            <input asp-for="RememberMe" type="checkbox" value="true">
+                            <label for="AcceptRules">
+                                مرا به خاطر بسپار
+                            </label>
+                        </div>
+                    </div>
+                    <div class="buttonlogin">
+                        <input type="submit" value="ورود" />
+                        <a href="/provider/Google">
+                            <img src="~/icon/login/Google.png" alt="google" class="Google"><p>
+                                Sign in with Google
+                            </p>
+                        </a>
+                    </div>
+                    <div class="Linl">
+
+                        <a href=""><img src="" alt=""><img src="~/icon/login/finger.png" alt=""> <p> <span>فراموشی </span>کلمه عبور </p></a>
+                        <a href="/Register"><img src="" alt=""><img src="~/icon/login/finger.png" alt=""> <p> <span>حساب </span> کاربری ندارید؟ </p></a>
+                    </div>
+                </div>
+            </form>
+
+            @* <div class="image">
+                <img src="~/icon/login/Icon.png" alt="ژئولرن ار">
+
+            </div> *@
+        </div>
+    </section>
+</body>
+</html>

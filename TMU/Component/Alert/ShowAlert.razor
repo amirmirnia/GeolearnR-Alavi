@@ -1,0 +1,31 @@
+﻿@using System.Threading.Tasks;
+
+
+<div id=@idnoti class="Notification">
+
+    <div class="Notificationdiv">
+        <p>@textError</p>
+        <i class="fa fa-check" aria-hidden="true"></i>
+
+    </div>
+</div>
+
+
+@code {
+    string idnoti = "Notificationshowfull";
+    [Parameter]
+    public string textError { get; set; }
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Your initialization code here
+        await SomeAsyncMethod(); // If you need to call an async method
+    }
+
+    private async Task SomeAsyncMethod()
+    {
+        await Task.Delay(4000);
+        idnoti = "NotificationshowfullHiden";
+    }
+}

@@ -1,0 +1,151 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.INews _news
+@inject Core.TMU.Service.ITMUService.IGeneric<baner> _gbaner
+@using Data.TMU.Model.baner;
+@using Microsoft.AspNetCore.Http
+@inject Core.TMU.Service.ITMUService.IPermision Permision
+@using System.Text.Json;
+@inject IHttpContextAccessor HttpContextAccessor
+@using System.Text.Encodings.Web;
+@using Core.TMU.Convertor
+@using Microsoft.AspNetCore.Authorization;
+@{
+    var news = _news.GetAllNews(1, null, null, 6, false);
+
+    List<Data.TMU.Model.Course.CartShop> cart = new List<Data.TMU.Model.Course.CartShop>();
+    var countcart = 0;
+    if (HttpContextAccessor.HttpContext.Session.Get("cart") != null)
+    {
+        cart = JsonSerializer.Deserialize<List<Data.TMU.Model.Course.CartShop>>(HttpContextAccessor.HttpContext.Session.Get("cart"));
+        countcart = cart.Sum(p => p.Count);
+    }
+
+}
+<html lang="en">
+<head>
+    <title>@ViewData["Title"]</title>
+    <base href="~/" />
+    @RenderSection("metatag",false)
+    @await Html.PartialAsync("_HomeStyle")
+</head>
+<body>
+    <div id="NotificationSendEmailJs" class="Notification">
+        <div class="Notificationdiv">
+            <p id="NotificationdivP"></p>
+            <i class="fa fa-check" aria-hidden="true"></i>
+        </div>
+    </div>
+    @*     <div id="msgDiv" >
+
+    </div> *@
+    @{
+        if (User.Identity.IsAuthenticated)
+        {
+            if (Permision.CheakPermissionAllow(9, _user.FindUser(User.Identity.Name).Id) == false)
+            {
+                @await Html.PartialAsync("ResponsivelPartial")
+            }
+        }
+        else
+        {
+            @await Html.PartialAsync("ResponsivelPartial")
+
+        }
+
+    }
+
+    <header>
+        @{
+            if (_gbaner.GetEntity(p => p.typebaner == "top") != null)
+            {
+                var top = _gbaner.GetEntity(p => p.typebaner == "top");
+                <a href="@top.link" title="@top.Titelbaner">
+                    <div class="advertitop">
+                        <img src="~/Img/baner/@top.img" alt="@top.Titelbaner" />
+                        @{
+                            if (top.ShowTime)
+                            {
+                                @(await Html.RenderComponentAsync<TMU.Component.Share.Timer>(RenderMode.ServerPrerendered, new { EndTime = top.dateEnd }))
+
+                            }
+                        }
+
+                    </div>
+                </a>
+            }
+            if (_gbaner.GetEntity(p => p.typebaner == "first") != null && HttpContextAccessor.HttpContext.Request.Cookies["AdvertisingFirst"] == null)
+            {
+                @await Component.InvokeAsync("AdvertisingFirst")
+                ;
+            }
+        }
+
+        <div class="header1">
+            <div class="autority">
+                @{
+                    if (User.Identity.IsAuthenticated)
+                    {
+                        <input type="hidden" id="nameuser" value="@(_user.FindUser(User.Identity.Name).FullName)" />
+                        <img src="~/Img/Userprofile/@_user.FindUser(User.Identity.Name).UserAvatar" alt="@_user.FindUser(User.Identity.Name).FullName " title="@_user.FindUser(User.Identity.Name).FullName ">
+                        <a href="/panel" id="login" href="#" title="@_user.FindUser(User.Identity.Name).FullName">@_user.FindUser(User.Identity.Name).FullName </a>
+                    }
+                    else
+                    {
+                        <a href="/" title="ژئولرن"><img src="~/icon/profile.png" alt="ژئو‌لرن‌آر"></a>
+                        <a id="login" title="ورود" href="/login">ورود</a>
+                        <a id="register" title="ثبت نام در ژئولرن‌آر" href="/Register">عضویت</a>
+                    }
+                }
+                <a id="Favarite" title="دانلود فایل های اختصاصی" href="/MoreFileDownload">محصولات دانلودی</a>
+            </div>
+            <div class="social">
+                <p>شبکه های اجتماعی</p>
+                <a href="https://wa.me/geolearnr" title="واتس آپ"><img src="~/icon/Whatsapp.png" alt="واتس‌آپ"></a>
+                <a href="http://instagram.com/geolearnr" title="اینستاگرام"><img id="~/img/instagram" src="icon/Instagram.png" alt="اینستاگرام"></a>
+                <a href="https://t.me/geolearnr" title="تلگرام"><img src="~/icon/Telegram.png" alt="تلگرام"></a>
+
+
+            </div>
+        </div>
+        <div class="header2">
+            <div class="logo">
+                <a href="/" title="ژئولرن"><img src="~/Img/Logo.png" alt="ژئولرن‌ار" title="ژئولرن‌ار"></a>
+
+            </div>
+            <div class="formsearch">
+                <form asp-action="AllCourse" method="get" id="formsearch">
+                    <div class="search">
+                        <button type="submit"><img src="~/icon/Search icon.png" alt="جستجو" title="جستجو"></button>
+                        <input type="text" id="term" name="term" placeholder="جستجوی آموزش...">
+                    </div>
+                </form>
+            </div>
+            <div class="info">
+                <div>
+                    <a id="cart" href="/Cart"><img src="~/icon/catd.png" alt="سبد خرید" title="سبد خرید"><span id="art">@countcart</span> <p>سبد خرید</p></a>
+                </div>
+                <div>
+                    <img src="~/icon/Backup.png" id="backup" alt="پشتیبانی"><p><span id="suport">پشتیبانی:</span>9114596785(98+)</p>
+                </div>
+
+            </div>
+        </div>
+        <div class="header3">
+
+            <div class="menu" id="myTopnav">
+                <a href="javascript:void(0);" class="icon-toggle" onclick="myFunction()"><i class="fa fa-reorder"></i></a>
+                <div class="menucontect">
+                    <a title="صفحه اصلی GeoLernR" id="menu" href="/">صفحه اصلی</a>
+                </div>
+
+                @await Html.PartialAsync("_NavbarHome")
+            </div>
+        </div>
+    </header>
+    @RenderBody()
+    @await Html.PartialAsync("_FooterLayout")
+    <button id="scrollToTop"><p>برو بالا</p></button>
+</body>
+@await Html.PartialAsync("_HomeScript")
+@RenderSection("Script",required: false)
+</html>

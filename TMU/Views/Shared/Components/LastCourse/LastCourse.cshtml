@@ -1,0 +1,52 @@
+﻿@model Data.TMU.Model.Course.ListCourseViewModel
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.ICourse _course
+@using System.Text.Encodings.Web
+
+@* <div class="card-course"> *@
+    @{
+
+        foreach (var item in Model.Listcourse)
+        {
+
+            <a href="/C/@item.ShortKey" title="@item.name">
+                <div class="card">
+                    <img src=@((item.img!=null)?"/Img/course/thum/"+item.img:"/Img/default.jpg") alt="@item.name">
+                    <h2>@item.name</h2>
+                    <p>
+                        @item.Titel
+                    </p>
+                    <div class="payment">
+                        @{
+                            var time = "";
+                            if (_course.IsandcountCourseVideo(item.Id).Item1)
+                            {
+
+                                (string x, string y, string z) = _course.GetTimeCourse(item.Id);
+                                time = x + ":" + y + ":" + z;
+                            }
+                            else
+                            {
+                                time = "00:00:00";
+                            }
+                        }
+                        <span class="time">@time</span>
+                        @{
+                            if (item.Lock == false)
+                            {
+                                <span class="mony">رایگان</span>
+                            }
+                            else
+                            {
+                                <span class="mony">@((float.Parse(item.price)).ToString("#,0 تومان"))</span>
+                            }
+                        }
+
+                    </div>
+                </div>
+            </a>
+
+
+        }
+    }
+@* </div> *@

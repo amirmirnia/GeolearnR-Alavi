@@ -1,0 +1,37 @@
+﻿@model Data.TMU.Model.News.ListNewsViewModel
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.INews _news
+@using System.Text.Encodings.Web
+
+<div class="card2-course">
+
+    @{
+
+        foreach (var item in Model.ListNews)
+        {
+
+
+            <a href="/N/@item.ShortKey" title="@item.TitelNews">
+                <div class="card2">
+                    <img src=@((item.image!=null)?"/Img/News/thum/"+item.image:"/Img/default.jpg") alt="@item.TitelNews">
+                    <div class="body">
+                        <h2>@item.TitelNews</h2>
+                        <p>
+                            @item.DESeo
+                        </p>
+                        <div class="view">
+                            <span>@item.CountView</span><i class="fa fa-eye"></i>
+                            <i class="fa fa-star checkedstar" aria-hidden="true"></i>
+                            <i class="fa fa-star checkedstar" aria-hidden="true"></i>
+                            <i class="fa fa-star checkedstar" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                            <i class="fa fa-star" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+
+        }
+    }
+</div>

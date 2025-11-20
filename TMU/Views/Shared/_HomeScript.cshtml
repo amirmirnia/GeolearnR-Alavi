@@ -1,0 +1,170 @@
+﻿ <!-- Bootstrap core JS-->
+<!-- Core theme JS-->
+<script src="~/js/scripts.js"></script>
+<script src="/js/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="~/CKEditorClassic/ckeditor.js"></script>
+<script src="~/CKEditorClassic/translations/fr.js"></script>
+<script src="~/js/Home/jssite.js"></script>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/js/Home/home.js"></script>
+ <script src="_framework/blazor.server.js"></script>
+<script src="_framework/blazor.webassembly.js"></script>
+<script src="~/js/signalr/dist/browser/signalr.js"></script>
+<script src="/js/jquery.validate.min.js"></script>
+<script src="/js/jquery.validate.unobtrusive.js"></script>
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IPermision Permision
+@{
+    if (User.Identity.IsAuthenticated && Permision.CheakPermissionAllow(9, _user.FindUser(User.Identity.Name).Id) == true)
+    {
+        <script src='~/js/signalr/Agentchat.js'></script>
+
+    }
+    else
+    {
+        <script src='~/js/signalr/Chat.js'></script>
+
+    }
+}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+
+<script>
+
+
+    function toggleParagraph(paragraphNumber) {
+        const paragraph = document.getElementById(`paragraph${paragraphNumber}`);
+        paragraph.style.display = (paragraph.style.display === 'none') ? 'block' : 'none';
+    }
+
+    $(document).ready(function () {
+        $("#term").autocomplete({
+            source: 'api/CourseApi/Search'
+        });
+    });
+
+    $(document).ready(function() {
+    $('#submitEmailNews').click(function(e) {
+        e.preventDefault(); // Prevent default anchor click behavior
+        const messageBox = document.getElementById('NotificationSendEmailJs');
+        var testvalue = $('#EmailNews').val(); // Get the value from the input field
+        var testurl = "/AddEmailSendNews?EmailNews="+testvalue; // Set your URL endpoint
+        $.ajax({
+            url: testurl,
+            type: "Get",
+            data: { testvalue: testvalue }, // Send data as an object
+             success: function(response) {
+                  if (response.success)
+                  {
+                       messageBox.style.display = 'flex';
+                        $('#NotificationdivP').html(""+response.message);
+                setTimeout(function() {
+                   messageBox.style.display = 'none'; // محو کردن div بعد از 3 ثانیه
+                }, 3000); // 3000 میلی‌ثانیه برابر با 3 ثانیه
+                  }
+                  else
+                  {
+                       messageBox.style.display = 'flex';
+                       $('#NotificationdivP').html(""+response.message);
+                setTimeout(function() {
+                   messageBox.style.display = 'none'; // محو کردن div بعد از 3 ثانیه
+                }, 3000); // 3000 میلی‌ثانیه برابر با 3 ثانیه
+                  }
+              
+            },
+            error: function(xhr, status, error) {
+                $('#NotificationdivP').html(""+error);
+            }
+        });
+    });
+});
+
+    function Addcart(id) {
+
+        $.ajax({
+            url: '/AddCart',
+            type: 'Get',
+            data: { id: id},
+            success: function (result) {
+                $("#art").html(result);
+            },
+            error: function () {
+                // Handle errors here
+            }
+        });
+    }
+    $(function () {
+        $("#Cart").load("/ShopCount");
+    });
+    window.onload = function () {
+        document.getElementById('adContainer').style.display = 'flex';
+    }
+
+    function closeAd() {
+        document.getElementById('adContainer').style.display = 'none';
+    }
+
+    $(document).ready(function () {
+        $('#chatshow').hide();
+        $('#chatshowicon').show();
+        $('#close').click(function () {
+            $('#chatshow').hide();
+            $('#chatshowicon').show();
+        });
+
+        $('#chatshowicon').click(function () {
+            $('#chatshowicon').hide();
+            $('#chatshow').show();
+        });
+    });
+
+    // کد JavaScript
+    const scrollToTopButton = document.getElementById('scrollToTop');
+
+    // تابعی برای حرکت به بالا
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth' // این برای ایجاد انیمیشن اسکرول است
+        });
+    }
+
+    // اضافه کردن رویداد کلیک به دکمه
+    scrollToTopButton.addEventListener('click', scrollToTop);
+
+
+
+    // اضافه کردن رویداد کلیک به دکمه
+    const showMessageButton = document.getElementById('ButtonNotificationJs');
+    const messageBox = document.getElementById('NotificationJs');
+
+    showMessageButton.addEventListener('click', () => {
+        // نمایش پیام
+        messageBox.style.display = 'flex';
+
+        // حذف پیام پس از 3 ثانیه
+        setTimeout(() => {
+            messageBox.style.display = 'none';
+        }, 3000);
+    });
+
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PK3TV1428F"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-PK3TV1428F');
+
+
+
+</script>
+
+
+
+
+
+

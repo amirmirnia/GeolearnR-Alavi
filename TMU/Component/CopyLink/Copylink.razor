@@ -1,0 +1,28 @@
+﻿@inject IJSRuntime JSRuntime
+
+
+<div class="LinkPage" @onclick="CopyTextToClipboard">
+    <div id="tagcopy">
+        <img src="img/more/copy.png" class="copy" alt="سبد خرید">
+    </div>
+    <span class="copyalert" id=@copyalert>کپی شد</span>
+</div>
+@code {
+    string copyalert = "copyalerthiden";
+    [Parameter]
+    public string Name { get; set; }
+    [Parameter]
+    public string Controller { get; set; }
+    [Parameter]
+    public string Slink { get; set; }
+
+   
+
+    private async Task CopyTextToClipboard()
+    {
+        copyalert = "copyalertshow";
+        string textToCopy = "https://geolearnr.ir/" + Controller + "/" + Slink;
+        await JSRuntime.InvokeVoidAsync("navigator.clipboard.writeText", textToCopy);
+    }
+
+}

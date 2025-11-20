@@ -1,0 +1,122 @@
+﻿@model Data.TMU.Model.Course.FileCourse
+@using Core.TMU.Convertor
+@inject Core.TMU.Service.ITMUService.IUser user
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.Model.Course.Course> Course
+@{
+    var course = Course.GetById(Model.IdC);
+    ViewData["Title"] = " ویدیو " + course.name;
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+
+}
+
+
+
+
+<main class="ContentPanel">
+    <partial name="panelPartial" />
+
+    <div class="mainPanel">
+        <div class="content">
+            <header>
+                <h2>ویرایش ویدیو @course.name</h2>
+            </header>
+            <div>
+                <form asp-action="UpdateVideocourse" method="post" enctype="multipart/form-data">
+                    <div class="col-12 col-xl-10">
+                        <input asp-for="author" type="hidden" value="@(User.Identity.Name)">
+                        <input type="hidden" asp-for="Date" value="@DateTime.Now">
+                        <input type="hidden" asp-for="file" value="@Model.file">
+                        <input type="hidden" asp-for="fileCode" value="@Model.fileCode">
+
+
+                        <input type="hidden" asp-for="IdC">
+                        <input type="hidden" asp-for="IdFC">
+
+
+                        <p class="mb-4">اطلاعات خواسته شده را تکمیل نمایید.</p>
+                        <div class="form-row form-panel">
+                            <div class="form-input">
+                                <label for="firstname">نام</label>
+                                <input asp-for="name" readonly type="text" id="firstname" class="form-control">
+                                <span asp-validation-for="name"></span>
+                            </div>
+                            @{
+                                if (Course.GetById(Model.IdC).Lock == true)
+                                {
+                                    <div class="form-group mb-3">
+                                        <input type="checkbox" asp-for="Lock" value="true">
+                                        <label for="vehicle1"> رایگان باشد </label><br>
+                                    </div>
+                                }
+                            }
+                            
+
+                            <div class="form-input">
+                                <label for="lastname">ساعت</label>
+                                <input asp-for="Hour" type="text" min=0 max=60 class="form-control">
+                                <span asp-validation-for="Hour"></span>
+                            </div>
+                            <div class="form-input">
+                                <label for="lastname">دقیقه</label>
+                                <input asp-for="minet" type="text" min=0 max=60 class="form-control">
+                                <span asp-validation-for="minet"></span>
+                            </div>
+                            <div class="form-input">
+                                <label for="lastname">ثانیه</label>
+                                <input asp-for="secend" type="text" min=0 max=60 class="form-control">
+                                <span asp-validation-for="secend"></span>
+                            </div>
+                            <div class="form-input">
+                                <label for="lastname">ترتیب</label>
+                                <input asp-for="sort" type="text" min=0 class="form-control">
+                                <span asp-validation-for="sort"></span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+                        <p>توضیح ویدیو </p>
+                        <textarea asp-for="description" cols="80" rows="10" id="editor" maxlength="538"></textarea>
+                        <span asp-validation-for="description"></span>
+
+                        <hr class="my-4">
+                        <div class="form-group">
+                            <div class="form-group mb-3">
+                                <label for="customFile">فایل ویدیو را انتخاب کنید</label>
+                                <div class="custom-file">
+                                    <input name="filevideo" type="file" multiple class="custom-file-input" id="customFile">
+                                    <label class="custom-file-label" for="customFile">انتخاب فایل</label>
+                                    <span asp-validation-for="file"></span>
+
+                                </div>
+                            </div>
+
+                        </div>
+                        <hr class="my-4">
+                        <div class="form-group">
+                            <div class="form-group mb-3">
+                                <label for="customFile">فایل(کدو...) ویدیو را انتخاب کنید-اختیاری</label>
+                                <div class="custom-file">
+                                    <input name="fileCode" type="file" multiple class="custom-file-input" id="customFile">
+                                    <label class="custom-file-label" for="customFile">انتخاب فایل</label>
+                                    <span asp-validation-for="fileCode"></span>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="form-row">
+                            <div class="col-md-6">
+                            </div>
+                            <div class="col-md-6 text-right">
+                                <button type="submit" class="btnInsertcomment">ویرایش</button>
+                            </div>
+                        </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</main>
+@section script{
+    <script src="~/js/Ceditor/CKpanel.js"></script>
+
+    }

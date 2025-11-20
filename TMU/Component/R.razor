@@ -1,0 +1,21 @@
+﻿
+
+
+<h1>Hello from MyComponent!</h1>
+
+<h1>Counter</h1>
+
+<p role="status">Current count: @currentCount</p>
+
+<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+
+@code {
+    [Parameter]
+    public string a { get; set; }
+    string currentCount = "";
+    private void IncrementCount()
+    {
+        currentCount = a + currentCount;
+    }
+
+}

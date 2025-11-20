@@ -1,0 +1,43 @@
+﻿@using Data.TMU.Model
+@model registerUser
+@{
+    Layout = null;
+}
+<link href="~/css/fontsite.css" rel="stylesheet" />
+<style>
+    body {
+        margin-top: 3em;
+        text-align: center;
+        direction: rtl;
+        display: flex;
+        flex-direction: row-reverse;
+        background: url(../../Img/More/article-pattern.png);
+        justify-content: center;
+        background-color:#fdfdfd;
+    }
+    .alert{
+            margin-bottom: 5em;
+    }
+    .btn{
+            margin-bottom: 5em;
+    background-color: #e1ecf5;
+    padding: 1em;
+    text-decoration: none;
+    }
+</style>
+
+<body class="light rtl">
+    <div class="wrapper vh-100">
+        <div class="row align-items-center h-100">
+            <form class="col-lg-3 col-md-4 col-10 mx-auto text-center">
+                <div class="mx-auto text-center my-4">
+                    <a href="/" title="GeolearnR"><img src="~/Img/More/Loader.png" alt="" srcset=""></a>
+                    <h4 class="my-3">ثبت نام با موفقیت انجام شد</h4>
+                </div>
+                <div class="alert alert-success" role="alert"> @Model.FullName عزیز! لطفا جهت فعال سازی حساب کاربری خود به ایمیل خود مراجعه کنید </div>
+                <a href="/login" class="btn btn-lg btn-primary btn-block">صفحه ورود</a>
+            </form>
+        </div>
+    </div>
+    @await Html.PartialAsync("_HomeScript");
+</body>

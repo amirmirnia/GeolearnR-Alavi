@@ -1,0 +1,133 @@
+﻿@using System.Timers
+@{
+    for (int i = 0; i < (listimg.ListSlider.Count); i++)
+    {
+
+        if (curentindex == i)
+        {
+            if (isVideo == true)
+            {
+                <video width="620" height="440" controls>
+                    <source type="video/mp4">
+                    <source src="movie.ogg" type="video/ogg">
+                    Your browser does not support the video tag.
+                </video>
+            }
+            else
+            {
+                if (listimg.ListSlider[i].ShowTitel == true)
+                {
+                    <a href="@listimg.ListSlider[i].Link" target="_blank" title="@listimg.ListSlider[i].NameSlider"><img src="Img/Slider/Org/@listimg.ListSlider[i].FileName" title="@listimg.ListSlider[i].NameSlider" alt="@listimg.ListSlider[i].NameSlider" /></a>
+
+                }
+                else
+                {
+                    <img src="Img/Slider/Org/@listimg.ListSlider[i].FileName" title="@listimg.ListSlider[i].NameSlider" alt="@listimg.ListSlider[i].NameSlider" />
+
+                }
+            }
+
+        }
+        else
+        {
+            if (isVideo == true)
+            {
+                <video style="display:none" width="620" height="440" controls>
+                    <source type="video/mp4">
+                    <source src="movie.ogg" type="video/ogg">
+                    Your browser does not support the video tag.
+                </video>
+            }
+            else
+            {
+                if (listimg.ListSlider[i].IsActive == true)
+                {
+                    <a style="display:none" href="@listimg.ListSlider[i].Link" target="_blank" title="@listimg.ListSlider[i].NameSlider"><img style="display:none" src="~/Img/Slider/Org/@listimg.ListSlider[i].FileName" title="@listimg.ListSlider[i].NameSlider" alt="@listimg.ListSlider[i].NameSlider" /></a>
+
+                }
+                else
+                {
+                    <img style="display:none" src="~/Img/Slider/Org/@listimg.ListSlider[i].FileName" title="@listimg.ListSlider[i].NameSlider" alt="@listimg.ListSlider[i].NameSlider" />
+
+                }
+            }
+
+        }
+
+    }
+
+}
+<div class="dot">
+    @{
+        for (int i = 0; i < (listimg.ListSlider.Count); i++)
+        {
+            var numberdot = i;
+            <button class=@((curentindex==i)?"dot-dot Avtivedot":"dot-dot") value="@i" @onclick="@(e => dot(numberdot))">
+            </button>
+        }
+    }
+</div>
+<div class="sliderrow">
+    <button class="next" value="بعدی" @onclick="next">
+        <i class="fa fa-chevron-right"></i>
+    </button>
+    <button class="prev" value="قبلی" @onclick="prev">
+        <i class="fa fa-chevron-left"></i>
+    </button>
+</div>
+@code {
+    private System.Timers.Timer timer;
+
+    int curentindex = 0;
+    [Parameter]
+    public Data.TMU.Model.Slider.ListSliderViewModel listimg { get; set; }
+    [Parameter]
+    public bool isVideo { get; set; }
+
+    protected override void OnInitialized()
+    {
+
+        timer = new System.Timers.Timer(5000); // تنظیم تایمر برای 3 ثانیه
+        timer.Elapsed += OnTimerElapsed;
+        timer.AutoReset = true; // فعال‌سازی خودکار
+        timer.Enabled = true; // فعال‌سازی تایمر
+    }
+    private void OnTimerElapsed(object sender, System.Timers.ElapsedEventArgs e)
+    {
+        InvokeAsync(() => next()); // فراخوانی تابع Next در زمینه UI
+    }
+    public void dot(int k)
+    {
+        curentindex = k;
+    }
+
+    public void next()
+    {
+        curentindex++;
+        if (curentindex > (listimg.ListSlider.Count) - 1)
+        {
+            curentindex = 0;
+        }
+        StateHasChanged(); // به‌روزرسانی UI
+
+    }
+    public void prev()
+    {
+        curentindex--;
+        if (curentindex < 0)
+        {
+            curentindex = (listimg.ListSlider.Count) - 1;
+        }
+        StateHasChanged(); // به‌روزرسانی UI
+    }
+
+    public void Dispose() // متد برای آزادسازی منابع
+    {
+        if (timer != null)
+        {
+            timer.Stop();
+            timer.Dispose();
+        }
+
+    }
+}

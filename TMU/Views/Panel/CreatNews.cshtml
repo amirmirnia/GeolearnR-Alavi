@@ -1,0 +1,112 @@
+﻿@model Data.TMU.Model.News.News
+@using Core.TMU.Convertor
+@inject Core.TMU.Service.ITMUService.IUser user
+@inject Core.TMU.Service.ITMUService.INews news
+@{
+    ViewData["Title"] = "ایجاد مقاله جدید";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+<link href="~/ckeditor/contents.css" rel="stylesheet" />
+<script src="~/ckeditor/ckeditor.js"></script>
+
+
+<main class="ContentPanel">
+    @*    <form asp-action="ListUser" method="get" id="form">
+
+    <input type="hidden" id="IdActive" name="IdActive" value="none" />
+
+    </form>*@
+    <partial name="panelPartial" />
+
+    <div class="mainPanel">
+        <div class="contentfull">
+            <header>
+                <h2>ثبت مقاله جدید</h2>
+            </header>
+
+            <form asp-action="CreatNews" method="post">
+                <div class="col-12 col-xl-10">
+                    <input asp-for="author" type="hidden" value="@User.Identity.Name">
+                    <input type="hidden" asp-for="DetaNews" value="@DateTime.Now">
+                    <input type="hidden" asp-for="CountView" value="0">
+                    <p class="mb-4">اطلاعات خواسته شده را تکمیل نمایید.</p>
+                    <div class="form-row form-panel">
+                        <div class="form-group col-md-6">
+                            <label for="firstname">عنوان مقاله</label>
+                            <input asp-for="TitelNews" type="text" id="firstname" class="form-control">
+                            <span asp-validation-for="TitelNews"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="firstname">تیتر مقاله</label>
+                            <input asp-for="SubjectNews" type="text" id="firstname" class="form-control">
+                            <span asp-validation-for="SubjectNews"></span>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="lastname">هایلایت مقاله</label>
+                            <input asp-for="Mark" type="text" id="firstname" class="form-control">
+                            <span asp-validation-for="Mark"></span>
+                        </div>
+                        <div class="form-input">
+                            <label for="lastname">ردیف</label>
+                            <input asp-for="Sort" type="text" value="@news.GetCountNews()" class="form-control">
+                            <span asp-validation-for="Sort"></span>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="lastname">کلمات کلیدی را با - انتخاب کنید</label>
+                            <input asp-for="Tags" type="text" id="lastname" class="form-control">
+                            <span asp-validation-for="Tags"></span>
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+                    <p>توضیح دوره-سئو-160 تا 360</p>
+                    <textarea asp-for="DESeo" type="text" rows="8" cols="55" id="firstname"></textarea>
+                    <span asp-validation-for="DESeo"></span>
+                    <hr class="my-4">                        <div class="row mb-4">
+                        <div class="col-md-12">
+                            <div class="card shadow">
+                                <div class="card-body">
+                                    <h5 class="card-title">ویرایشگر</h5>
+                                    <p>متن مورد نیاز خود را در ویرایشگر زیر وارد کنید</p>
+                                    <!-- Create the editor container -->
+
+                                    <textarea asp-for="DescriptionNews" id="editor"></textarea>
+                                    <span asp-validation-for="DescriptionNews"></span>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="col-md-6">
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btnInsertcomment">ثبت مقاله</button>
+                        </div>
+                    </div>
+
+            </form>
+
+
+        </div>
+
+
+
+
+    </div>
+
+
+</main>
+@section script{
+    @* <script src="~/js/Ceditor/CKpanel.js"></script> *@
+    <script>
+        CKEDITOR.replace('editor', {
+
+            height: 220,
+            allowedContent: true
+        });
+    </script>
+
+}

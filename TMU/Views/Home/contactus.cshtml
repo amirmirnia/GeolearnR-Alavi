@@ -1,0 +1,67 @@
+﻿@model Data.TMU.Model.UserCountactUsViewModel
+
+@{
+    ViewData["Title"] = "ارتباط با ما";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+<link rel="stylesheet" href="~/css/Home/countactus.css">
+
+<section class="ContactUs">
+    <div class="info">
+        <div class="W1"></div>
+        <div class="W2"></div>
+        <div class="W3"></div>
+        <div class="cardContactUs">
+            <P id="header"><img src="/icon/Countactus/contact us.png" />راه های ارتباطی</P>
+            <P><img src="/icon/Countactus/Phone Number.png" /><label>شماره تماس:01144998066</label></P>
+            <P><img src="/icon/Countactus/Yellow Email.png" /><label>ایمیل:geolearnr@gmail.com</label></P>
+            <P><img src="/icon/Countactus/Location.png" /><label>آدرس:مازندران-نور-پردیس منابع طبیعی و علوم دریایی دانشگاه تربیت مدرس</label></P>
+        </div>
+        <div class="cardContactUs">
+            <P id="header"><img src="/icon/Countactus/Yellow Profile.png" />مدیر موسسه:<label>دکتر سید جلیل علوی</label></P>
+            <P><img src="/icon/Countactus/Phone Number.png" />شماره تماس:09111580097</P>
+            <P><img src="/icon/Countactus/Yellow Email.png" /><label>ایمیل: j.alavi@modares.ac.ir</label></P>
+        </div>
+        <div class="cardContactUs">
+            <P id="header"><img src="/icon/Countactus/Yellow Profile.png" />مدیر آموزش:<label>دکتر زهرا نوری</label> </P>
+            <P><img src="/icon/Countactus/Phone Number.png" />شماره تماس:09332094369</P>
+            <P><img src="/icon/Countactus/Yellow Email.png" />ایمیل:znouri9@gmail.com</P>
+        </div>
+        <div class="cardContactUs">
+            <P id="header"><img src="/icon/Countactus/Yellow Profile.png" />پشتیبانی:<label>سید امیر حسین میرنیا</label> </P>
+            <P><img src="/icon/Countactus/Yellow Email.png" />ایمیل:s.amirmirnia@gmail.com</P>
+        </div>
+    </div>
+    <form asp-action="contactus" method="post">
+        <div class="form">
+            <h3>فرم تماس با ما</h3>
+            <p>از طریق فرم زیر در اسرع وقت پاسخگو شما هستیم</p>
+            <div class="D2">
+                <div class="divborder">
+                    <img src="/icon/Countactus/Profile.png" />
+                    <input asp-for="FullName" type="text" placeholder="نام و نام خانوادگی" />
+                </div>
+                <div class="divborder">
+                    <img src="/icon/Countactus/Phone.png" />
+                    <input asp-for="Phone" type="text" placeholder="شماره تماس" />
+                </div>
+            </div>
+            <div class="D1">
+
+                <img src="/icon/Countactus/Email.png" />
+                <input asp-for="Email" type="email" placeholder="ایمیل" />
+            </div>
+            <div class="D1">
+                <img src="/icon/Countactus/Tag.png" />
+                <input asp-for="Titel" type="text" placeholder="موضوع" />
+            </div>
+            <div class="D1">
+                <textarea asp-for="Text" name="Text" id="" cols="30" rows="10" placeholder="متن پیام"></textarea>
+            </div>
+            <div class="submitform">
+                <input type="submit" value="ارسال پیام" />
+            </div>
+        </div>
+    </form>
+
+</section>

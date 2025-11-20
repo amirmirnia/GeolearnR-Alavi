@@ -1,0 +1,100 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.INews _news
+@using Microsoft.AspNetCore.Http
+@using System.Text.Json;
+@inject IHttpContextAccessor HttpContextAccessor
+@using System.Text.Encodings.Web;
+@using Core.TMU.Convertor
+@using Microsoft.AspNetCore.Authorization;
+@{
+    var news = _news.GetAllNews(1, null, null, 6, false);
+
+    List<Data.TMU.Model.Course.CartShop> cart = new List<Data.TMU.Model.Course.CartShop>();
+   var countcart =0;
+    if (HttpContextAccessor.HttpContext.Session.Get("cart") != null)
+    {
+        cart = JsonSerializer.Deserialize<List<Data.TMU.Model.Course.CartShop>>(HttpContextAccessor.HttpContext.Session.Get("cart"));
+         countcart = cart.Sum(p => p.Count);
+    }
+    
+}
+<html lang="en">
+<head>
+
+    
+    <title>@ViewData["Title"]</title>
+    <base href="~/" />
+
+    @RenderSection("metatag",false)
+    @await Html.PartialAsync("_HomeStyle")
+</head>
+<body>
+    <header>
+        <div class="header1">
+            <div class="autority">
+                @{
+                    if (User.Identity.IsAuthenticated)
+                    {
+                        <img src="~/Img/Userprofile/@_user.FindUser(User.Identity.Name).UserAvatar" alt="@_user.FindUser(User.Identity.Name).FullName ">
+                        <a href="/panel" id="login" href="#">@_user.FindUser(User.Identity.Name).FullName </a>
+                    }
+                    else
+                    {
+                        <a href="/" title="ژئولرن"><img src="~/icon/profile.png" alt=""></a>
+                        <a id="login" title="ورود" href="/login">ورود</a>
+                        <a id="register" href="/rejister">عضویت</a>
+                    }
+                }
+                <a id="Favarite" href="#">علاقه مندی ها</a>
+            </div>
+            <div class="social">
+                <p>شبکه های اجتماعی</p>
+                <a href="http://" title="واتس آپ"><img src="~/icon/Whatsapp.png"></a>
+                <a href="http://" title="اینستاگرام"><img id="~/img/instagram" src="icon/Instagram.png" alt=""></a>
+                <a href="http://" title="تلگرام"><img src="~/icon/Telegram.png" alt=""></a>
+
+
+            </div>
+        </div>
+        <div class="header2">
+            <div class="logo">
+                <a href="/" title="ژئولرن"><img src="~/Img/Logo.png" alt="ژئولرن ار"></a>
+
+            </div>
+            <div class="formsearch">
+                <form asp-action="AllCourse" method="get" id="formsearch">
+                    <div class="search">
+                        <button type="submit"><img src="~/icon/Search icon.png" alt="" srcset=""></button>
+                        <input type="text" id="term" name="term" placeholder="">
+                    </div>
+                </form>
+            </div>
+            <div class="info">
+                <div>
+                    <a id="cart" href="/Cart"><img src="~/icon/catd.png" alt="سبد خرید"><span id="art">@countcart</span> <p>سبد خرید</p></a>
+                </div>
+                <div>
+                    <img src="~/icon/Backup.png" id="backup" alt="" srcset=""><p><span id="suport">پشتیبانی:</span>  9114596785(+98) </p>
+                </div>
+
+            </div>
+        </div>
+        <div class="header3">
+
+            <div class="menu" id="myTopnav">
+                <a href="javascript:void(0);" class="icon-toggle" onclick="myFunction()"><i class="fa fa-reorder"></i></a>
+                <div class="menucontect">
+                    <a id="menu" href="/">صفحه اصلی</a>
+                </div>
+
+                @await Html.PartialAsync("_NavbarHome")
+            </div>
+        </div>
+    </header>
+    @RenderBody()
+    @await Html.PartialAsync("_FooterLayout")
+</body>
+@await Html.PartialAsync("_HomeScript")
+@RenderSection("Script",required: false)
+
+</html>

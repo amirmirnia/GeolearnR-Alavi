@@ -1,0 +1,117 @@
+﻿@model Data.TMU.Model.FileDownload.ListFiledownloadUserViewModel
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IFDownload _IFDownload
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.Model.FileDownload.FileDownload> _gfiledownload
+
+@using System.Text.Encodings.Web;
+
+@{
+    ViewData["Title"] = "فایل های خریداری شده";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<main class="ContentPanel">
+    <form asp-action="ListFileDownloadUser" method="get" id="form">
+
+        <input type="hidden" id="pageid" name="pageid" value="1" />
+
+    </form>
+    <partial name="panelPartial" />
+
+    <div class="mainPanel">
+
+        <div class="contentfull">
+            @{
+                @if (Model.list.Count() != 0)
+                {
+                    <header>
+                        <h2>فایل خریداری شده</h2>
+                    </header>
+                    <div class="linner">
+
+                        <div>
+                            <table>
+                                <tr>
+                                    <th>ردیف</th>
+                                    <th>عکس</th>
+                                    <th>عنوان فایل</th>
+                                    <th>ثبت کننده</th>
+                                    <th>صفحه</th>
+                                    <th>دانلود</th>
+
+                                </tr>
+
+
+                                @{
+                                    int o = 0;
+                                    foreach (var item in Model.list)
+                                    {
+                                        o++;
+                                        <tr>
+                                            <td>@o</td>
+                                            <td><img src="~/Img/FileDownload/thum/@_gfiledownload.GetById(item.IdFD).img" title="@item.name" /></td>
+                                            <td>@item.name</td>
+                                            <td>@_user.FindUser(item.author).FullName</td>
+                                            <td><a href="/FileDownload/@item.IdFD/@UrlEncoder.Default.Encode(item.name.Replace(" ", "-"))" title="@item.name">مشاهده</a></td>
+                                            <td>
+                                                <a class="DownloadFD" title="دانلود  @item.name" href="@((_gfiledownload.GetById(item.IdFD).Lock == false || _IFDownload.IsBuyFileDownloaduser(User.Identity.Name, item.IdFD))?"/FileDownload/FDDownload/"+item.IdFD:"/")">
+                                                    دانلود فایل
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </table>
+                        </div>
+
+
+                        @{
+                            if (Model.CountPage > 0)
+                            {
+                                <nav aria-label="Table Paging" class="my-3">
+                                    <ul class="pagination justify-content-end mb-0">
+                                        @{
+
+                                            int Activeid = 1;
+                                            <a class="page-link" onclick="countpagePrev(@Activeid)">
+                                            <li class="page-item">قبلی</li></a>
+
+                                            for (int i = 1; i <= Model.CountPage; i++)
+                                            {
+                                                <a class="page-link" onclick="countpage(@i)">
+                                                <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                                                if (Model.IdPage == i)
+                                                {
+                                                    Activeid = i;
+                                                }
+
+                                            }
+                                            <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                                            <li class="page-item">بعدی</li></a>
+
+                                        }
+                                    </ul>
+                                </nav>
+                            }
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="error-msg-box">
+                        <p>@_user.FindUser(User.Identity.Name).FullName عزیز فایلی در حال حاضر خریداری نکرده اید</p>
+                        <p>جهت خرید فایل مورد نظر اقدام نمایید</p>
+                    </div>
+
+
+                }
+            }
+
+
+        </div>
+
+    </div>
+
+
+</main>
+<script src="~/js/Home/NumberpagePanel.js"></script>

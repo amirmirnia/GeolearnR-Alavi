@@ -1,0 +1,74 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.INavbar _Nav
+@inject Core.TMU.Service.ITMUService.INews _news
+@using Core.TMU.Convertor
+@{
+    var listnav = _Nav.GetAllNavbar(1, null, 50, "خبری");
+}
+
+@{
+    foreach (var item in listnav.ListNavbar)
+    {
+        if (item.ParentId == 0)
+        {
+            <div class="menucontect">
+                @{
+                    if (_Nav.IsParent(item.Id))
+                    {
+                        <a id="menu">
+                            @item.TitelNav<i class="fa fa-angle-down" aria-hidden="true"></i>
+                            <div>
+                                @{
+                                    foreach (var item2 in _Nav.GetSubNavbar(item.Id))
+                                    {
+
+                                        if (_Nav.GetSubNavbar(item2.Id).Count != 0)
+                                        {
+                                            <li class="submenu">
+                                                @item2.TitelNav<i class="fa fa-angle-left mr-3" aria-hidden="true"></i>
+                                                <div class="sub-submenu" title="@item2.TitelNav">
+                                                    @{
+                                                        foreach (var item3 in _Nav.GetSubNavbar(item2.Id))
+                                                        {
+                                                            <a id="linksubmenu" href="@item3.linkAdres" title="@item3.TitelNav">@item3.TitelNav</a>
+                                                        }
+                                                    }
+                                                </div>
+                                            </li>
+                                        }
+                                        else
+                                        {
+                                            if (_Nav.IsParent(item2.Id))
+                                            {
+                                                <li> @item2.TitelNav</li>
+                                            }
+                                            else
+                                            {
+                                                <a id="linksubmenu" href="@item2.linkAdres" title="@item2.TitelNav">@item2.TitelNav</a>
+
+                                            }
+
+                                        }
+                                    }
+                                }
+                            </div>
+                        </a>
+                    }
+                    else
+                    {
+                        <a id="menu menu-link" href="@item.linkAdres" title="@item.TitelNav">@item.TitelNav</a>
+                    }
+                }
+            </div>
+        }
+
+    }
+}
+@* @{
+    if (User.Identity.IsAuthenticated)
+    {
+        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="/panel">پنل</a></li>
+
+    }
+} *@
+

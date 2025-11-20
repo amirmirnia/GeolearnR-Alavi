@@ -1,0 +1,321 @@
+﻿.video {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.video .logo-video {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .video .logo-video h2 {
+        font-size: xxx-large;
+        font-weight: bold;
+    }
+
+    .video .logo-video img {
+        width: 20em;
+    }
+
+.video .search-video {
+    display: flex;
+    flex-direction: row;
+    margin: 0 0 3em 0;
+}
+
+    .video .search-video img {
+        width: 1.5em;
+    }
+
+.card-videop img {
+    border-radius: 1em;
+    border-radius: 1em;
+    width: 30em;
+}
+
+.video .search-video input[type="text"] {
+    margin: 0 1em;
+    border: 0;
+    text-align: right;
+    font-size: x-large;
+}
+
+.number-video img {
+    width: 1em;
+}
+
+ul {
+    list-style-type: none;
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+}
+
+.number-video {
+    margin-top: 2em;
+}
+
+    .number-video li {
+        margin: 0 0.7em;
+    }
+
+.card-video-detail img {
+    width: 1em;
+    margin: 0 0 0 0.2em;
+}
+
+.card-video-detail span {
+    margin: 0 0 0 0.5em;
+    color: #9b9b9a;
+}
+
+.card-videop {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 1em 2em;
+}
+
+.card-video-detail {
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+}
+
+    .card-video-detail h2 {
+        font-size: x-large;
+        font-weight: bold;
+    }
+
+.card-video {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row-reverse;
+    justify-content: center;
+}
+
+.moreVideo {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+    .moreVideo .moreVideodetali {
+    }
+
+    .moreVideo .moreVideo-video {
+        margin: 0 2em 2em 2em;
+    }
+
+    .moreVideo .videoshare {
+        margin: 1em 0;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+        .moreVideo .videoshare img {
+            width: 1.5em;
+            padding: 0 0.6em;
+        }
+
+    .moreVideo .titelvideo {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .moreVideo .titelvideo img {
+            margin: 0 0.4em;
+            width: 1.5em;
+        }
+
+    .moreVideo .moreVideo-video .videosource video {
+        width: 100%;
+        border: 2px solid #a6a6a6;
+    }
+
+    .moreVideo .videoshare a {
+        background-color: #167f60;
+        color: yellow;
+        padding: 0.3em 0.2em;
+        border-radius: 0.5em;
+        margin: 0 1em;
+    }
+
+    .moreVideo .videoshare {
+        display: flex;
+        align-items: center;
+    }
+
+        .moreVideo .videoshare .linkshare {
+            display: flex;
+            align-items: center;
+            padding: 0.1em 0.2em;
+        }
+
+            .moreVideo .videoshare .linkshare p {
+                margin: 0;
+            }
+
+    .moreVideo .titelvideo {
+        display: flex;
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #edeee9;
+        padding: 0 0.8em;
+    }
+
+    .moreVideo .discription {
+        margin: 2em 0.2em;
+        text-align: right;
+        font-size: large;
+    }
+
+    .moreVideo .titelvideo span {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0 0.3em;
+    }
+
+    .moreVideo .info-video .tag-video a {
+        border: 1px solid #cecfc9;
+        padding: 0.4em;
+        border-radius: 0.5em;
+        margin: 0.2em 0.1em;
+    }
+
+    .moreVideo .info-video .tag-video img {
+        width: 1em;
+    }
+
+    .moreVideo .header-video-comment img {
+        width: 2em;
+        margin: 0 0.8em 0 0.2em;
+    }
+
+    .moreVideo .header-video-comment p {
+        margin: 0;
+        width: max-content;
+    }
+
+    .moreVideo .header-video-comment {
+        width: fit-content;
+        background-color: #9b9b9b;
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        margin: 1em 0;
+        padding: 0.2em 0.4em;
+        border-radius: 0.2em;
+        color: white;
+        margin: 0 0 0 1em;
+    }
+
+.video-comment {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.moreVideo .video-comment::before {
+    content: " ";
+    width: -webkit-fill-available;
+    height: 0.1em;
+    background-color: #e7e7e7;
+}
+
+.moreVideo .video-comment-detail1 img {
+    width: 1em;
+    padding: 0.5em;
+}
+
+.moreVideo .video-comment-detail1 {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .moreVideo .video-comment-detail1 div {
+        display: flex;
+        align-items: center;
+        flex-direction: row-reverse;
+    }
+
+.video-comment-detail .video-comment-detail1-text {
+    background-color: #f4f5f0;
+    padding: 0.3em 0.8em;
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.card-video-more video {
+    width: 15em;
+    border-radius: 0.5em;
+}
+
+.card-video-more div img {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    margin: 0.2em 0 1em 0;
+}
+
+.card-video-more div {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    margin: 1em 0;
+}
+
+.dislikespan {
+    margin: 0 0.6em 0 0;
+}
+
+@media only screen and (max-width: 1191px) {
+    .moreVideo {
+        display: flex;
+        flex-direction: column-reverse;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+.moreVideodetali {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .moreVideodetali .card-video-more {
+        width: min-content;
+        height: fit-content;
+    }
+
+        .moreVideodetali .card-video-more p {
+            text-align: right;
+            font-weight: bold;
+            margin: 0.3em 0;
+        }
+
+    .moreVideodetali .morevideotitel {
+        background-color: #167f60;
+        color: white;
+        padding: 0.2em 3em;
+        border-radius: 0.8em;
+        width: -webkit-fill-available;
+        text-align: center;
+        font-size: larger;
+        margin: 0.5em 0;
+    }

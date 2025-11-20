@@ -1,0 +1,69 @@
+﻿@model Data.TMU.Model.Course.CourseEmail
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/fontsite.css" rel="stylesheet" />
+    <title>@Model.TitelC</title>
+    <style>
+        .main {
+            display: block;
+    border: 2px solid #e9e9e9;
+    float: right;
+    padding: 2em;
+    width: auto;
+    background-color: aliceblue;
+            direction: rtl;
+        }
+
+            .main .btn {
+                text-decoration: none;
+                padding: 1em;
+                background-color: #ffffff;
+                font-size: larger;
+                color: black;
+            }
+
+            .main .btn1 {
+                text-decoration: none;
+                padding: 1em;
+                margin: 0 1em;
+                color: black;
+                background-color: #fff39f;
+                font-size: larger;
+
+            }
+
+        .link {
+            display: flex;
+            margin: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h2>
+            بروزرسانی دوره @Model.TitelC
+        </h2>
+
+        <p>کاربر عزیز دوره @Model.TitelC</p>
+        <p>دروه خریداری شده شما امروز بروزرسانی شده است. </p>
+        <p>جهت مشاهده دوره وارد لینک زیر شوید.</p>
+        <p>نام دوره : @Model.TitelC</p>
+        <p>ویدیو دوره : @Model.TitelV</p>
+        <p>استاد دوره : @_user.FindUser(@Model.author).FullName</p>
+        <p>بروزرسانی : @Model.Date.ToPeString("dddd, dd, MMMM,yyyy")</p>
+        <div class="link">
+            @{
+                string url = "https://geolearnr.ir/C/" + Model.ShortKey;
+            }
+            <a href=@url class="btn">دوره</a>
+            <a href="www.geolearnr.ir" class="btn1">صفحه اصلی</a>
+        </div>
+    </div>
+</body>
+</html>

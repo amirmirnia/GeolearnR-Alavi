@@ -1,0 +1,236 @@
+﻿@model Data.TMU.Model.Discount.ListDisCountViewModel
+@using Core.TMU.Convertor
+@using Data.TMU.Model.Discount
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IPermision _Permition
+@inject Core.TMU.Service.ITMUService.IGeneric<DisCount> _gDisCount
+@inject Core.TMU.Service.ITMUService.IDiscount discount
+
+@{
+    ViewData["Title"] = "کد های تخفیف";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+@{
+    if (ViewBag.Notification != "")
+    {
+        @(await Html.RenderComponentAsync<TMU.Component.Alert.ShowAlert>(RenderMode.ServerPrerendered, new { textError = ViewBag.Notification }))
+
+    }
+}
+<main class="ContentPanel">
+    <partial name="panelPartial" />
+    <div class="mainPanel">
+        <div class="IconPanel">
+            <a href="/panel/creatDiscount" type="button" class="IC1"><span class="fe fe-filter fe-12 mr-2"></span>ایجاد تخفیف</a>
+
+        </div>
+        <div class="IconPanel">
+            <div class="form-row-search">
+                <form asp-action="ListDisCount" method="get" id="form">
+
+                    <input type="hidden" id="IdActive" name="IdActive" value="none" />
+                    <input type="hidden" id="pageid" name="pageid" value="1" />
+                    <div class="form-row-search">
+                        <label>نام تخفیف</label>
+                        <input type="text" class="form-control" id="inputAddress" value="@ViewBag.filtertitel" name="filtertitel" placeholder="نام تخفیف">
+
+                        <button type="submit" class="btnblue">جستجو</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+        <div class="contentfull">
+            @{
+                @if (Model.ListDisCount.Count() != 0)
+                {
+                    <header>
+                        <h2>لیست تخفیف ها</h2>
+                    </header>
+                    
+                    <div class="linner">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ردیف</th>
+                                    <th>وضعیت</th>
+                                    <th>نام تخفیف</th>
+                                    <th>درصد تخفیف</th>
+                                    <th>کد تخفیف</th>
+                                    <th>ثبت کننده</th>
+                                    <th>شروع</th>
+                                    <th>پاپان</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <form asp-action="DeleteListDisCount" method="post">
+                            <tbody id="myTable">
+                                    @{
+                                        int row = 0;
+                                        foreach (var item in Model.ListDisCount)
+                                        {
+                                            row++;
+                                        <tr>
+                                            <td>
+                                                    @row
+                                            </td>
+                                            <td>
+                                                <div class=" custom-checkbox mb-3">
+                                                    <div class="custom-control custom-switch">
+                                                            @{
+                                                                if (discount.CheckDiscount(item.CodeDiscount) == Core.TMU.Varible.DiscountType.Active)
+                                                                {
+                                                                <p class="mb-0 text-muted">فعال</p>
+
+                                                                }
+                                                                if (discount.CheckDiscount(item.CodeDiscount) == Core.TMU.Varible.DiscountType.Expire)
+                                                                {
+                                                                <p class="mb-0 text-muted">منقضی</p>
+
+                                                                }
+                                                                if (discount.CheckDiscount(item.CodeDiscount) == Core.TMU.Varible.DiscountType.NotFound)
+                                                                {
+                                                                <p class="mb-0 text-muted">نا موجود</p>
+
+                                                                }
+                                                            }
+
+                                                    </div>
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.TitelDiscount</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.PercentDiscount</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.CodeDiscount</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@_user.FindUser(item.CreatDisCountent).FullName</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td class="text-muted">@item.StartDiscount.ToPeString("dddd, dd, MMMM,yyyy")</td>
+                                            <td class="text-muted">@item.EndDiscount.ToPeString("dddd, dd, MMMM,yyyy")</td>
+
+
+                                            <td>
+
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                        @{
+                                                        <a class="dropdown-item-yellow" href="/panel/UpdateDisCount?id=@item.IdDiscount" title="ویرایش "><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                                                        <a class="dropdown-item-red" href="" onclick="confirmAction(@item.IdDiscount)" title="حذف  "><i class="fa fa-remove"></i></a>
+
+
+
+                                                        }
+
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                        }
+                                    }
+
+
+                            </tbody>
+                            </form>
+
+
+                        </table>
+
+                    </div>
+
+                    if (Model.CountPage > 0)
+                    {
+                        <nav aria-label="Table Paging" class="my-3">
+                            <ul class="pagination justify-content-end mb-0">
+                                @{
+
+                                    int Activeid = 1;
+                                    <a class="page-link" onclick="countpagePrev(@Activeid)">
+                                    <li class="page-item">قبلی</li></a>
+
+                                    for (int i = 1; i <= Model.CountPage; i++)
+                                    {
+                                        <a class="page-link" onclick="countpage(@i)">
+                                        <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                                        if (Model.IdPage == i)
+                                        {
+                                            Activeid = i;
+                                        }
+
+                                    }
+                                    <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                                    <li class="page-item">بعدی</li></a>
+
+                                }
+                            </ul>
+                        </nav>
+                    }
+                }
+                else
+                {
+                    <div class="error-msg-box">
+                        <p>@_user.FindUser(User.Identity.Name).FullName عزیز کدتخفیفی در حال حاضر تخفیفی نکرده اید</p>
+
+                    </div>
+                }
+            }
+
+        </div>
+
+    </div>
+
+
+</main>
+
+<script src="~/js/Home/NumberpagePanel.js"></script>
+<script>
+    var curentpaigeid = 1;
+    function countpage(pageid) {
+        curentpaigeid = pageid;
+        $("#pageid").val(pageid);
+        $("#form").submit();
+    }
+    function countpageNext(maxcountpageid) {
+        if (curentpaigeid + 1 > maxcountpageid) {
+            curentpaigeid = maxcountpageid;
+            $("#pageid").val(curentpaigeid);
+
+        }
+        else {
+            $("#pageid").val(curentpaigeid + 1);
+
+        }
+        $("#form").submit();
+    }
+    function countpagePrev() {
+        if (curentpaigeid - 1 < 1) {
+            curentpaigeid = 1;
+            $("#pageid").val(curentpaigeid);
+        }
+        else {
+            $("#pageid").val(curentpaigeid - 1);
+
+        }
+        $("#form").submit();
+    }
+    function confirmAction(id) {
+        let confirmAction = confirm("آیا از حذف اطمینان دارید");
+        if (confirmAction) {
+            window.open("/panel/DeleteDiscount/" + id);
+        } else {
+            alert("حذف لغو شد");
+        }
+    }
+</script>
+

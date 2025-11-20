@@ -1,0 +1,247 @@
+﻿@model Data.TMU.Model.ListUserViewModel
+@using Core.TMU.Convertor
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IPermision _Permition
+
+
+@{
+    ViewData["Title"] = "مدیریت پرسنل";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+    var Alluser = ViewBag.AllUser as Data.TMU.Model.ListUserViewModel;
+
+
+}
+
+@{
+    if (ViewBag.Notification != "")
+    {
+        @(await Html.RenderComponentAsync<TMU.Component.Alert.ShowAlert>(RenderMode.ServerPrerendered, new { textError = ViewBag.Notification }))
+
+    }
+}
+<main class="ContentPanel">
+    <form asp-action="ListUser" method="get" id="form">
+
+        <input type="hidden" id="IdActive" name="IdActive" value="none" />
+        <input type="hidden" id="pageid" name="pageid" value="1" />
+        <input type="hidden" id="IsDelete" name="IsDelete" value="false" />
+
+
+    </form>
+    <partial name="panelPartial" />
+
+    <div class="mainPanel">
+        <div class="IconPanel">
+            <a href="/panel/registerUser" type="button" class="IC1">تعریف پرسنل جدید </a>
+            <a onclick="ChangeListDelete(true)" class="IC1">لیست حذف </a>
+        </div>
+        <div class="IconPanel">
+            <div class="form-row-search">
+                <form asp-action="ListUser" method="get" id="form">
+                    <input type="hidden" id="IdActive" name="IdActive" value="none" />
+                    <input type="hidden" id="pageid" name="pageid" value="1" />
+                    <div class="form-row-search">
+                        <label>ایمیل</label>
+                        <input type="text" class="form-control" id="inputAddress" name="email" value="@ViewBag.filteremail" placeholder="ایمیل">
+                        <label>کدملی</label>
+                        <input type="text" class="form-control" id="inputAddress" name="filteridcode" value="@ViewBag.filteridcode" placeholder="کدملی">
+                        <button type="submit" class="btnblue">جستجو</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+        <div class="contentfull">
+            <header>
+                <h2>مدیریت پرسنل</h2>
+            </header>
+            <div class="linner">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>وضعیت</th>
+                            <th>عکس</th>
+                            <th>نام</th>
+                            <th><input class="form-control" type="email" id="email" onkeyup="email()" placeholder="ایمیل " title="ایمیل"></th>
+                            <th>موبایل</th>
+                            <th><input class="form-control" type="text" id="code" onkeyup="code()" placeholder="کد کاربر " title="کد کاربر"></th>
+                            <th>تاریخ ثبت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <form asp-action="DeleteListUser" method="post">
+                    <tbody id="myTable">
+                            @{
+                                foreach (var item in Model.Listuser)
+                                {
+
+                                <tr>
+                                    <td>
+                                        <div class=" custom-checkbox mb-3">
+                                            <div class="custom-control custom-switch">
+                                                    @{
+                                                        if (item.IsActive == true)
+                                                        {
+                                                        <input type="checkbox" class="custom-control-input" name="SelectListItemActive" value="1" onchange="active(@item.IdCode)" id="@item.IdCode" checked>
+                                                        <label class="custom-control-label" for="@item.IdCode">فعال</label>
+                                                        }
+                                                        else
+                                                        {
+                                                        <input type="checkbox" class="custom-control-input" name="SelectListItemActive" value="1" onchange="active(@item.IdCode)" id="@item.IdCode">
+                                                        <label class="custom-control-label" for="@item.IdCode">غیرفعال</label>
+
+                                                        }
+
+                                                    }
+
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="avatarwhitoutborder-s">
+                                            <img src=@(item.UserAvatar!=null?"/Img/Userprofile/"+item.UserAvatar:"/Img/Userprofile/DefultAvatar.jpg") alt="@item.FullName" class="avatar-img rounded-circle">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0 text-muted"><strong>@item.FullName</strong></p>
+                                        <small class="mb-0 text-muted"></small>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0 text-muted">@item.Email</p>
+                                        <small class="mb-0 text-muted"></small>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0 text-muted">@item.Mobile</p>
+                                        <small class="mb-0 text-muted"></small>
+                                    </td>
+                                    <td>
+                                        <p class="mb-0 text-muted">@item.IdCode</p>
+                                        <small class="mb-0 text-muted"></small>
+                                    </td>
+                                    <td class="text-muted">@item.RegisterDate.ToPeString("dddd, dd, MMMM,yyyy")</td>
+                                    <td>
+
+                                        <div>
+                                                @{
+                                                    if (item.IsAdmin == false)
+                                                    {
+                                                        if (item.IsActive == false)
+                                                        {
+                                                        <a href="/panel/SendActiveAccount?ACCode=@item.ActiveCode" title="ارسال مجدد ایمیل فعال سازی"><i class="fa fa-bomb" aria-hidden="true"></i></a>
+
+                                                        }
+                                                    <a href="/panel/profilesettings?idcode=@item.IdCode" title="ویرایش"><i class="fa fa-pencil" aria-hidden="true"></i></a>
+
+                                                        if (item.IsDelete == true)
+                                                        {
+                                                        <a href="/panel/RestoreListUser/@item.IdCode" title="خرج از حذف"><i class="fa fa-undo"></i></a>
+
+                                                        }
+                                                        else
+                                                        {
+                                                        <a href="/panel/DeleteListUser/@item.IdCode" title="حذف"><i class="fa fa-remove"></i></a>
+
+                                                        }
+
+                                                        //<a class="dropdown-item" href="/panel/AccesslevelUser?urlidcode=@item.IdCode">سطح دسترسی</a>
+                                                    <a href="/panel/Resetpassworduser?idcode=@item.IdCode" title="تغییر پسورد"><i class="fa fa-key" aria-hidden="true"></i></a>
+                                                    }
+                                                    else
+                                                    {
+                                                    <a href="/Panel/profilesettings"><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                                                    }
+                                                <a href="/panel/AddmonyWalletAdmin?idcode=@item.IdCode" title="شارژ کیف پول"><i class="fa fa-money" aria-hidden="true"></i></a>
+
+                                                }
+
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                }
+                            }
+
+
+                    </tbody>
+                    </form>
+
+
+                </table>
+            </div>
+            <nav aria-label="Table Paging" class="my-3">
+                <ul class="pagination justify-content-end mb-0">
+                    @{
+
+                        int Activeid = 1;
+                        <a class="page-link" onclick="countpagePrev(@Activeid)">
+                        <li class="page-item">قبلی</li></a>
+
+                        for (int i = 1; i <= Model.CountPage; i++)
+                        {
+                            <a class="page-link" onclick="countpage(@i)">
+                            <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                            if (Model.IdPage == i)
+                            {
+                                Activeid = i;
+                            }
+
+                        }
+                        <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                        <li class="page-item">بعدی</li></a>
+
+                    }
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+
+</main>
+
+<script src="~/js/Home/NumberpagePanel.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+<script>
+
+    function email() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("email");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("myTable");
+        tr = table.getElementsByTagName("tr");
+        for (i = 0; i < tr.length; i++) {
+            td = tr[i].getElementsByTagName("td")[3];
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+    function code() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("code");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("myTable");
+        tr = table.getElementsByTagName("tr");
+        for (i = 0; i < tr.length; i++) {
+            td = tr[i].getElementsByTagName("td")[5];
+            if (td) {
+                txtValue = td.textContent || td.innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+
+    function ChangeListDelete(val) {
+        $("#IsDelete").val(val);
+        $("#form").submit();
+    }
+
+</script>

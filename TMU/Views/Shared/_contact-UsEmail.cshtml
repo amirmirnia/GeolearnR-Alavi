@@ -1,0 +1,69 @@
+﻿@model Data.TMU.Model.UserCountactUsViewModel
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="~/css/fontsite.css" rel="stylesheet" />
+    <title>GeoLearnR</title>
+    <style>
+        .main {
+            display: block;
+    border: 2px solid #e9e9e9;
+    float: right;
+    padding: 2em;
+    width: auto;
+    background-color: aliceblue;
+    text-align: end;
+        }
+
+            .main .btn {
+                text-decoration: none;
+                padding: 1em;
+                background-color: #ffffff;
+                font-size: larger;
+                color: black;
+            }
+
+            .main .btn1 {
+                text-decoration: none;
+                padding: 1em;
+                margin: 0 1em;
+                color: black;
+                background-color: #fff39f;
+                font-size: larger;
+
+            }
+
+        .link {
+            display: flex;
+            margin: 1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h2>
+            GeoLearnR
+        </h2>
+
+        <p>ادمین عزیر</p>
+        <p>شما یک پیام از طریق پنل ارتباط با ما دارید </p>
+        <p>نام : @Model.FullName</p>
+        <p>ایمیل : @Model.Email</p>
+        <p>موضوع : @Model.Titel</p>
+        @{
+            if (!string.IsNullOrEmpty(Model.Phone))
+            {
+                <p>تماس : @Model.Phone</p>
+            }
+        }
+        
+        <p>تاریخ ارسال پیام : @DateTime.Now.ToPeString("dddd, dd, MMMM,yyyy")</p>
+        <p>متن : @Model.Text</p>
+    </div>
+</body>
+</html>

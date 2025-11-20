@@ -1,0 +1,101 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.ICourse _course
+@using Microsoft.AspNetCore.Components.Authorization;
+
+
+
+@{
+
+
+    foreach (var item in VC)
+    {
+        row++;
+        <div class="detailmoreVideobody">
+            <div class="detailmoreVideo">
+
+                <div>
+                    <span>@row</span>
+                    <p>@item.name</p>
+                    @{
+                        if (item.Lock == true)
+                        {
+                            <i class="@((_course.IsBuyCurseuser(UserIdentityName, Idcourse))?"fa fa-unlock":"fa fa-lock")" aria-hidden="true"></i>
+                        }
+                    }
+
+                </div>
+                @{
+                    var timevideo = "";
+                    if (_course.IsandcountCourseVideo(item.IdC).Item1)
+                    {
+                        string hour = item.Hour;
+                        string minet = item.minet;
+                        string secend = item.secend;
+                        Core.TMU.Convertor.ConvertTime.ConvertTimeSpan(ref hour, ref minet, ref secend);
+                        timevideo = hour + ":" + minet + ":" + secend;
+                    }
+                    else
+                    {
+                        timevideo = "00:00:00";
+                    }
+
+                }
+                <div>
+
+                    <span>@timevideo</span>
+                    @{
+                        int counter = row;
+                        <button value="@row" @onclick=@(e => Setshowdiscription(counter))>توضیحات</button>
+
+                    }
+                    <a href="@((_course.IsBuyCurseuser(UserIdentityName, Idcourse))?"/Course/Download/@item.IdFC":"#")"><i class="@((_course.IsBuyCurseuser(UserIdentityName, Idcourse))?"fa fa-download":"fa fa-expeditedssl")" aria-hidden="true"></i></a>
+                   
+                    @{
+                        if (UserIdentityIsAuthenticated)
+                        {
+                            if (_course.IsBuyCurseuser(UserIdentityName, Idcourse))
+                            {
+                                <a href="/Course/@item.IdC?filecourse=@item.IdFC" title="@item.name"><i class="fa fa-play" aria-hidden="true"></i></a>
+
+                            }
+
+                        }
+                    }
+                </div>
+
+            </div>
+            <p class="@((EnableDCShow==row)?"tagdescriptioncourseDS":"tagdescriptioncourseDN")">@item.description</p>
+        </div>
+    }
+}
+
+@code {
+    int EnableDCShow = 1;
+    int row = 0;
+    [Parameter]
+    public List<Data.TMU.Model.Course.FileCourse> VC { get; set; }
+    [Parameter]
+    public string UserIdentityName { get; set; }
+    [Parameter]
+    public bool UserIdentityIsAuthenticated { get; set; }
+    [Parameter]
+    public int Idcourse { get; set; }
+
+
+    public void Setshowdiscription(int iddiscription)
+    {
+        EnableDCShow = iddiscription;
+        row = 0;
+    }
+    public void a()
+    {
+        EnableDCShow++;
+    }
+
+    protected override Task OnInitializedAsync()
+    {
+        EnableDCShow = 1;
+        return base.OnInitializedAsync();
+    }
+
+}

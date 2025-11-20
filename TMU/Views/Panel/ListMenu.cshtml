@@ -1,0 +1,144 @@
+﻿@model Data.TMU.Model.Menu.ListMenuViewModel
+@inject Core.TMU.Service.ITMUService.Imenu menu
+@{
+    ViewData["Title"] = "لیست منو";
+    Layout = "~/Views/Shared/_PanelLayout.cshtml";
+}
+
+<main role="main" class="main-content">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="row align-items-center my-4">
+                    <div class="col">
+                        <h2 class="h3 mb-0 page-title">لیست منو ها</h2>
+                    </div>
+
+                    <div class="col-auto">
+                        <button type="button" class="btn btn-secondary"><span class="fe fe-trash fe-12 mr-2"></span>حذف</button>
+                        <a href="/panel/Menu" type="button" class="btn btn-primary"><span class="fe fe-filter fe-12 mr-2"></span>ایجاد</a>
+                    </div>
+
+                </div>
+                <form asp-action="ListMenu" method="get" id="form">
+
+                    <input type="hidden" id="pageid" name="pageid" value="1" />
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="inputEmail4">عنوان</label>
+                            <input type="text" class="form-control" id="inputAddress" value="@ViewBag.filtertitel" name="filtertitel" placeholder="عنوان  را وارد کنید">
+                        </div>
+                        <br />
+                        <div class="form-group col-md-4">
+                            <label for="inputPassword4"></label>
+                            <button type="submit" class="btn btn-success">جستجو</button>
+                        </div>
+                    </div>
+
+                </form>
+                <!-- table -->
+                <div class="card shadow">
+                    <div class="card-body">
+                        <table class="table table-borderless table-hover">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <div class="custom-control custom-checkbox">
+                                            <input type="checkbox" class="custom-control-input" id="all2">
+                                            <label class="custom-control-label" for="all2"></label>
+                                        </div>
+                                    </th>
+                                    <th>عنوان</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <form asp-action="DeleteListUser" method="post">
+                            <tbody>
+                                    @{
+                                        foreach (var item in Model.LidtMenus)
+                                        {
+                                        <tr>
+                                            <td>
+                                                <div class="custom-control custom-checkbox">
+                                                    <input type="checkbox" class="custom-control-input" id="@item.Id" name="checkdelete">
+                                                    <label class="custom-control-label" for="@item.Id"></label>
+                                                </div>
+                                            </td>
+                                            
+                                            <td>
+                                                <p class="mb-0 text-muted"><strong>@item.NameMenu</strong></p>
+                                            </td>
+                                           
+                                            <td>
+                                                <button class="btn btn-sm dropdown-toggle more-horizontal" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <span class="text-muted sr-only">Action</span>
+                                                </button>
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <a class="dropdown-item-red" href="/panel/UpdateMenu/@item.Id">ویرایش منو</a>
+                                                        @{
+                                                            if(!menu.IsParent(item.Id))
+                                                            {
+                                                                 <a class="dropdown-item-green" href="" onclick="confirmAction(@item.Id)">حذف منو</a>
+                                                            }
+                                                        }
+                                                   
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        }
+                                    }
+
+
+                            </tbody>
+                            </form>
+
+
+                        </table>
+                    </div>
+                </div>
+                <nav aria-label="Table Paging" class="my-3">
+                    <ul class="pagination justify-content-end mb-0">
+                        @{
+
+                            int Activeid = 1;
+                            <a class="page-link" onclick="countpagePrev(@Activeid)">
+                            <li class="page-item">قبلی</li></a>
+
+                            for (int i = 1; i <= Model.CountPage; i++)
+                            {
+                                <a class="page-link" onclick="countpage(@i)">
+                                <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                                if (Model.IdPage == i)
+                                {
+                                    Activeid = i;
+                                }
+
+                            }
+                            <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                            <li class="page-item">بعدی</li></a>
+
+                        }
+                    </ul>
+                </nav>
+            </div> <!-- .col-12 -->
+        </div> <!-- .row -->
+    </div> <!-- .container-fluid -->
+   
+</main>
+<script src="~/js/Home/NumberpagePanel.js"></script>
+
+<script>
+    function confirmAction(id) {
+           let confirmAction = confirm("آیا از حذف اطمینان دارید");
+           if (confirmAction) {
+             window.open("/panel/DeleteMenu/"+id);
+           } else {
+             alert("حذف لغو شد");
+           }
+         }
+</script>
+
+
+

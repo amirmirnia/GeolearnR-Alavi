@@ -1,0 +1,17 @@
+﻿@model Data.TMU.Model.Course.ListCourseViewModel
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.ICourse _course
+@using System.Text.Encodings.Web
+
+
+<div class="Navbarpage">
+    <h2> آخرین دورها</h2>
+    @{
+
+        foreach (var item in Model.Listcourse)
+        {
+            <div><a href="/C/@item.ShortKey" title="@item.name">@item.name </a></div>
+        }
+    }
+
+</div>

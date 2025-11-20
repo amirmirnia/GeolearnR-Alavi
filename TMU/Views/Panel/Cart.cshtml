@@ -1,0 +1,124 @@
+﻿@model Data.TMU.Model.Course.ShowCartshopViewModel
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.Model.Course.Course> _Course
+@inject Core.TMU.Service.ITMUService.IDiscount discount
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+@{
+    ViewData["Title"] = "سبد خرید";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+
+}
+
+<section class="SCart">
+
+    @{
+        if (Model.CartShop.Count != 0)
+        {
+            <div class="SCart2">
+                <div class="off">
+                    <input type="text" placeholder="کد تخفیف" />
+                    <button class="btnInsertcomment">اعمال تخفیف</button>
+                </div>
+                <form asp-action="AddcourseUser" method="post" class="form">
+                    <div class="bank">
+                        <p>نحوه پرداخت را انتخاب نمایید</p>
+                        <div>
+                            <input value="bank" checked type="radio" name="Pardakt">
+                            <label>درگاه بانک</label><br>
+                            <input disabled=@(!(await _user.Ismonyinwallet(Model.totalprice,User.Identity.Name))) value="wallet" type="radio" name="Pardakt">
+                            <label>کیف پول(موجودی @(_user.BalanceWalletUser(User.Identity.Name).ToString("#,0 تومان")) )</label><br>
+                        </div>
+                    </div>
+                    <div class="bank">
+                        <p>درگاه را انتخاب نمایید</p>
+                        <div>
+                            <input type="radio" name="bank">
+                            <label for="html">بانک تجارت</label><br>
+                            <input type="radio" name="bank">
+                            <label for="css">زرین پال</label><br>
+                        </div>
+                    </div>
+                    <input type="hidden" name="finalprice" value="@Model.totalprice" />
+                    <input type="hidden" name="Shortkey" value="@Model.Shortkey" />
+                    <input type="hidden" name="Allpricecource" value="@Model.Allpricecource" />
+                    <input type="hidden" name="offdiscount" value="@Model.offdiscount" />
+                    <input type="hidden" name="Type" value="@Model.type" />
+
+                    <div class="final">
+                        <div class="pricetotal">
+                            <p>مبلغ کل:</p>
+                            <p>@Model.totalprice.ToString("#,0 تومان")<p>
+                        </div>
+                        @*<div class="priceoff">
+                <p>تخفیف:</p>
+                <p>0</p>
+
+                </div>*@
+                        <p>مبلغ قابل پرداخت : @Model.totalprice.ToString("#,0 تومان")</p>
+                        <button type="submit" class="btnInsertcomment"> پرداخت</button>
+                    </div>
+                </form>
+            </div>
+        }
+    }
+    <div class="SCart1">
+        @{
+            if (Model.CartShop.Count != 0)
+            {
+                <div class="Cart">
+                    @{
+                        foreach (var item in Model.ShowCartShop)
+                        {
+                            int u = 1;//course
+                            if (item.Type=="course")
+                            {
+                                 u = 1;//course
+                            }
+                            if (item.Type == "FD")
+                            {
+                                 u = 2;//FileDownload
+                            }
+                            <div class="cart-baner">
+                                <span onclick="DeleteCart(@item.id@u)" class="close">حذف</span>
+                                <img src=@item.image alt="@item.name" />
+                                <div>
+                                    <p class="titel">عنوان دوره : @item.name</p>
+                                    <span>نام مدرس : @(_user.FindUser(item.author).FullName)</span>
+                                </div>
+                                <div class="cartprice">
+                                    <p class="price">قیمت دوره : @(int.Parse(item.price).ToString("#,0 تومان"))</p>
+                                    <p class="price">تخفیف دوره : @(item.priceoff)% </p>
+                                    <p class="price">قیمت با تخفیف :@item.Totalprice</p>
+
+                                </div>
+
+                            </div>
+
+                        }
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="Emptycart">
+                    <img src="~/Img/More/basket.svg" />
+                    <h2>سبد خرید خالی است</h2>
+                    <h2 class="cart-h-gray">با مراجعه با آموزش ها میتوانید دوره مورد نظر را انتخاب نمایید</h2>
+                    <a href="/" class="btn-blue">رفتن به خانه</a>
+                </div>
+            }
+        }
+    </div>
+
+    <script>
+
+
+        function DeleteCart(id) {
+            window.open("/Panel/DeleteCart/" + id);
+
+        }
+    </script>
+</section>
+
+
+

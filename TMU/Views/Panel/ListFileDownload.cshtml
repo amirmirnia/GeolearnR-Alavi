@@ -1,0 +1,178 @@
+﻿@model Data.TMU.Model.FileDownload.ListFileDownloadViewModel
+@using Core.TMU.Convertor
+@using Data.TMU.Model.FileDownload
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IPermision _Permition
+@inject Core.TMU.Service.ITMUService.ICourse Course
+@inject Core.TMU.Service.ITMUService.IGeneric<UserFileDownload> _gUserFileDownload
+
+
+
+@{
+    ViewData["Title"] = "لیست فایل دانلودی";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+@{
+    if (ViewBag.Notification != "")
+    {
+        @(await Html.RenderComponentAsync<TMU.Component.Alert.ShowAlert>(RenderMode.ServerPrerendered, new { textError = ViewBag.Notification }))
+
+    }
+}
+<main class="ContentPanel">
+    <form asp-action="ListFileDownload" method="get" id="form">
+
+        <input type="hidden" id="IdActive" name="IdActive" value="none" />
+        <input type="hidden" id="pageid" name="pageid" value="1" />
+
+    </form>
+    <partial name="panelPartial" />
+    <div class="mainPanel">
+        <div class="IconPanel">
+            <a href="/panel/creatFileDownload" type="button" class="IC1"><span class="fe fe-filter fe-12 mr-2"></span>ایجاد فایل جدید</a>
+
+        </div>
+        <div class="IconPanel">
+            <div class="form-row-search">
+                <form asp-action="ListFileDownload" method="get" id="form">
+
+                    <input type="hidden" id="IdActive" name="IdActive" value="none" />
+                    <input type="hidden" id="pageid" name="pageid" value="1" />
+                    <div class="form-row-search">
+                        <label>نام فایل</label>
+                        <input type="text" class="form-control" id="inputAddress" value="@ViewBag.filtertitel" name="filtertitel" placeholder="نام">
+                        <label>تگ</label>
+                        <input type="text" class="form-control" id="inputAddress" value="@ViewBag.tag" name="tag" placeholder="تگ">
+
+                        <button type="submit" class="btnblue">جستجو</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+        <div class="contentfull">
+            @{
+                @if (Model.ListFileDownload.Count() != 0)
+                {
+                    <header>
+                        <h2>لیست فایل</h2>
+                    </header>
+                    
+                    <div class="linner">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ردیف</th>
+                                    <th>نام فایل</th>
+                                    <th>قیمت فایل</th>
+                                    <th>ثبت کننده</th>
+                                    <th>تاریخ ثبت</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myTable">
+                                @{
+                                    int row = 0;
+                                    foreach (var item in Model.ListFileDownload)
+                                    {
+                                        row++;
+                                        <tr>
+                                            <td>
+                                                @row
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.name</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td>
+                                                @{
+                                                    if (float.Parse(item.price) == 0)
+                                                    {
+                                                        <p> رایگان</p>
+                                                    }
+                                                    else
+                                                    {
+                                                        <p class="mb-0 text-muted">@((float.Parse(item.price)).ToString("N0"))</p>
+
+                                                    }
+                                                }
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@_user.FindUser(item.author).FullName</p>
+                                                <small class="mb-0 text-muted"></small>
+                                            </td>
+                                            <td class="text-muted">@item.Date.ToPeString("dddd, dd, MMMM,yyyy")</td>
+                                            <td>
+
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    @{
+                                                        <a class="dropdown-item-yellow" href="/panel/UpdateFileDownload?id=@item.Id" title="ویرایش "><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                                                        <a class="dropdown-item-red" href="" onclick="confirmAction(@item.Id)" title="حذف "><i class="fa fa-remove"></i></a>
+
+                                                    }
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                    }
+                                }
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+                    <nav aria-label="Table Paging" class="my-3">
+                        <ul class="pagination justify-content-end mb-0">
+                            @{
+
+                                int Activeid = 1;
+                                <a class="page-link" onclick="countpagePrev(@Activeid)">
+                                <li class="page-item">قبلی</li></a>
+
+                                for (int i = 1; i <= Model.CountPage; i++)
+                                {
+                                    <a class="page-link" onclick="countpage(@i)">
+                                    <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                                    if (Model.IdPage == i)
+                                    {
+                                        Activeid = i;
+                                    }
+
+                                }
+                                <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+                                <li class="page-item">بعدی</li></a>
+
+                            }
+                        </ul>
+                    </nav>
+                }
+                else
+                {
+                    <div class="error-msg-box">
+                        <p>@_user.FindUser(User.Identity.Name).FullName عزیز فایلی در حال حاضر ثبت نکرده اید</p>
+
+                    </div>
+                }
+            }
+
+        </div>
+
+    </div>
+
+    <script src="~/js/Home/NumberpagePanel.js"></script>
+    <script>
+        function confirmAction(id) {
+            let confirmAction = confirm("آیا از حذف اطمینان دارید");
+            if (confirmAction) {
+                window.open("/panel/DeleteFileDownload/" + id);
+            } else {
+                alert("حذف لغو شد");
+            }
+        }
+    </script>
+</main>
+
+
+

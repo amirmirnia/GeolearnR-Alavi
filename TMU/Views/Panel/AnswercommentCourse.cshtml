@@ -1,0 +1,51 @@
+﻿@model Data.TMU.Model.Course.CourseComment
+@inject Core.TMU.Service.ITMUService.IUser _user
+
+@{
+    ViewData["Title"] = "پاسخ نظر";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<main class="ContentPanel">
+
+    <partial name="panelPartial" />
+    <div class="mainPanel">
+        <div class="contentFull">
+            <header>
+                <h2>نظر</h2>
+            </header>
+            <div class="linner">
+                <img style="width: 10em" src=@((_user.FindUser(Model.User.IdCode).UserAvatar!=null)?"/Img/Userprofile/"+@_user.FindUser(Model.User.IdCode).UserAvatar:"/Img/Userprofile/DefultAvatar.jpg") alt="@_user.FindUser(Model.User.IdCode).FullName">
+                <p>نام و نام خانوادگی:@_user.FindUser(Model.User.IdCode).FullName</p>
+                <p>تاریخ ثبت نظر:@Model.Date.ToPeString("dddd, dd, MMMM,yyyy")</p>
+                <p>متن:@Html.Raw(Model.comment)</p>
+                <label class="labelRed">در صورت پاسخ دادن پیام کاربر تایید می شود</label>
+
+            </div>
+
+        </div>
+
+        <form asp-action="addcommentCourseAnswer" 
+          data-ajax="true"
+          data-ajax-method="post"
+          data-ajax-mode="replace"
+          data-ajax-update="#listComment"
+          data-ajax-success="success">
+                <input type="hidden" name="userid" value="@(_user.FindUser(User.Identity.Name).Id)" />
+                <input type="hidden" name="Courseid" value="@Model.idC" />
+                <input type="hidden" name="Parentid" value="@Model.Id" />
+
+                <div class="text-comment">
+                    <textarea name="CMText" id="editor"></textarea>
+                    <input class="btnInsertcomment" type="submit" value="ثبت پاسخ" />
+                </div>
+            </form>
+    </div>
+</main>
+
+@section Script{
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="~/js/Ceditor/CKpanel.js"></script>
+
+
+}

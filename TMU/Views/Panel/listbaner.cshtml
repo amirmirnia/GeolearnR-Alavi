@@ -1,0 +1,135 @@
+﻿@model List<Data.TMU.Model.baner.baner>
+@using Core.TMU.Convertor
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IPermision _Permition
+
+
+@{
+    ViewData["Title"] = "لیست بنر ها";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+
+
+}
+@{
+    if (ViewBag.Notification != "")
+    {
+        @(await Html.RenderComponentAsync<TMU.Component.Alert.ShowAlert>(RenderMode.ServerPrerendered, new { textError = ViewBag.Notification }))
+
+    }
+}
+<main class="ContentPanel">
+    <partial name="panelPartial" />
+    <div class="mainPanel">
+        <div class="IconPanel">
+            <a href="/panel/Creatbaner" type="button" class="IC1"><span class="fe fe-filter fe-12 mr-2"></span>ایجاد بنر جدید</a>
+        </div>
+        <div class="contentfull">
+            @{
+                @if (Model.Count() != 0)
+                {
+                    <header>
+                        <h2>لیست بنر ها</h2>
+                    </header>
+                    <div class="linner">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ردیف</th>
+                                    <th>نام بنر</th>
+                                    <th>لینک</th>
+                                    <th>موقعیت بنر</th>
+                                    <th>تاریخ ثبت</th>
+                                    <th>تاریخ اتمام</th>
+                                    <th>عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="myTable">
+                                @{
+                                    int row = 0;
+                                    foreach (var item in Model)
+                                    {
+                                        row++;
+                                        <tr>
+                                            <td>
+                                                @row
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.Titelbaner</p>
+                                            </td>
+                                            <td>
+                                                <p class="mb-0 text-muted">@item.link</p>
+                                            </td>
+                                            <td>
+                                                @{
+                                                    switch (item.typebaner)
+                                                    {
+                                                        case "top":
+                                                            <p>بالا سایت</p>
+                                                            break;
+                                                        case "botton":
+                                                            <p>پایین سایت</p>
+                                                            break;
+                                                        case "first":
+                                                            <p>اول سایت</p>
+                                                            break;
+                                                        default:
+                                                            <p>بالا سایت</p>
+                                                            break;
+                                                    }
+                                            }
+                                            </td>
+
+                                            <td class="text-muted">@item.datecreat.ToPeString("yyyy/MM/dd")</td>
+                                            <td class="text-muted">@item.dateEnd?.ToPeString("yyyy/MM/dd")</td>
+                                            <td>
+
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    @{
+                                                        <a class="dropdown-item-yellow" href="/panel/Updatebaner?id=@item.Idbaner" title="ویرایش "><i class="fa fa-pencil" aria-hidden="true"></i></a>
+                                                        <a class="dropdown-item-red" href="" onclick="confirmAction(@item.Idbaner)" title="حذف بنر "><i class="fa fa-remove"></i></a>
+
+
+                                                    }
+
+
+
+                                                </div>
+                                            </td>
+                                        </tr>
+
+                                    }
+                                }
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+    
+                }
+                else
+                {
+                    <div class="error-msg-box">
+                        <p>@_user.FindUser(User.Identity.Name).FullName عزیز بنر ای در حال حاضر ثبت نکرده اید</p>
+
+                    </div>
+                }
+            }
+
+        </div>
+
+    </div>
+
+    <script src="~/js/Home/NumberpagePanel.js"></script>
+    <script>
+        function confirmAction(id) {
+            let confirmAction = confirm("آیا از حذف اطمینان دارید");
+            if (confirmAction) {
+                window.open("/panel/Deletebaner/" + id);
+            } else {
+                alert("حذف لغو شد");
+            }
+        }
+    </script>
+</main>
+

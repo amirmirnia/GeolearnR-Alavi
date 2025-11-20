@@ -1,0 +1,99 @@
+﻿@model Data.TMU.Model.Discount.DisCount
+@{
+    ViewData["Title"] = " تخفیف " + @Model.TitelDiscount;
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<link type="text/css" rel="stylesheet" href="~/css/datepiker/jalalidatepicker.min.css" />
+<script type="text/javascript" src="~/js/datepiker/jalalidatepicker.min.js"></script>
+<main class="ContentPanel">
+
+    <partial name="panelPartial" />
+    <div class="mainPanel">
+        <div class="content">
+            <header>
+                <h2>ویرایش @Model.TitelDiscount</h2>
+            </header>
+            <div class="linner">
+                <form asp-action="UpdateDiscount" method="post">
+                    <input asp-for="CodeDiscount" type="hidden" value="@Core.TMU.Genarator.ShortLink.Make(5)" class="form-control">
+                    <input asp-for="IdDiscount" type="hidden" class="form-control">
+                    <input asp-for="CreatDisCountent" class="form-control" type="hidden" value="@User.Identity.Name" >
+                    <div class="form-col form-panel">
+
+                        <div>
+                            <label for="inputPasswordformcol">عنوان</label>
+                            <input asp-for="TitelDiscount" type="text" class="form-control" id="inputEmail4">
+                            @Html.ValidationMessageFor(tuple => tuple.TitelDiscount)
+                        </div>
+                        <div>
+                            <label for="inputPasswordformcol">درصد تخفیف</label>
+                            <input asp-for="PercentDiscount" type="number" min="1" max="100" class="form-control" id="inputEmail4">
+                            @Html.ValidationMessageFor(tuple => tuple.PercentDiscount)
+                        </div>
+                        <div>
+                            <label for="inputPasswordformcol">انتخاب دوره</label>
+                            <input asp-for="TagDiscount" type="text" class="form-control" id="inputEmail4">
+                            @Html.ValidationMessageFor(tuple => tuple.TagDiscount)
+                        </div>
+                        <div>
+                            <label for="inputPasswordformcol">شروع</label>
+                            <input autocomplete="off" data-jdp data-jdp-only-date name="stDate" value="@Model.StartDiscount.ToPeString("yyyy/MM/dd")">
+
+                        </div>
+                        <div>
+                            <label for="inputPasswordformcol">پایان</label>
+                            <input autocomplete="off" data-jdp data-jdp-only-date name="edDate" value="@Model.EndDiscount.ToPeString("yyyy/MM/dd")">
+                        </div>
+                        <button type="submit" class="btnblue">ویرایش</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</main>
+<script>
+    jalaliDatepicker.startWatch({ time: true });
+    jalaliDatepicker.startWatch({
+        dayRendering: function (dayOptions, input) {
+            return {
+                isHollyDay: dayOptions.month == 1 && dayOptions.day <= 4,
+                // isValid = false, امکان غیر فعال کردن روز
+                // className = "nowruz" امکان افزودن کلاس برای درج استایل به روز
+            }
+        }
+    })
+
+    //استایل روز خاص
+    jalaliDatepicker.startWatch({
+        dayRendering: function (dayOptions, input) {
+            if (dayOptions.day >= 1 && dayOptions.day <= 5)
+                return {
+                    className: " bg-success text-white" // className
+                };
+
+            if (dayOptions.day >= 5 && dayOptions.day <= 7)
+                return {
+                    className: " text-danger", // className
+                    isValid: false //امکان غیر فعال کردن روز
+                };
+
+            if (dayOptions.day > 7 && dayOptions.day < 10)
+                return {
+                    className: " bg-dark text-warning" // className
+                };
+
+            if (dayOptions.day > 15 && dayOptions.day < 20)
+                return {
+                    isHollyDay: true // مشخص نمودن روز تعطیل
+                };
+        }
+    });
+
+
+</script>

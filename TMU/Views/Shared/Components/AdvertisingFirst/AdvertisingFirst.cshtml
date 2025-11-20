@@ -1,0 +1,16 @@
+﻿@model Data.TMU.Model.baner.baner
+@using System.Text.Encodings.Web
+
+
+
+<div class="ad-container" id="adContainer" onclick="closeAd()">
+    <div class="ad-content">
+        <h2>@Model.Titelbaner</h2>
+        <h2>@Model.descriptionbaner</h2>
+        <a href="@Model.link" title="@Model.Titelbaner">
+            <img src="~/Img/baner/@Model.img" alt="@Model.Titelbaner" />
+        </a>
+
+        <button class="close-btn" onclick="closeAd()">بستن</button>
+    </div>
+</div>

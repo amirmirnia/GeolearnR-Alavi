@@ -1,0 +1,40 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.Model.News.News> _GNews
+@inject IHttpContextAccessor HttpContextAccessor
+
+
+
+
+@code {
+
+    private readonly IHttpContextAccessor _httpContextAccessor;
+    [Parameter]
+    public int id { get; set; }
+
+    protected override Task OnInitializedAsync()
+    {
+        Viewnewss(id);
+        return base.OnInitializedAsync();
+    }
+
+    public void Viewnewss(int id)
+    {
+        var news = _GNews.GetById(id);
+        if (news != null)
+        {
+            var countviewnews = news.CountView;
+            if (_httpContextAccessor.HttpContext.Request.Cookies.TryGetValue($"post_{id}", out _))
+            {
+                countviewnews = news.CountView--;
+                 _GNews.Updateasync(news);
+                _httpContextAccessor.HttpContext.Response.Cookies.Delete($"post_{id}");
+            }
+
+            _httpContextAccessor.HttpContext.Response.Cookies.Append($"post_{id}", "ViewNews", new CookieOptions { Expires = DateTime.Now.AddDays(30) });
+            countviewnews = news.CountView++;
+             _GNews.Updateasync(news);
+        }
+
+    }
+
+}

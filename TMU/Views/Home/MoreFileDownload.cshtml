@@ -1,0 +1,204 @@
+﻿@model Data.TMU.Model.FileDownload.ListFileDownloadViewModel
+@using Core.TMU.Convertor
+@inject Core.TMU.Service.ITMUService.INews _news
+@using System.Text.Encodings.Web;
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IFDownload _ifd
+@section metatag {
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name=googlebot content=index,follow>
+    <meta name=description content="@ViewBag.tag">
+    <meta name="keywords" content="فایل Geolearnr,@ViewBag.tag">
+}
+@{
+    ViewData["Title"] = "فایل ها";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+
+
+
+<section class="course" id="course">
+    <div class="filterMore">
+        <form asp-action="MoreFileDownload" method="get" id="form">
+            <input type="hidden" id="monyfilter" name="mony" value="@ViewBag.mony" />
+            <input type="hidden" id="author" name="author" value="@ViewBag.author" />
+            <input type="hidden" id="idpage" name="idpage" value="1" />
+
+            <div id="titelAllcourse">
+                <div class="filtermony">
+                    <h2>فیلتر</h2>
+                    <div>
+                        <div class="itemmony">
+                            <input type="submit" onclick="mony()" value="همه" class=@((ViewBag.mony==null)?"active":"") />
+                        </div>
+                        <div class="itemmony">
+                            <input type="submit" onclick="mony(true)" value="خریدنی" class=@((ViewBag.mony=="true")?"active":"") />
+                        </div>
+                        <div class="itemmony">
+                            <input type="submit" onclick="mony(false)" value="رایگان" class=@((ViewBag.mony=="false")?"active":"") />
+                        </div>
+                    </div>
+                </div>
+                <div class="filterTag">
+                    <h2>برچسب‌ها</h2>
+                    <div>
+                        @{
+                            foreach (var item in _ifd.GetAllMoreTaginFD(10))
+                            {
+                                <a href="/MoreFileDownload?tag=@item" class=@((ViewBag.tag==item)?"ActiveTagcourse":"")>@item</a>
+                            }
+                        }
+
+
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @{
+        if (ViewBag.titel != null && ViewBag.mony != "" && ViewBag.tag != null)
+        {
+            <div class="hedertitelbredcrum">
+                <div class="bredcrum">
+                    <span>فیلتر </span>
+
+                    @{
+                        if (ViewBag.titel != null)
+                        {
+                            <span>@ViewBag.titel</span>
+                        }
+                        if (ViewBag.tag != null)
+                        {
+                            <span>@ViewBag.tag</span>
+                        }
+                        if (ViewBag.mony == "")
+                        {
+                            <span>همه</span>
+                        }
+                        if (ViewBag.mony == "true")
+                        {
+                            <span>خریدنی</span>
+                        }
+                        if (ViewBag.mony == "false")
+                        {
+                            <span>رایگان</span>
+                        }
+                    }
+
+                </div>
+            </div>
+        }
+
+
+    }
+
+    <div class="card-Allcourse">
+        @{
+            if (Model.ListFileDownload.Count != 0)
+            {
+                foreach (var item in Model.ListFileDownload)
+                {
+                    <a href="/FD/@item.ShortKey" title="@item.Titel">
+                        <div class="card">
+                            <img src=@((item.img!=null)?"/Img/FileDownload/thum/"+item.img:"/Img/default.jpg") alt="@item.name">
+                            <h2>@item.name</h2>
+                            <p>
+                                @item.Titel
+                            </p>
+                            <div class="payment">
+
+                                <span id="author">@(_user.FindUser(item.author).FullName)</span>
+                                @{
+                                    if (item.Lock == false)
+                                    {
+                                        <span class="mony">رایگان</span>
+                                    }
+                                    else
+                                    {
+                                        <div>
+                                            <span class="mony">
+                                                @((float.Parse(item.price)).ToString("#,0 تومان"))
+                                            </span>
+                                        </div>
+                                    }
+                                }
+
+                            </div>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <div class="error-msg-box">
+                    <p>فایلی ای یافت نشد</p>
+
+                </div>
+            }
+
+        }
+
+    </div>
+</section>
+<nav aria-label="Table Paging" class="my-3">
+    <ul class="pagination justify-content-end mb-0">
+        @{
+
+            int Activeid = 1;
+            <a class="page-link" onclick="countpagePrev(@Activeid)">
+            <li class="page-item">قبلی</li></a>
+
+            for (int i = 1; i <= Model.CountPage; i++)
+            {
+                <a class="page-link" onclick="countpage(@i)">
+                <li class=@(Model.IdPage==i?"page-item-active" :"page-item")>@i</li></a>
+                if (Model.IdPage == i)
+                {
+                    Activeid = i;
+                }
+
+            }
+            <a class="page-link" onclick="countpageNext(@Activeid,@Model.CountPage)">
+            <li class="page-item">بعدی</li></a>
+
+        }
+    </ul>
+</nav>
+@section script {
+    <script>
+        function countpage(pageid) {
+            $("#pageid").val(pageid);
+            $("#form").submit();
+        }
+        function countpageNext(Activeid, maxcountpageid) {
+            if (Activeid + 1 > maxcountpageid) {
+                $("#pageid").val(1);
+
+            }
+            else {
+                $("#pageid").val(Activeid + 1);
+            }
+            $("#form").submit();
+        }
+        function countpagePrev(Activeid) {
+            if (Activeid - 1 < 1) {
+                $("#pageid").val(Activeid);
+            }
+            else {
+                $("#pageid").val(Activeid - 1);
+
+            }
+            $("#form").submit();
+        }
+
+        function mony(i) {
+            $("#monyfilter").val(i);
+            alert(i);
+            $("#form").submit();
+        }
+    </script>
+}
+
+

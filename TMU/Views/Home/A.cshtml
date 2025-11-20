@@ -1,0 +1,9 @@
+﻿
+@{
+    ViewData["Title"] = "A";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+@(await Html.RenderComponentAsync<TMU.Component.R>(RenderMode.ServerPrerendered))
+
+<h1>A</h1>
+

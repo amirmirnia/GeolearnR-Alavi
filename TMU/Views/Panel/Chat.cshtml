@@ -1,0 +1,115 @@
+﻿@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.User.Useronline> _gUON
+@inject Core.TMU.Service.ITMUService.IPermision _Permition
+@using Core.TMU.Convertor
+@{
+    ViewData["Title"] = "پنل مدیریت";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+
+
+}
+<style>
+    .chattop {
+        display: flex;
+        height: 2em;
+        flex-direction: row;
+        background-color: #005e54;
+        padding: 1em;
+        color: #FCF6F5FF;
+        align-items: center;
+        justify-content: flex-start;
+        justify-content: space-between;
+        align-items: center;
+        width: 50em;
+    }
+
+    .chatfooter {
+        display: flex;
+        flex-direction: row;
+        background-color: white;
+        flex-wrap: nowrap;
+        position: absolute;
+        width: 50em;
+        border-bottom: 2px solid #8d8a88;
+    }
+</style>
+<p id="conecttoserver"></p>
+<main class="ContentPanel">
+    <partial name="panelPartial" />
+    <input type="hidden" id="Inputname" value="@(_user.FindUser(User.Identity.Name).FullName)">
+
+    <div class="chat">
+        <div id="roomlist">
+        </div>
+        <div class="chattop" id="chattop">
+            <p id="nameuser text-center">@(_user.FindUser(User.Identity.Name).FullName) به صفحه گفتگو خوش آمدید</p>
+            <form id="formdisableroom">
+                <input type="submit" id="disable" value="اتمام گفتگو" />
+
+            </form>
+        </div>
+        <div class="chatbodyadmin" id="chatbodyadmin">
+            @*<div class="youchat">
+                <img src="~/img/USTMB_LOGO.png" alt="" srcset="">
+                <div class="chattext">
+                <span>امیر حسین میر نیا</span>
+                <p>با سلام و وقت بخیر خدمت شما</p>
+                <span>18:20:25</span>
+                </div>
+                </div>
+                <div class="adminchat">
+                <img src="~/img/avatar.jpg" alt="" srcset="">
+                <div class="chattext">
+                <span>امیر حسین میر نیا</span>
+                <p>با سلام و وقت بخیر خدمت شما</p>
+                <span>18:20:25</span>
+                </div>
+                </div>
+                <div class="youchat">
+                <img src="~/img/avatar.jpg" alt="" srcset="">
+                <div class="chattext">
+                <span>امیر حسین میر نیا</span>
+                <p>با سلام و وقت بخیر خدمت ش  وقت بخیر خدمت شم وقت بخیر خدمت شم وقت بخیر خدمت شمما</p>
+                <span>18:20:25</span>
+                </div>
+                </div>*@
+
+        </div>
+        <form id="chartformpanel">
+            <div class="chatfooter">
+                <input type="text" id="textinput" placeholder="پیام را بنویسید">
+                <input type="hidden" id="nameuser" value="@(_user.FindUser(User.Identity.Name).FullName)">
+                <input type="submit" id="sendtext" value="ارسال">
+
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    // تعریف یک تابع برای بررسی وضعیت ورودی
+    // var nameuser = document.getElementById("nameuser").value;
+
+    // function checkInputtext() {
+    //     // دریافت مقدار ورودی
+    //     var textinput = document.getElementById("textinput").value;
+
+    //     // دریافت شیء دکمه
+    //     var button = document.getElementById("sendtext");
+    //     // اگر ورودی خالی باشد
+    //     if (textinput == '') {
+    //         // غیر فعال کردن دکمه
+    //         button.disabled = true;
+    //         button.value = "تایپ کنید";
+    //     }
+    //     else {
+    //         // فعال کردن دکمه
+    //         button.disabled = false;
+    //         button.value = "ارسال";
+    //     }
+
+    // }
+
+
+</script>
+

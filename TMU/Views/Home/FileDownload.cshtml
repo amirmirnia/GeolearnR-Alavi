@@ -1,0 +1,161 @@
+﻿@model Data.TMU.Model.FileDownload.FileDownload
+@inject Core.TMU.Service.ITMUService.IFDownload iFD;
+@inject Core.TMU.Service.ITMUService.IUser _user
+@inject Core.TMU.Service.ITMUService.INews Inews;
+@inject Core.TMU.Service.ITMUService.ICourse _course
+@inject Core.TMU.Service.ITMUService.IGeneric<Data.TMU.Model.FileDownload.FileDownload> _gfiledownload
+
+@using Core.TMU.Genarator
+@using Core.TMU.Convertor
+
+
+@{
+    ViewData["Title"] = " فایل " + @Model.name;
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+@section metatag {
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name=googlebot content=index,follow>
+    <meta name=robots content=noodp,noydir>
+    <meta name=description content="@Model.DESeo">
+    <link rel="canonical" href="https://geolearnr.ir/FD/@Model.ShortKey" />
+    <meta property=og:site_name value="GeoLeranR.ir">
+    <meta property=og:title content="@Model.Titel">
+    <meta property=og:url content="https://geolearnr.ir/FD/@Model.ShortKey" />
+    <meta property=og:image content="https://geolearnr.ir/Img/News/Org/@Model.img">
+    <meta property=og:image:url content="https://geolearnr.ir/Img/News/Org/@Model.img" />
+    <meta property=og:image:width content="700">
+
+    <meta property=og:image:type content="image/jpg">
+    <meta property=og:description content="">
+    <meta property=og:price:currency content="IRR">
+    <meta property=og:locale content="ir_FA">
+    <meta name="author" content="@_user.FindUser(Model.author).FullName">
+    <meta name="owner" content="@_user.FindUser(Model.author).FullName">
+}
+
+
+<div id="NotificationJs" class="Notification">
+    <div class="Notificationdiv">
+        <p>فایل شما به سبد خرید اضافه شد</p>
+        <i class="fa fa-check" aria-hidden="true"></i>
+    </div>
+</div>
+<main>
+
+    <section class="news">
+        <div class="moredetali">
+
+            @(await Html.RenderComponentAsync<TMU.Component.ShortLink>(RenderMode.ServerPrerendered, new { Name = Model.Titel, Controller = "FD", Slink = Model.ShortKey }))
+            @{
+                if (User.Identity.IsAuthenticated)
+                {
+                    if (_gfiledownload.GetById(Model.Id).Lock == false || iFD.IsBuyFileDownloaduser(User.Identity.Name, Model.Id))
+                    {
+                        <a class="DownloadFD" title="دانلود  @Model.Titel" href="@((_gfiledownload.GetById(Model.Id).Lock == false || iFD.IsBuyFileDownloaduser(User.Identity.Name, Model.Id)||(Model.Lock == true && _gfiledownload.GetById(Model.Id).Lock==true))?"/FileDownload/FDDownload/"+Model.Id:"/")">
+                            دانلود فایل
+                        </a>
+                        if (_gfiledownload.GetById(Model.Id).urlcloud!=null)
+                        {
+                            <a class="DownloadFD" title="فضای ابری  @Model.Titel" href="@((_gfiledownload.GetById(Model.Id).Lock == false || iFD.IsBuyFileDownloaduser(User.Identity.Name, Model.Id)||(Model.Lock == true && _gfiledownload.GetById(Model.Id).Lock==true))?_gfiledownload.GetById(Model.Id).urlcloud:"/")">
+                                دانلود از فضای ابری
+                            </a>
+                        }
+                    }
+
+                }
+            }
+            
+            <div class="infocourse">
+                @* <img src="~/Img/Userprofile/@_user.FindUser(Model.author).UserAvatar" />*@
+                <p><i class="fa fa-user-o" aria-hidden="true"></i>نویسنده:@_user.FindUser(Model.author).FullName</p>
+                <p><i class="fa fa-eye" aria-hidden="true"></i>بازدید:@Model.view</p>
+                <p><i class="fa fa-calendar" aria-hidden="true"></i> ثبت :@Model.Date.ToPeString("dddd, dd, MMMM,yyyy")  </p>
+                @{
+                    if (User.Identity.IsAuthenticated)
+                    {
+                        if (Model.Lock == true)
+                        {
+                            if (iFD.IsBuyFileDownloaduser(User.Identity.Name, Model.Id))
+                            {
+                                <p> فایل قبلا خریداری شده است<i class="fa fa-check" aria-hidden="true"></i></p>
+                            }
+                            else
+                            {
+                                int u = 2;//FD
+                                <a onclick="Addcart(@Model.Id@u)" class="btnregistercourse" id="ButtonNotificationJs">اضافه به سبد خرید</a>
+                            }
+
+                        }
+                    }
+                    else
+                    {
+                        <a href="/login" class="btnregistercourse">جهت دانلود وارد سایت شوید</a>
+                    }
+
+
+
+                }
+            </div>
+            <div class="Navbartag">
+                <h2>برچسب ها</h2>
+                <div class="tag">
+                    @{
+                        int i = 0;
+                        foreach (var item in SpelitTag.tag(Model.Tag))
+                        {
+                            if (i == 8)
+                            {
+                                break;
+                            }
+                            <a class="btn btn-outline-secondary" href="/MoreNews?tag=@item">@System.Net.WebUtility.HtmlEncode(item)</a>
+                            i++;
+                        }
+                    }
+
+                </div>
+            </div>
+            <div class="Sharearticle">
+                <h2> اشتراک گذاری</h2>
+                <a href="https://t.me/share/url?url=https://geolearnr.ir/FD/@Model.ShortKey"> <i class="fa fa-telegram"></i></a>
+                <a href="https://twitter.com/intent/tweet?url=https://geolearnr.ir/FD/@Model.ShortKey"><i class="fa fa-twitter"></i> </a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://geolearnr.ir/FD/@Model.ShortKey" class="box-shadow"><i class="fa fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https://geolearnr.ir/FD/@Model.ShortKey" class="box-shadow"><i class="fa fa-facebook-f"></i></a>
+            </div>
+
+        </div>
+        <div class="article">
+
+            <article>
+                <div class="divinfonews">
+
+                    <figure>
+                        <img src=@((Model.img!=null)?"/Img/FileDownload/thum/"+Model.img:"/Img/default.jpg") alt="@Model.name">
+                    </figure>
+                    <h1 class="mr-2 mt-2">@Model.Titel</h1>
+                    <div class="discriptionnews">
+                        <p>خلاصه</p>
+                        <br>
+                        <p>@Model.DESeo</p>
+                    </div>
+                </div>
+
+
+                <p class="mr-1">
+                    @Html.Raw(Model.Description)
+
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+@section script {
+    <script src="~/js/Home/jquery.unobtrusive-ajax.min.js"></script>
+}
+
+

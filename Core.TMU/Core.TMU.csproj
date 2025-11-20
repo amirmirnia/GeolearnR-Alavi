@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="C:\Users\AHMirnia\.nuget\packages\cete.dynamicpdf.converter.net\3.19.0\contentFiles\any\any\DPDFConverterService\DynamicPDF.Converter.Service.exe" />
+    <Content Remove="C:\Users\AHMirnia\.nuget\packages\cete.dynamicpdf.converter.net\3.19.0\contentFiles\any\any\DPDFConverterService\DynamicPDF.Converter.Service.exe.config" />
+    <Content Remove="C:\Users\AHMirnia\.nuget\packages\cete.dynamicpdf.converter.net\3.19.0\contentFiles\any\any\DPDFConverterService\ReadMe.txt" />
+    <Content Remove="C:\Users\S.A.H.Mirnia\.nuget\packages\cete.dynamicpdf.converter.net\3.19.0\contentFiles\any\any\DPDFConverterService\DynamicPDF.Converter.Service.exe" />
+    <Content Remove="C:\Users\S.A.H.Mirnia\.nuget\packages\cete.dynamicpdf.converter.net\3.19.0\contentFiles\any\any\DPDFConverterService\DynamicPDF.Converter.Service.exe.config" />
+    <Content Remove="C:\Users\S.A.H.Mirnia\.nuget\packages\cete.dynamicpdf.converter.net\3.19.0\contentFiles\any\any\DPDFConverterService\ReadMe.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" Version="0.17.1" />
+    <PackageReference Include="AngleSharp.Css" Version="0.17.0" />
+    <PackageReference Include="CoreApiResponse" Version="1.0.1" />
+    <PackageReference Include="ExcelDataReader" Version="3.6.0" />
+    <PackageReference Include="ExcelDataReader.DataSet" Version="3.6.0" />
+    <PackageReference Include="HtmlSanitizer" Version="8.0.838" />
+    <PackageReference Include="Microsoft.AspNet.WebApi.Client" Version="6.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Authentication" Version="6.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor" Version="2.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="6.0.6" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="6.0.0" />
+    <PackageReference Include="Portable.BouncyCastle" Version="1.9.0" />
+    <PackageReference Include="System.Drawing.Common" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Data.TMU\Data.TMU.csproj" />
+  </ItemGroup>
+
+</Project>

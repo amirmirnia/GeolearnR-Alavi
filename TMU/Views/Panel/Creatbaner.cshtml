@@ -1,0 +1,151 @@
+﻿@model Data.TMU.Model.baner.baner
+@using Core.TMU.Convertor
+@inject Core.TMU.Service.ITMUService.IUser user
+@{
+    ViewData["Title"] = "ایجاد بنر جدید";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+<link type="text/css" rel="stylesheet" href="~/css/datepiker/jalalidatepicker.min.css" />
+<script type="text/javascript" src="~/js/datepiker/jalalidatepicker.min.js"></script>
+
+<main class="ContentPanel">
+    <partial name="panelPartial" />
+    <div class="mainPanel">
+        <div class="contentfull">
+            <header>
+                <h2>ثبت بنر جدید</h2>
+            </header>
+
+            <form asp-action="creatbaner" method="post" enctype="multipart/form-data">
+                <div class="col-12 col-xl-10">
+                    <input asp-for="author" type="hidden" value="@User.Identity.Name">
+                    <input type="hidden" asp-for="datecreat" value="@DateTime.Now">
+                    <p class="mb-4">اطلاعات خواسته شده را تکمیل نمایید.</p>
+                    <div class="form-row form-panel">
+                        <div class="form-group col-md-6">
+                            <label for="firstname">عنوان</label>
+                            <input asp-for="Titelbaner" type="text" id="firstname" class="form-control">
+                            <span asp-validation-for="Titelbaner"></span>
+                        </div>
+                        
+                        
+                        <div class="form-group col-md-6">
+                            <label for="firstname">لینک</label>
+                            <input asp-for="link" type="text" id="firstname" class="form-control">
+                            <span asp-validation-for="link"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <input type="checkbox" asp-for="ShowTime" value="false">
+                            <label for="vehicle1"> نمایش شمارنده بنر </label><br>
+                        </div>
+                        <div>
+                            <label for="inputPasswordformcol">شمارنده بنر</label>
+                            <input autocomplete="off" data-jdp data-jdp-only-date asp-for="dateEnd" type="text" class="form-control" placeholder="تاریخ پایان بنر" />
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="inputPasswordformcol">موقعیت</label>
+                            <select id="inputState" asp-for="typebaner" class="form-control">
+                                <option value="top">بالا سایت</option>
+                                <option value="first">لود اول سایت</option>
+                            </select>
+                        </div>
+                        
+                    </div>
+                    <hr class="my-4">
+                    <div class="form-group">
+                        <div class="form-group col-md-6">
+                            <p>توضیح کوتاه-200 کاراکتر</p>
+                            <textarea asp-for="descriptionbaner" type="text" rows="8" cols="50" id="firstname"></textarea>
+                            <span asp-validation-for="descriptionbaner"></span>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="form-group">
+                        <div class="form-group mb-3">
+                            <label for="customFile">فایل عکس را انتخاب کنید</label>
+                            <div class="custom-file">
+                                <input name="fileimg" type="file" multiple class="custom-file-input" id="customFile">
+                                <label class="custom-file-label" for="customFile">انتخاب فایل</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12 text-center mb-5">
+                            <div class="avatarwhitoutborder">
+                                <img src="/Img/Logo.png" class="imagecorsepanel" alt="" id="img">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="col-md-6">
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button type="submit" class="btnInsertcomment">ثبت</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<script src="~/js/jquery-1.9.1.min.js"></script>
+<script>
+    jalaliDatepicker.startWatch({ time: true});
+    jalaliDatepicker.startWatch({
+  dayRendering:function(dayOptions,input){
+    return {
+     isHollyDay: dayOptions.month==1 && dayOptions.day<=4,
+     // isValid = false, امکان غیر فعال کردن روز
+     // className = "nowruz" امکان افزودن کلاس برای درج استایل به روز
+    }
+  }
+})
+
+//استایل روز خاص
+jalaliDatepicker.startWatch({
+  dayRendering: function (dayOptions, input) {
+    if (dayOptions.day >= 1 && dayOptions.day <= 5)
+      return {
+        className: " bg-success text-white" // className
+      };
+
+    if (dayOptions.day >= 5 && dayOptions.day <= 7)
+      return {
+        className: " text-danger", // className
+        isValid: false //امکان غیر فعال کردن روز
+      };
+
+    if (dayOptions.day > 7 && dayOptions.day < 10)
+      return {
+        className: " bg-dark text-warning" // className
+      };
+
+    if (dayOptions.day > 15 && dayOptions.day < 20)
+      return {
+        isHollyDay: true // مشخص نمودن روز تعطیل
+      };
+  }
+});
+
+
+
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#img').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#customFile").change(function () {
+        readURL(this);
+    });
+
+
+</script>
+
+        

@@ -1,0 +1,53 @@
+﻿
+<div id="countdown">
+    <p><span id="hours">:@D</span>روز</p>
+    <p><span id="hours">:@H</span>ساعت</p>
+    <p><span id="minutes">:@M</span>دقیقه</p>
+    <p><span id="seconds">@S</span>ثانیه</p>
+</div>
+
+@code {
+    private System.Timers.Timer timer;
+    [Parameter]
+    public DateTime EndTime { get; set; }
+
+    int D;
+    int H;
+    int M;
+    int S;
+    protected override void OnInitialized()
+    {
+        var diffrens = EndTime - DateTime.Now;
+        if (diffrens.Milliseconds < 0)
+        {
+            D = 0;
+            H = 0;
+            M = 0;
+            S = 0;
+        }
+        else
+        {
+            timer = new System.Timers.Timer(1000); // تنظیم تایمر برای 1 ثانیه
+            timer.Elapsed += OnTimerElapsed;
+            timer.AutoReset = true; // فعال‌سازی خودکار
+            timer.Enabled = true; // فعال‌سازی تایمر
+        }
+    }
+
+
+}
+@functions{
+    public void starttimer()
+    {
+        var diffrens = EndTime - DateTime.Now;
+        D=diffrens.Days;
+        H = diffrens.Hours;
+        M = diffrens.Minutes;
+        S = diffrens.Seconds;
+        StateHasChanged(); // به‌روزرسانی UI
+    }
+    private void OnTimerElapsed(object sender, System.Timers.ElapsedEventArgs e)
+    {
+        InvokeAsync(() => starttimer()); // فراخوانی تابع starttimer در زمینه UI
+    }
+}
