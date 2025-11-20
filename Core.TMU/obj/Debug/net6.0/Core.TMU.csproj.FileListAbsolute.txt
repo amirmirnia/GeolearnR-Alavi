@@ -785,3 +785,4 @@ D:\Amir\Project\Run\GeoLearnR\Core.TMU\obj\Debug\net6.0\Core.TMU.dll
 D:\Amir\Project\Run\GeoLearnR\Core.TMU\obj\Debug\net6.0\refint\Core.TMU.dll
 D:\Amir\Project\Run\GeoLearnR\Core.TMU\obj\Debug\net6.0\Core.TMU.pdb
 D:\Amir\Project\Run\GeoLearnR\Core.TMU\obj\Debug\net6.0\ref\Core.TMU.dll
+D:\Amir\Project\Run\GeoLearnR\Core.TMU\obj\Debug\net6.0\Core.TMU.sourcelink.json

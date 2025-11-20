@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "qgQRC7gQyChNnlv94umjaBpcV09duzSnLasUAOHkrXY=",
+  "Hash": "x7oG+2pcQswRBDWoyPatOYH/pWBSe0pSCQl+FxEROuw=",
   "Source": "TMU",
   "BasePath": "_content/TMU",
   "Mode": "Default",
@@ -15704,6 +15704,69 @@
       "OriginalItemSpec": "wwwroot\\file\\Status-face\\fffe7b44bbba4f9aae6c45089eeca7ac.pdf"
     },
     {
+      "Identity": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\s.mp4",
+      "SourceId": "TMU",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\",
+      "BasePath": "_content/TMU",
+      "RelativePath": "FileDownload/File/s#[.{fingerprint}]?.mp4",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "yuaus40qdx",
+      "Integrity": "ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\FileDownload\\File\\s.mp4"
+    },
+    {
+      "Identity": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\y.zip",
+      "SourceId": "TMU",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\",
+      "BasePath": "_content/TMU",
+      "RelativePath": "FileDownload/File/y#[.{fingerprint}]?.zip",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "l8r8wav70a",
+      "Integrity": "5XOzyDvgDpg3DES6zH95arn/1Z9Wf2Gow7fKXAYQ4g0=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\FileDownload\\File\\y.zip"
+    },
+    {
+      "Identity": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\تست.mp4",
+      "SourceId": "TMU",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\",
+      "BasePath": "_content/TMU",
+      "RelativePath": "FileDownload/File/تست#[.{fingerprint}]?.mp4",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "yuaus40qdx",
+      "Integrity": "ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\FileDownload\\File\\تست.mp4"
+    },
+    {
       "Identity": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\fonts\\feather.eot",
       "SourceId": "TMU",
       "SourceType": "Discovered",
@@ -17573,6 +17636,27 @@
       "OriginalItemSpec": "wwwroot\\Img\\baner\\22ba31195f1549648e32c123f059104b.gif"
     },
     {
+      "Identity": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\2c5ad89c68454d27be68e624d8e846bf.webp",
+      "SourceId": "TMU",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\",
+      "BasePath": "_content/TMU",
+      "RelativePath": "Img/baner/2c5ad89c68454d27be68e624d8e846bf#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "gsi1rrmbrs",
+      "Integrity": "YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Img\\baner\\2c5ad89c68454d27be68e624d8e846bf.webp"
+    },
+    {
       "Identity": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\42c09b197ca34d2792f3e2e298eddd74.gif",
       "SourceId": "TMU",
       "SourceType": "Discovered",
@@ -17613,6 +17697,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\Img\\baner\\57209111e4e94919bdf20c9fe6da23f6.jpg"
+    },
+    {
+      "Identity": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\669a0a7d11114606809449f9ac78f7c4.webp",
+      "SourceId": "TMU",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\",
+      "BasePath": "_content/TMU",
+      "RelativePath": "Img/baner/669a0a7d11114606809449f9ac78f7c4#[.{fingerprint}]?.webp",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "gsi1rrmbrs",
+      "Integrity": "YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\Img\\baner\\669a0a7d11114606809449f9ac78f7c4.webp"
     },
     {
       "Identity": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\875972413ca048ca92e205331126ec65.jpg",
@@ -79618,6 +79723,252 @@
       ]
     },
     {
+      "Route": "FileDownload/File/s.mp4",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\s.mp4",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "82913857"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "video/mp4"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 21:19:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI="
+        }
+      ]
+    },
+    {
+      "Route": "FileDownload/File/s.yuaus40qdx.mp4",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\s.mp4",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "82913857"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "video/mp4"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 21:19:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "yuaus40qdx"
+        },
+        {
+          "Name": "label",
+          "Value": "FileDownload/File/s.mp4"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI="
+        }
+      ]
+    },
+    {
+      "Route": "FileDownload/File/y.l8r8wav70a.zip",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\y.zip",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "13066983"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/x-zip-compressed"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"5XOzyDvgDpg3DES6zH95arn/1Z9Wf2Gow7fKXAYQ4g0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 21:20:18 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "l8r8wav70a"
+        },
+        {
+          "Name": "label",
+          "Value": "FileDownload/File/y.zip"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-5XOzyDvgDpg3DES6zH95arn/1Z9Wf2Gow7fKXAYQ4g0="
+        }
+      ]
+    },
+    {
+      "Route": "FileDownload/File/y.zip",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\y.zip",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "13066983"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "application/x-zip-compressed"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"5XOzyDvgDpg3DES6zH95arn/1Z9Wf2Gow7fKXAYQ4g0=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 21:20:18 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-5XOzyDvgDpg3DES6zH95arn/1Z9Wf2Gow7fKXAYQ4g0="
+        }
+      ]
+    },
+    {
+      "Route": "FileDownload/File/تست.mp4",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\تست.mp4",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "82913857"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "video/mp4"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 15:02:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI="
+        }
+      ]
+    },
+    {
+      "Route": "FileDownload/File/تست.yuaus40qdx.mp4",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\تست.mp4",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "82913857"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "video/mp4"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 15:02:02 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "yuaus40qdx"
+        },
+        {
+          "Name": "label",
+          "Value": "FileDownload/File/تست.mp4"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-ej5RaCpIM0lvjEsT1R1n/M+uancoe6NsJJaVoxDepOI="
+        }
+      ]
+    },
+    {
       "Route": "fonts/feather.16ph1jlizb.svg",
       "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\fonts\\feather.svg",
       "Selectors": [],
@@ -89136,6 +89487,88 @@
       ]
     },
     {
+      "Route": "Img/baner/2c5ad89c68454d27be68e624d8e846bf.gsi1rrmbrs.webp",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\2c5ad89c68454d27be68e624d8e846bf.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5778"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 14:56:40 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "gsi1rrmbrs"
+        },
+        {
+          "Name": "label",
+          "Value": "Img/baner/2c5ad89c68454d27be68e624d8e846bf.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4="
+        }
+      ]
+    },
+    {
+      "Route": "Img/baner/2c5ad89c68454d27be68e624d8e846bf.webp",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\2c5ad89c68454d27be68e624d8e846bf.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5778"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 14:56:40 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4="
+        }
+      ]
+    },
+    {
       "Route": "Img/baner/42c09b197ca34d2792f3e2e298eddd74.gif",
       "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\42c09b197ca34d2792f3e2e298eddd74.gif",
       "Selectors": [],
@@ -89296,6 +89729,88 @@
         {
           "Name": "integrity",
           "Value": "sha256-9s7/4MwNfqwCqLnKenRqfF6XKIJ81idS9WG+w7HPXDM="
+        }
+      ]
+    },
+    {
+      "Route": "Img/baner/669a0a7d11114606809449f9ac78f7c4.gsi1rrmbrs.webp",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\669a0a7d11114606809449f9ac78f7c4.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5778"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 14:57:42 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "gsi1rrmbrs"
+        },
+        {
+          "Name": "label",
+          "Value": "Img/baner/669a0a7d11114606809449f9ac78f7c4.webp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4="
+        }
+      ]
+    },
+    {
+      "Route": "Img/baner/669a0a7d11114606809449f9ac78f7c4.webp",
+      "AssetFile": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\669a0a7d11114606809449f9ac78f7c4.webp",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5778"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/webp"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 20 Nov 2025 14:57:42 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-YHynz69iCUxLXwfMrIy2qUo+wpa2tYZLLn8cUvXABu4="
         }
       ]
     },

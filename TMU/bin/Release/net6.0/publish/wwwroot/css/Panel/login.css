@@ -1,0 +1,268 @@
+﻿body {
+    direction: rtl;
+    margin: 0;
+}
+
+a {
+    text-decoration-line: none;
+}
+
+.LoginRejister {
+    display: flex;
+    flex-direction: row;
+    background-image: url(../../Img/More/Backgroundlogin.jpg);
+    padding: 5em;
+    background-size: cover;
+}
+
+    .LoginRejister .divtotal {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        box-shadow: 1px 1px 20px 0px;
+    }
+
+    .LoginRejister .image {
+        background-image: url(../../icon/login/backlogin.jpg);
+        background-size: cover;
+        background-position: right;
+        display: flex;
+        align-items: center;
+    }
+
+        .LoginRejister .image img {
+            width: 15em;
+            padding: 10em 4em;
+        }
+
+    .LoginRejister .headerimage img {
+        width: 15em;
+    }
+
+    .LoginRejister .logintext {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 3em;
+        background-image: url(../../icon/login/Back15.jpg);
+        background-position: inherit;
+        background-size: cover;
+        border-radius:2em;
+    }
+
+.faicon {
+    width: 1.5em;
+    position: absolute;
+    right: 18;
+    top: -15;
+    background-color: white;
+    padding: 0 0.5em;
+}
+
+.logintext .input {
+    margin: 1em 3em;
+    position: relative;
+    flex-direction: column;
+    display: flex;
+}
+
+.field-validation-error {
+    margin: 1em 0 0 0;
+    color: red;
+    font-weight: bolder;
+}
+
+input[type=text] {
+    font-size: x-large;
+    border: 1px solid #8d8d8d;
+    padding: 0.5em;
+    border-radius: 50em;
+    padding: 0.5em 2.5em 0.5em 0;
+}
+
+input[type=email] {
+    font-size: x-large;
+    border: 1px solid #8d8d8d;
+    padding: 0.5em;
+    border-radius: 50em;
+    padding: 0.5em 2.5em 0.5em 0;
+}
+
+input[type=text] {
+    font-size: x-large;
+    border: 1px solid #8d8d8d;
+    padding: 0.5em;
+    border-radius: 50em;
+    padding: 0.5em 2.5em 0.5em 0;
+}
+
+input[type=password] {
+    font-size: x-large;
+    border: 1px solid #8d8d8d;
+    padding: 0.5em;
+    border-radius: 50em;
+    padding: 0.5em 2.5em 0.5em 0;
+}
+
+.LoginRejister .buttonlogin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .LoginRejister .buttonlogin input {
+        margin: 1em;
+        background-color: #09705d;
+        border: 0;
+        padding: 0.2em 2em;
+        font-size: xx-large;
+        color: white;
+        border-radius: 20em;
+    }
+
+        .LoginRejister .buttonlogin input:hover {
+            cursor: pointer;
+            background-color: #1d8f7a;
+        }
+
+.logintext .buttonlogin a {
+    border: 1px solid;
+    padding: 0.2em 0.3em;
+    font-size: xx-large;
+    color: #09705d;
+    border-radius: 20em;
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+}
+
+    .logintext .buttonlogin a:hover {
+        background-color: #09705d29;
+    }
+
+    .logintext .buttonlogin a img {
+        width: 1em;
+        padding: 0 0.5em 0 0;
+    }
+
+.LoginRejister .logintext .Linl {
+    width: -webkit-fill-available;
+    margin: 2em 0em;
+}
+
+    .LoginRejister .logintext .Linl a {
+        display: flex;
+        align-items: center;
+        flex-direction: row;
+        margin: 0.8em 0;
+    }
+
+    .LoginRejister .logintext .Linl img {
+        width: 1em;
+        margin: 0 0 0 0.5em;
+    }
+
+    .LoginRejister .logintext .Linl span {
+        color: #fe6c01;
+    }
+
+.LoginRejister .logintext p {
+    margin: 0;
+}
+
+.LinlSocial {
+    margin: 1em 0 0 0;
+}
+
+    .LinlSocial a {
+        color: #fe6c01;
+    }
+
+.LoginRejister .buttonrejister {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .LoginRejister .buttonrejister input {
+        margin: 1em;
+        background-color: #09705d;
+        border: 0;
+        padding: 0.5em 2em;
+        font-size: larger;
+        color: white;
+        border-radius: 20em;
+    }
+
+        .LoginRejister .buttonrejister input:hover {
+            cursor: pointer;
+            background-color: #1d8f7a;
+        }
+
+.logintext .buttonrejister a {
+    font-size: larger;
+    color: #09705d;
+    border-radius: 20em;
+    display: flex;
+    flex-direction: row-reverse;
+    padding: 0 1em;
+    align-items: center;
+    margin:1em 0;
+}
+
+    .logintext .buttonrejister a:hover {
+        background-color: #09705d29;
+    }
+
+    .logintext .buttonrejister a img {
+        width: 2em;
+        padding: 0 0.5em;
+    }
+
+.dntCaptcha {
+    display: flex;
+}
+
+#DNTCaptchaInputText {
+    font-size: small;
+    margin: 0 1em;
+    border: 1px solid #ebe8e8;
+    padding: 0.5em;
+    border-radius: 50em;
+    padding: 0.5em 2.5em 0.5em 0;
+}
+
+@media only screen and (max-width:875px) {
+    .LoginRejister .divtotal {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: 1px 1px 20px 0px;
+    }
+
+    .LoginRejister .image {
+        display: none;
+    }
+
+    .LoginRejister .logintext {
+        padding: 0;
+    }
+
+        .LoginRejister .logintext .Linl {
+            width: auto;
+        }
+
+    input[type=text] {
+        font-size: larger;
+    }
+
+    input[type=password] {
+        font-size: larger;
+    }
+}
+
+@media only screen and (max-width:920px) {
+    .LoginRejister {
+        justify-content: center;
+    }
+}

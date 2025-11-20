@@ -1,0 +1,42 @@
+[
+  {
+    "outputFileName": "wwwroot/css/sitebundel.min.css",
+    "inputFiles": [
+      "wwwroot/css/Home/stylenew.css",
+      "wwwroot/css/Home/style.css",
+      "wwwroot/css/Home/rejister.css",
+      "wwwroot/css/Home/CKEditor.css",
+      "wwwroot/css/Panel/chat.css",
+      "wwwroot/css/Panel/login.css",
+      "wwwroot/css/Panel/panel.css",
+      "wwwroot/css/Panel/styleFactor.css",
+      "wwwroot/css/site.css"
+
+    ],
+    "minify": {
+      "enabled": true,
+      "renameLocals": true
+    },
+    "sourceMap": false
+  },
+  {
+    "outputFileName": "wwwroot/js/sitebundel.min.js",
+    "inputFiles": [
+      "wwwroot/js/Home/home.js",
+      "wwwroot/js/Home/signalr/Agentchat.js",
+      "wwwroot/js/Home/signalr/Chat.js",
+      "wwwroot/js/site.js",
+      "wwwroot/js/Home/home.js",
+      "wwwroot/js/Ceditor/CKpanel.js",
+      "wwwroot/js/Ceditor/CKUser.js",
+      "wwwroot/js/course/script.js",
+
+      "wwwroot/js/Home/NumberpagePanel.js"
+
+
+    ],
+    "minify": {
+      "enabled": true
+    }
+  }
+]

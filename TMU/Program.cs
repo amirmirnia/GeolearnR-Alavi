@@ -15,6 +15,7 @@ using Microsoft.AspNetCore.Identity;
 using Org.BouncyCastle.Crypto;
 using WebMarkupMin.AspNetCore6;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -111,6 +112,33 @@ builder.Services.AddTransient<IFDownload, FileDownloadRepository>();
 builder.Services.AddTransient<IChat, ChatRepository>();
 builder.Services.AddTransient<IChatHub, ChatHub>();
 builder.Services.AddTransient<IAgentHub, AgentHub>();
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    // حداکثر اندازه درخواست (Request Body) را به ۲ گیگابایت می‌بره
+    options.Limits.MaxRequestBodySize = 2L * 1024 * 1024 * 1024; // 2 GB
+    // اگر از فرم‌های multipart استفاده می‌کنی (که معمولاً هست)
+    options.Limits.RequestHeadersTimeout = TimeSpan.FromMinutes(10); // اختیاری
+});
+
+builder.Services.Configure<IISServerOptions>(options =>
+{
+    options.MaxRequestBodySize = 2L * 1024 * 1024 * 1024; // 2 GB برای IIS/IIS Express
+});
+
+// اگر از FormOptions استفاده می‌کنی (برای multipart/form-data)
+builder.Services.Configure<FormOptions>(options =>
+{
+    // محدودیت اندازه کل فرم
+    options.MultipartBodyLengthLimit = 2L * 1024 * 1024 * 1024; // 2 GB
+
+    // محدودیت هر فایل جداگانه (اگر می‌خوای بیشتر از 2 گیگ هم بشه می‌تونی null کنی)
+    options.ValueLengthLimit = int.MaxValue;
+    options.MultipartHeadersLengthLimit = int.MaxValue;
+});
+
+
+
 builder.Services.AddDNTCaptcha(options =>
 {
     // options.UseSessionStorageProvider() // -> It doesn't rely on the server or client's times. Also it's the safest one.

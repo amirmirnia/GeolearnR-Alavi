@@ -27861,3 +27861,4 @@ D:\Amir\Project\Run\GeoLearnR\TMU\obj\Debug\net6.0\refint\TMU.dll
 D:\Amir\Project\Run\GeoLearnR\TMU\obj\Debug\net6.0\TMU.pdb
 D:\Amir\Project\Run\GeoLearnR\TMU\obj\Debug\net6.0\TMU.genruntimeconfig.cache
 D:\Amir\Project\Run\GeoLearnR\TMU\obj\Debug\net6.0\ref\TMU.dll
+D:\Amir\Project\Run\GeoLearnR\TMU\obj\Debug\net6.0\TMU.sourcelink.json

@@ -684,6 +684,9 @@ wwwroot\file\Status-face\c49809d99b5b4008aaa2c8307ad38e86.pdf
 wwwroot\file\Status-face\c996174059d44052976409eefba8c529.pdf
 wwwroot\file\Status-face\dbff5dec1a3e4bf380edac76bdd8264c.pdf
 wwwroot\file\Status-face\fffe7b44bbba4f9aae6c45089eeca7ac.pdf
+wwwroot\FileDownload\File\s.mp4
+wwwroot\FileDownload\File\y.zip
+wwwroot\FileDownload\File\تست.mp4
 wwwroot\fonts\feather.eot
 wwwroot\fonts\feather.svg
 wwwroot\fonts\feather.ttf
@@ -773,8 +776,10 @@ wwwroot\Img\automation.png
 wwwroot\Img\baner\083faa209a97427283c95be3e0573bcd.gif
 wwwroot\Img\baner\0c5a44181eaa454bb2856b09e502f280.gif
 wwwroot\Img\baner\22ba31195f1549648e32c123f059104b.gif
+wwwroot\Img\baner\2c5ad89c68454d27be68e624d8e846bf.webp
 wwwroot\Img\baner\42c09b197ca34d2792f3e2e298eddd74.gif
 wwwroot\Img\baner\57209111e4e94919bdf20c9fe6da23f6.jpg
+wwwroot\Img\baner\669a0a7d11114606809449f9ac78f7c4.webp
 wwwroot\Img\baner\875972413ca048ca92e205331126ec65.jpg
 wwwroot\Img\baner\8991b8426d0c4c34b77fd46b79a12adf.jpg
 wwwroot\Img\baner\bb6601bfe1154001aafa98e6ebf53456.jpg

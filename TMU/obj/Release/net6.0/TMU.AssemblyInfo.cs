@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TMU")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da1674a36ae030d7bf74bda60393520ee1fd37c9")]
 [assembly: System.Reflection.AssemblyProductAttribute("TMU")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TMU")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

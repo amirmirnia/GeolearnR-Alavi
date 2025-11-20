@@ -1,11 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<!--
-https://go.microsoft.com/fwlink/?LinkID=208121.
--->
+<!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
 <Project>
   <PropertyGroup>
-    <History>True|2025-01-01T21:17:04.8392029Z;False|2025-01-02T00:46:48.7202983+03:30;True|2025-01-01T00:02:34.4324644+03:30;False|2025-01-01T00:02:18.0415441+03:30;True|2024-12-20T13:15:47.3314470+03:30;False|2024-12-20T13:15:23.4218326+03:30;True|2024-12-19T15:23:42.7315394+03:30;True|2024-12-19T14:18:12.1768443+03:30;False|2024-12-19T14:17:55.2912978+03:30;True|2024-12-18T00:32:56.9910663+03:30;True|2024-12-18T00:15:06.3838065+03:30;True|2024-12-18T00:11:53.5305435+03:30;True|2024-12-17T23:41:50.4762377+03:30;</History>
+    <History>True|2025-11-20T21:30:43.5605044Z||;False|2025-11-21T01:00:14.5573321+03:30||;</History>
     <LastFailureDetails />
-    <_PublishTargetUrl>C:\Users\Admin\Desktop\p</_PublishTargetUrl>
   </PropertyGroup>
 </Project>

@@ -1971,7 +1971,10 @@
           "Microsoft.EntityFrameworkCore.SqlServer": "6.0.4"
         },
         "runtime": {
-          "Data.TMU.dll": {}
+          "Data.TMU.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         }
       }
     }

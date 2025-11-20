@@ -224,6 +224,7 @@
           "System.Drawing": "4.0.0.0",
           "System.Drawing.Primitives": "6.0.0.0",
           "System.Dynamic.Runtime.Reference": "6.0.0.0",
+          "System.Formats.Asn1.Reference": "6.0.0.0",
           "System.Globalization.Calendars.Reference": "6.0.0.0",
           "System.Globalization.Reference": "6.0.0.0",
           "System.Globalization.Extensions.Reference": "6.0.0.0",
@@ -3487,9 +3488,6 @@
             "assemblyVersion": "6.0.0.0",
             "fileVersion": "6.0.3224.31407"
           }
-        },
-        "compile": {
-          "lib/net6.0/System.Formats.Asn1.dll": {}
         }
       },
       "System.Globalization/4.3.0": {
@@ -4436,7 +4434,10 @@
           "System.Drawing.Common": "6.0.0"
         },
         "runtime": {
-          "Core.TMU.dll": {}
+          "Core.TMU.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         },
         "compile": {
           "Core.TMU.dll": {}
@@ -4452,7 +4453,10 @@
           "Microsoft.EntityFrameworkCore.SqlServer": "6.0.4"
         },
         "runtime": {
-          "Data.TMU.dll": {}
+          "Data.TMU.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
         },
         "compile": {
           "Data.TMU.dll": {}
@@ -5451,6 +5455,12 @@
       "System.Dynamic.Runtime.Reference/6.0.0.0": {
         "compile": {
           "System.Dynamic.Runtime.dll": {}
+        },
+        "compileOnly": true
+      },
+      "System.Formats.Asn1.Reference/6.0.0.0": {
+        "compile": {
+          "System.Formats.Asn1.dll": {}
         },
         "compileOnly": true
       },
@@ -9475,6 +9485,11 @@
       "sha512": ""
     },
     "System.Dynamic.Runtime.Reference/6.0.0.0": {
+      "type": "referenceassembly",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.Formats.Asn1.Reference/6.0.0.0": {
       "type": "referenceassembly",
       "serviceable": false,
       "sha512": ""

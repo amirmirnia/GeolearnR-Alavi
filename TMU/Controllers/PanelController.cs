@@ -39,6 +39,8 @@ namespace TMU.Controllers
 {
     [Authorize]
     [AutoValidateAntiforgeryToken]
+    [RequestSizeLimit(2_147_483_648)]
+    [RequestFormLimits(MultipartBodyLengthLimit = 2_147_483_648)]
     public class PanelController : Controller
     {
         private readonly ISession _session;
@@ -178,7 +180,11 @@ namespace TMU.Controllers
                 var image = SaveImage.SaveImageNews(fileimg, "wwwroot/Img/baner");
                 model.img = image.Item2;
             }
-            model.dateEnd = PersianDateExtensionMethods.samshitomiladi((model.dateEnd).ToString());
+            if (model.dateEnd!=null)
+            {
+                model.dateEnd = PersianDateExtensionMethods.samshitomiladi((model.dateEnd).ToString());
+            }
+          
             _gbaner.Insert(model);
             TempData["Notification"] = $"بنر {model.Titelbaner} با موفقیت ثبت شد";
             return RedirectToAction("Listbaner");
@@ -914,47 +920,57 @@ namespace TMU.Controllers
         [HttpPost]
         public IActionResult creatcourse(Course model, IFormFile? fileimg, IFormFile? fileDemo)
         {
-            if (!ModelState.IsValid)
-            {
-                return View(model);
-            }
-            model.Description = model.Description.SA();
-            if (fileDemo != null)
-            {
 
-                var file = Save.SaveFile(fileDemo, "wwwroot/video/CourseDemo", model.name);
-                model.DemoFile = file.Item2;
-                string path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/video/CourseDemo", file.Item2);
-                if (Path.GetExtension(path) == ".rar")
+            try
+            {
+                if (!ModelState.IsValid)
                 {
-                    var archiv = ArchiveFactory.Open(path);
-                    foreach (var item in archiv.Entries)
-                    {
-                        if (Path.GetExtension(item.Key) == ".mp4")
-                        {
-                            item.WriteTo(System.IO.File.Create(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/video/CourseDemo", file.Item2.Replace(".rar", ".mp4"))));
-                        }
-                    }
-                    model.DemoFile = file.Item2.Replace(".rar", ".mp4");
+                    return View(model);
                 }
+                model.Description = model.Description.SA();
+                if (fileDemo != null)
+                {
 
-            }
-            if (fileimg != null)
-            {
+                    var file = Save.SaveFile(fileDemo, "wwwroot/video/CourseDemo", model.name);
+                    model.DemoFile = file.Item2;
+                    string path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/video/CourseDemo", file.Item2);
+                    if (Path.GetExtension(path) == ".rar")
+                    {
+                        var archiv = ArchiveFactory.Open(path);
+                        foreach (var item in archiv.Entries)
+                        {
+                            if (Path.GetExtension(item.Key) == ".mp4")
+                            {
+                                item.WriteTo(System.IO.File.Create(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/video/CourseDemo", file.Item2.Replace(".rar", ".mp4"))));
+                            }
+                        }
+                        model.DemoFile = file.Item2.Replace(".rar", ".mp4");
+                    }
 
-                var image = SaveImage.SaveImageNews(fileimg, "wwwroot/Img/course/Org");
-                convertorimage.Image_resize("wwwroot/Img/course/Org/" + image.Item2, "wwwroot/Img/course/thum/" + image.Item2, 500);
-                model.img = image.Item2;
+                }
+                if (fileimg != null)
+                {
+
+                    var image = SaveImage.SaveImageNews(fileimg, "wwwroot/Img/course/Org");
+                    convertorimage.Image_resize("wwwroot/Img/course/Org/" + image.Item2, "wwwroot/Img/course/thum/" + image.Item2, 500);
+                    model.img = image.Item2;
+                }
+                var key = ShortLink.Make(4);
+                while (_Course.IsShortKey(key))
+                {
+                    key = ShortLink.Make(4);
+                }
+                model.ShortKey = key;
+                _gCourse.Insert(model);
+                TempData["Notification"] = $"دوره {model.name} با موفقیت ثبت شد";
+                return RedirectToAction("Listcourse");
             }
-            var key = ShortLink.Make(4);
-            while (_Course.IsShortKey(key))
+            catch (Exception)
             {
-                key = ShortLink.Make(4);
+                TempData["Notification"] = $"مشکل در ثبت دوره";
+                return RedirectToAction("Listcourse");
             }
-            model.ShortKey = key;
-            _gCourse.Insert(model);
-            TempData["Notification"] = $"دوره {model.name} با موفقیت ثبت شد";
-            return RedirectToAction("Listcourse");
+
         }
         [permissionChecker(1)]
         [Route("panel/Updatecourse/{id?}")]
@@ -969,54 +985,64 @@ namespace TMU.Controllers
         [HttpPost]
         public IActionResult Updatecourse(Course model, IFormFile? fileimg, IFormFile? fileDemo, bool CheckdeleteDemofile)
         {
-            if (!ModelState.IsValid)
+            try
             {
-                return View(model);
-            }
-            model.Description = model.Description.SA();
-            if (CheckdeleteDemofile == true)
-            {
-                if (IsExist.ExistFile(model.DemoFile, "wwwroot/video/CourseDemo"))
+                if (!ModelState.IsValid)
                 {
-                    Delete.DeleteFile(model.DemoFile, "wwwroot/video/CourseDemo");
+                    return View(model);
                 }
-                model.DemoFile = null;
-            }
-            if (fileDemo != null)
-            {
-                if (IsExist.ExistFile(model.DemoFile, "wwwroot/video/CourseDemo"))
+                model.Description = model.Description.SA();
+                if (CheckdeleteDemofile == true)
                 {
-                    Delete.DeleteFile(model.DemoFile, "wwwroot/video/CourseDemo");
-                }
-                var file = Save.SaveFile(fileDemo, "wwwroot/video/CourseDemo", model.name);
-                model.DemoFile = file.Item2;
-                string path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/video/CourseDemo", file.Item2);
-                if (Path.GetExtension(path) == ".rar")
-                {
-                    var archiv = ArchiveFactory.Open(path);
-                    foreach (var item in archiv.Entries)
+                    if (IsExist.ExistFile(model.DemoFile, "wwwroot/video/CourseDemo"))
                     {
-                        if (Path.GetExtension(item.Key) == ".mp4")
-                        {
-                            item.WriteTo(System.IO.File.Create(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/video/CourseDemo", file.Item2.Replace(".rar", ".mp4"))));
-                        }
+                        Delete.DeleteFile(model.DemoFile, "wwwroot/video/CourseDemo");
                     }
-                    model.DemoFile = file.Item2.Replace(".rar", ".mp4");
+                    model.DemoFile = null;
                 }
+                if (fileDemo != null)
+                {
+                    if (IsExist.ExistFile(model.DemoFile, "wwwroot/video/CourseDemo"))
+                    {
+                        Delete.DeleteFile(model.DemoFile, "wwwroot/video/CourseDemo");
+                    }
+                    var file = Save.SaveFile(fileDemo, "wwwroot/video/CourseDemo", model.name);
+                    model.DemoFile = file.Item2;
+                    string path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/video/CourseDemo", file.Item2);
+                    if (Path.GetExtension(path) == ".rar")
+                    {
+                        var archiv = ArchiveFactory.Open(path);
+                        foreach (var item in archiv.Entries)
+                        {
+                            if (Path.GetExtension(item.Key) == ".mp4")
+                            {
+                                item.WriteTo(System.IO.File.Create(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/video/CourseDemo", file.Item2.Replace(".rar", ".mp4"))));
+                            }
+                        }
+                        model.DemoFile = file.Item2.Replace(".rar", ".mp4");
+                    }
 
 
+                }
+                if (fileimg != null)
+                {
+                    var image = SaveImage.SaveImageNews(fileimg, "wwwroot/Img/course/Org");
+                    convertorimage.Image_resize("wwwroot/Img/course/Org/" + image.Item2, "wwwroot/Img/course/thum/" + image.Item2, 500);
+                    DeleteImage.Deleteimage(model.img, "wwwroot/Img/course/Org");
+                    DeleteImage.Deleteimage(model.img, "wwwroot/Img/course/thum");
+                    model.img = image.Item2;
+                }
+                _gCourse.Update(model);
+                TempData["Notification"] = $"دوره {model.name} با موفقیت ویرایش شد";
+                return RedirectToAction("Listcourse");
             }
-            if (fileimg != null)
+            catch (Exception)
             {
-                var image = SaveImage.SaveImageNews(fileimg, "wwwroot/Img/course/Org");
-                convertorimage.Image_resize("wwwroot/Img/course/Org/" + image.Item2, "wwwroot/Img/course/thum/" + image.Item2, 500);
-                DeleteImage.Deleteimage(model.img, "wwwroot/Img/course/Org");
-                DeleteImage.Deleteimage(model.img, "wwwroot/Img/course/thum");
-                model.img = image.Item2;
+
+                TempData["Notification"] = $"مشکل در ویرایش دوره";
+                return RedirectToAction("Listcourse");
             }
-            _gCourse.Update(model);
-            TempData["Notification"] = $"دوره {model.name} با موفقیت ویرایش شد";
-            return RedirectToAction("Listcourse");
+
         }
         [permissionChecker(1)]
         [Route("panel/Deletecourse/{id}")]
@@ -1308,36 +1334,45 @@ namespace TMU.Controllers
         [HttpPost]
         public IActionResult creatFileDownload(FileDownload model, IFormFile? fileD, IFormFile? imgF)
         {
-            if (!ModelState.IsValid)
+            try
             {
-                return View(model);
+                if (!ModelState.IsValid)
+                {
+                    return View(model);
+                }
+                if (fileD == null || imgF == null)
+                {
+                    return View(model);
+                }
+                model.Description = model.Description.SA();
+                if (fileD != null)
+                {
+                    var file = Save.SaveFile(fileD, "wwwroot/FileDownload/File", model.name);
+                    model.file = file.Item2;
+                }
+                if (imgF != null)
+                {
+
+                    var image = SaveImage.SaveImageNews(imgF, "wwwroot/Img/FileDownload/Org");
+                    convertorimage.Image_resize("wwwroot/Img/FileDownload/Org/" + image.Item2, "wwwroot/Img/FileDownload/thum/" + image.Item2, 500);
+                    model.img = image.Item2;
+                }
+                var key = ShortLink.Make(4);
+                while (_IFileDownload.IsShortKey(key))
+                {
+                    key = ShortLink.Make(4);
+                }
+                model.ShortKey = key;
+                _gFileDownload.Insert(model);
+                TempData["Notification"] = $"فایل {model.name} با موفقیت ثبت شد";
+                return RedirectToAction("ListFileDownload");
             }
-            if (fileD == null || imgF == null)
-            {
-                return View(model);
-            }
-            model.Description = model.Description.SA();
-            if (fileD != null)
-            {
-                var file = Save.SaveFile(fileD, "wwwroot/FileDownload/File", model.name);
-                model.file = file.Item2;
-            }
-            if (imgF != null)
+            catch (Exception)
             {
 
-                var image = SaveImage.SaveImageNews(imgF, "wwwroot/Img/FileDownload/Org");
-                convertorimage.Image_resize("wwwroot/Img/FileDownload/Org/" + image.Item2, "wwwroot/Img/FileDownload/thum/" + image.Item2, 500);
-                model.img = image.Item2;
+                TempData["Notification"] = $"مشکل در ثبت فایل";
+                return RedirectToAction("ListFileDownload");
             }
-            var key = ShortLink.Make(4);
-            while (_IFileDownload.IsShortKey(key))
-            {
-                key = ShortLink.Make(4);
-            }
-            model.ShortKey = key;
-            _gFileDownload.Insert(model);
-            TempData["Notification"] = $"فایل {model.name} با موفقیت ثبت شد";
-            return RedirectToAction("ListFileDownload");
         }
         [permissionChecker(1)]
         [Route("panel/UpdateFileDownload/{id?}")]

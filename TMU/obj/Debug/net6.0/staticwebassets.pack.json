@@ -573,6 +573,18 @@
       "PackagePath": "staticwebassets\\CKEditorClassic\\translations\\zh.js"
     },
     {
+      "Id": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\s.mp4",
+      "PackagePath": "staticwebassets\\FileDownload\\File\\s.mp4"
+    },
+    {
+      "Id": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\y.zip",
+      "PackagePath": "staticwebassets\\FileDownload\\File\\y.zip"
+    },
+    {
+      "Id": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\FileDownload\\File\\تست.mp4",
+      "PackagePath": "staticwebassets\\FileDownload\\File\\تست.mp4"
+    },
+    {
       "Id": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\Gallery\\Org\\0efea28243fb4e85bb2766f762c94fcc.jpg",
       "PackagePath": "staticwebassets\\Img\\Gallery\\Org\\0efea28243fb4e85bb2766f762c94fcc.jpg"
     },
@@ -917,12 +929,20 @@
       "PackagePath": "staticwebassets\\Img\\baner\\22ba31195f1549648e32c123f059104b.gif"
     },
     {
+      "Id": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\2c5ad89c68454d27be68e624d8e846bf.webp",
+      "PackagePath": "staticwebassets\\Img\\baner\\2c5ad89c68454d27be68e624d8e846bf.webp"
+    },
+    {
       "Id": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\42c09b197ca34d2792f3e2e298eddd74.gif",
       "PackagePath": "staticwebassets\\Img\\baner\\42c09b197ca34d2792f3e2e298eddd74.gif"
     },
     {
       "Id": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\57209111e4e94919bdf20c9fe6da23f6.jpg",
       "PackagePath": "staticwebassets\\Img\\baner\\57209111e4e94919bdf20c9fe6da23f6.jpg"
+    },
+    {
+      "Id": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\669a0a7d11114606809449f9ac78f7c4.webp",
+      "PackagePath": "staticwebassets\\Img\\baner\\669a0a7d11114606809449f9ac78f7c4.webp"
     },
     {
       "Id": "D:\\Amir\\Project\\Run\\GeoLearnR\\TMU\\wwwroot\\Img\\baner\\875972413ca048ca92e205331126ec65.jpg",

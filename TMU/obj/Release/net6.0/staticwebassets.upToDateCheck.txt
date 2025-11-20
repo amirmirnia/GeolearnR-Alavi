@@ -1,0 +1,1060 @@
+wwwroot\520187.txt
+wwwroot\assets\avatars\face-1.jpg
+wwwroot\assets\avatars\face-2.jpg
+wwwroot\assets\avatars\face-3.jpg
+wwwroot\assets\avatars\face-4.jpg
+wwwroot\assets\avatars\face-5.jpg
+wwwroot\assets\avatars\face-6.jpg
+wwwroot\assets\avatars\face-7.jpg
+wwwroot\assets\avatars\face-8.jpg
+wwwroot\assets\images\logo.svg
+wwwroot\assets\images\qrcode.svg
+wwwroot\assets\products\p1.jpg
+wwwroot\assets\products\p2.jpg
+wwwroot\assets\products\p3.jpg
+wwwroot\assets\products\p4.jpg
+wwwroot\bundleconfig.json
+wwwroot\ckeditor\adapters\jquery.js
+wwwroot\ckeditor\build-config.js
+wwwroot\ckeditor\CHANGES.md
+wwwroot\ckeditor\ckeditor.js
+wwwroot\ckeditor\config.js
+wwwroot\ckeditor\contents.css
+wwwroot\ckeditor\lang\en.js
+wwwroot\ckeditor\lang\fa.js
+wwwroot\ckeditor\LICENSE.md
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\a11yhelp.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\_translationstatus.txt
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\af.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\ar.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\az.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\bg.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\ca.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\cs.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\cy.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\da.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\de.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\de-ch.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\el.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\en.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\en-au.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\en-gb.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\eo.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\es.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\es-mx.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\et.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\eu.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\fa.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\fi.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\fo.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\fr.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\fr-ca.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\gl.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\gu.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\he.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\hi.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\hr.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\hu.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\id.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\it.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\ja.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\km.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\ko.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\ku.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\lt.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\lv.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\mk.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\mn.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\nb.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\nl.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\no.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\oc.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\pl.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\pt.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\pt-br.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\ro.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\ru.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\si.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\sk.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\sl.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\sq.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\sr.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\sr-latn.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\sv.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\th.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\tr.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\tt.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\ug.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\uk.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\vi.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\zh.js
+wwwroot\ckeditor\plugins\a11yhelp\dialogs\lang\zh-cn.js
+wwwroot\ckeditor\plugins\about\dialogs\about.js
+wwwroot\ckeditor\plugins\about\dialogs\hidpi\logo_ckeditor.png
+wwwroot\ckeditor\plugins\about\dialogs\logo_ckeditor.png
+wwwroot\ckeditor\plugins\autocomplete\skins\default.css
+wwwroot\ckeditor\plugins\chart\chart.css
+wwwroot\ckeditor\plugins\chart\lib\chart.min.js
+wwwroot\ckeditor\plugins\chart\lib\LICENSE.md
+wwwroot\ckeditor\plugins\chart\LICENSE.md
+wwwroot\ckeditor\plugins\chart\README.md
+wwwroot\ckeditor\plugins\chart\widget2chart.js
+wwwroot\ckeditor\plugins\clipboard\dialogs\paste.js
+wwwroot\ckeditor\plugins\colordialog\dialogs\colordialog.css
+wwwroot\ckeditor\plugins\colordialog\dialogs\colordialog.js
+wwwroot\ckeditor\plugins\copyformatting\cursors\cursor.svg
+wwwroot\ckeditor\plugins\copyformatting\cursors\cursor-disabled.svg
+wwwroot\ckeditor\plugins\copyformatting\styles\copyformatting.css
+wwwroot\ckeditor\plugins\dialog\dialogDefinition.js
+wwwroot\ckeditor\plugins\dialog\styles\dialog.css
+wwwroot\ckeditor\plugins\div\dialogs\div.js
+wwwroot\ckeditor\plugins\emoji\assets\iconsall.png
+wwwroot\ckeditor\plugins\emoji\assets\iconsall.svg
+wwwroot\ckeditor\plugins\emoji\emoji.json
+wwwroot\ckeditor\plugins\emoji\skins\default.css
+wwwroot\ckeditor\plugins\exportpdf\CHANGELOG.md
+wwwroot\ckeditor\plugins\exportpdf\LICENSE.md
+wwwroot\ckeditor\plugins\exportpdf\plugindefinition.js
+wwwroot\ckeditor\plugins\exportpdf\README.md
+wwwroot\ckeditor\plugins\exportpdf\tests\_helpers\tools.js
+wwwroot\ckeditor\plugins\exportpdf\tests\authentication.js
+wwwroot\ckeditor\plugins\exportpdf\tests\exportpdf.js
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\configfilename.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\configfilename.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\emptyeditor.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\emptyeditor.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\integration.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\integration.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\integrations\easyimage.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\integrations\easyimage.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\notifications.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\notifications.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\notificationsasync.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\notificationsasync.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\paperformat.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\paperformat.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\readonly.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\readonly.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\stylesheets.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\stylesheets.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\tokenfetching.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\tokenfetching.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\tokentwoeditorscorrect.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\tokentwoeditorscorrect.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\tokentwoeditorswrong.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\tokentwoeditorswrong.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\tokenwithouturl.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\tokenwithouturl.md
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\wrongendpoint.html
+wwwroot\ckeditor\plugins\exportpdf\tests\manual\wrongendpoint.md
+wwwroot\ckeditor\plugins\exportpdf\tests\notification.js
+wwwroot\ckeditor\plugins\exportpdf\tests\resourcespaths.js
+wwwroot\ckeditor\plugins\exportpdf\tests\statistics.js
+wwwroot\ckeditor\plugins\exportpdf\tests\stylesheets.js
+wwwroot\ckeditor\plugins\find\dialogs\find.js
+wwwroot\ckeditor\plugins\font\lang\af.js
+wwwroot\ckeditor\plugins\font\lang\ar.js
+wwwroot\ckeditor\plugins\font\lang\az.js
+wwwroot\ckeditor\plugins\font\lang\bg.js
+wwwroot\ckeditor\plugins\font\lang\bn.js
+wwwroot\ckeditor\plugins\font\lang\bs.js
+wwwroot\ckeditor\plugins\font\lang\ca.js
+wwwroot\ckeditor\plugins\font\lang\cs.js
+wwwroot\ckeditor\plugins\font\lang\cy.js
+wwwroot\ckeditor\plugins\font\lang\da.js
+wwwroot\ckeditor\plugins\font\lang\de.js
+wwwroot\ckeditor\plugins\font\lang\de-ch.js
+wwwroot\ckeditor\plugins\font\lang\el.js
+wwwroot\ckeditor\plugins\font\lang\en.js
+wwwroot\ckeditor\plugins\font\lang\en-au.js
+wwwroot\ckeditor\plugins\font\lang\en-ca.js
+wwwroot\ckeditor\plugins\font\lang\en-gb.js
+wwwroot\ckeditor\plugins\font\lang\eo.js
+wwwroot\ckeditor\plugins\font\lang\es.js
+wwwroot\ckeditor\plugins\font\lang\es-mx.js
+wwwroot\ckeditor\plugins\font\lang\et.js
+wwwroot\ckeditor\plugins\font\lang\eu.js
+wwwroot\ckeditor\plugins\font\lang\fa.js
+wwwroot\ckeditor\plugins\font\lang\fi.js
+wwwroot\ckeditor\plugins\font\lang\fo.js
+wwwroot\ckeditor\plugins\font\lang\fr.js
+wwwroot\ckeditor\plugins\font\lang\fr-ca.js
+wwwroot\ckeditor\plugins\font\lang\gl.js
+wwwroot\ckeditor\plugins\font\lang\gu.js
+wwwroot\ckeditor\plugins\font\lang\he.js
+wwwroot\ckeditor\plugins\font\lang\hi.js
+wwwroot\ckeditor\plugins\font\lang\hr.js
+wwwroot\ckeditor\plugins\font\lang\hu.js
+wwwroot\ckeditor\plugins\font\lang\id.js
+wwwroot\ckeditor\plugins\font\lang\is.js
+wwwroot\ckeditor\plugins\font\lang\it.js
+wwwroot\ckeditor\plugins\font\lang\ja.js
+wwwroot\ckeditor\plugins\font\lang\ka.js
+wwwroot\ckeditor\plugins\font\lang\km.js
+wwwroot\ckeditor\plugins\font\lang\ko.js
+wwwroot\ckeditor\plugins\font\lang\ku.js
+wwwroot\ckeditor\plugins\font\lang\lt.js
+wwwroot\ckeditor\plugins\font\lang\lv.js
+wwwroot\ckeditor\plugins\font\lang\mk.js
+wwwroot\ckeditor\plugins\font\lang\mn.js
+wwwroot\ckeditor\plugins\font\lang\ms.js
+wwwroot\ckeditor\plugins\font\lang\nb.js
+wwwroot\ckeditor\plugins\font\lang\nl.js
+wwwroot\ckeditor\plugins\font\lang\no.js
+wwwroot\ckeditor\plugins\font\lang\oc.js
+wwwroot\ckeditor\plugins\font\lang\pl.js
+wwwroot\ckeditor\plugins\font\lang\pt.js
+wwwroot\ckeditor\plugins\font\lang\pt-br.js
+wwwroot\ckeditor\plugins\font\lang\ro.js
+wwwroot\ckeditor\plugins\font\lang\ru.js
+wwwroot\ckeditor\plugins\font\lang\si.js
+wwwroot\ckeditor\plugins\font\lang\sk.js
+wwwroot\ckeditor\plugins\font\lang\sl.js
+wwwroot\ckeditor\plugins\font\lang\sq.js
+wwwroot\ckeditor\plugins\font\lang\sr.js
+wwwroot\ckeditor\plugins\font\lang\sr-latn.js
+wwwroot\ckeditor\plugins\font\lang\sv.js
+wwwroot\ckeditor\plugins\font\lang\th.js
+wwwroot\ckeditor\plugins\font\lang\tr.js
+wwwroot\ckeditor\plugins\font\lang\tt.js
+wwwroot\ckeditor\plugins\font\lang\ug.js
+wwwroot\ckeditor\plugins\font\lang\uk.js
+wwwroot\ckeditor\plugins\font\lang\vi.js
+wwwroot\ckeditor\plugins\font\lang\zh.js
+wwwroot\ckeditor\plugins\font\lang\zh-cn.js
+wwwroot\ckeditor\plugins\font\plugin.js
+wwwroot\ckeditor\plugins\forms\dialogs\button.js
+wwwroot\ckeditor\plugins\forms\dialogs\checkbox.js
+wwwroot\ckeditor\plugins\forms\dialogs\form.js
+wwwroot\ckeditor\plugins\forms\dialogs\hiddenfield.js
+wwwroot\ckeditor\plugins\forms\dialogs\radio.js
+wwwroot\ckeditor\plugins\forms\dialogs\select.js
+wwwroot\ckeditor\plugins\forms\dialogs\textarea.js
+wwwroot\ckeditor\plugins\forms\dialogs\textfield.js
+wwwroot\ckeditor\plugins\forms\images\hiddenfield.gif
+wwwroot\ckeditor\plugins\icons.png
+wwwroot\ckeditor\plugins\icons_hidpi.png
+wwwroot\ckeditor\plugins\iframe\dialogs\iframe.js
+wwwroot\ckeditor\plugins\iframe\images\placeholder.png
+wwwroot\ckeditor\plugins\image\dialogs\image.js
+wwwroot\ckeditor\plugins\image\images\noimage.png
+wwwroot\ckeditor\plugins\link\dialogs\anchor.js
+wwwroot\ckeditor\plugins\link\dialogs\link.js
+wwwroot\ckeditor\plugins\link\images\anchor.png
+wwwroot\ckeditor\plugins\link\images\hidpi\anchor.png
+wwwroot\ckeditor\plugins\liststyle\dialogs\liststyle.js
+wwwroot\ckeditor\plugins\magicline\images\hidpi\icon.png
+wwwroot\ckeditor\plugins\magicline\images\hidpi\icon-rtl.png
+wwwroot\ckeditor\plugins\magicline\images\icon.png
+wwwroot\ckeditor\plugins\magicline\images\icon-rtl.png
+wwwroot\ckeditor\plugins\pagebreak\images\pagebreak.gif
+wwwroot\ckeditor\plugins\pastefromgdocs\filter\default.js
+wwwroot\ckeditor\plugins\pastefromlibreoffice\filter\default.js
+wwwroot\ckeditor\plugins\pastefromword\filter\default.js
+wwwroot\ckeditor\plugins\pastetools\filter\common.js
+wwwroot\ckeditor\plugins\pastetools\filter\image.js
+wwwroot\ckeditor\plugins\preview\images\pagebreak.gif
+wwwroot\ckeditor\plugins\preview\preview.html
+wwwroot\ckeditor\plugins\preview\styles\screen.css
+wwwroot\ckeditor\plugins\scayt\CHANGELOG.md
+wwwroot\ckeditor\plugins\scayt\dialogs\dialog.css
+wwwroot\ckeditor\plugins\scayt\dialogs\options.js
+wwwroot\ckeditor\plugins\scayt\dialogs\toolbar.css
+wwwroot\ckeditor\plugins\scayt\LICENSE.md
+wwwroot\ckeditor\plugins\scayt\README.md
+wwwroot\ckeditor\plugins\scayt\skins\moono-lisa\scayt.css
+wwwroot\ckeditor\plugins\showblocks\images\block_address.png
+wwwroot\ckeditor\plugins\showblocks\images\block_blockquote.png
+wwwroot\ckeditor\plugins\showblocks\images\block_div.png
+wwwroot\ckeditor\plugins\showblocks\images\block_h1.png
+wwwroot\ckeditor\plugins\showblocks\images\block_h2.png
+wwwroot\ckeditor\plugins\showblocks\images\block_h3.png
+wwwroot\ckeditor\plugins\showblocks\images\block_h4.png
+wwwroot\ckeditor\plugins\showblocks\images\block_h5.png
+wwwroot\ckeditor\plugins\showblocks\images\block_h6.png
+wwwroot\ckeditor\plugins\showblocks\images\block_p.png
+wwwroot\ckeditor\plugins\showblocks\images\block_pre.png
+wwwroot\ckeditor\plugins\smiley\dialogs\smiley.js
+wwwroot\ckeditor\plugins\smiley\images\angel_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\angel_smile.png
+wwwroot\ckeditor\plugins\smiley\images\angry_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\angry_smile.png
+wwwroot\ckeditor\plugins\smiley\images\broken_heart.gif
+wwwroot\ckeditor\plugins\smiley\images\broken_heart.png
+wwwroot\ckeditor\plugins\smiley\images\confused_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\confused_smile.png
+wwwroot\ckeditor\plugins\smiley\images\cry_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\cry_smile.png
+wwwroot\ckeditor\plugins\smiley\images\devil_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\devil_smile.png
+wwwroot\ckeditor\plugins\smiley\images\embaressed_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\embarrassed_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\embarrassed_smile.png
+wwwroot\ckeditor\plugins\smiley\images\envelope.gif
+wwwroot\ckeditor\plugins\smiley\images\envelope.png
+wwwroot\ckeditor\plugins\smiley\images\heart.gif
+wwwroot\ckeditor\plugins\smiley\images\heart.png
+wwwroot\ckeditor\plugins\smiley\images\kiss.gif
+wwwroot\ckeditor\plugins\smiley\images\kiss.png
+wwwroot\ckeditor\plugins\smiley\images\lightbulb.gif
+wwwroot\ckeditor\plugins\smiley\images\lightbulb.png
+wwwroot\ckeditor\plugins\smiley\images\omg_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\omg_smile.png
+wwwroot\ckeditor\plugins\smiley\images\regular_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\regular_smile.png
+wwwroot\ckeditor\plugins\smiley\images\sad_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\sad_smile.png
+wwwroot\ckeditor\plugins\smiley\images\shades_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\shades_smile.png
+wwwroot\ckeditor\plugins\smiley\images\teeth_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\teeth_smile.png
+wwwroot\ckeditor\plugins\smiley\images\thumbs_down.gif
+wwwroot\ckeditor\plugins\smiley\images\thumbs_down.png
+wwwroot\ckeditor\plugins\smiley\images\thumbs_up.gif
+wwwroot\ckeditor\plugins\smiley\images\thumbs_up.png
+wwwroot\ckeditor\plugins\smiley\images\tongue_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\tongue_smile.png
+wwwroot\ckeditor\plugins\smiley\images\tounge_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\whatchutalkingabout_smile.png
+wwwroot\ckeditor\plugins\smiley\images\wink_smile.gif
+wwwroot\ckeditor\plugins\smiley\images\wink_smile.png
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\_translationstatus.txt
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\af.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\ar.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\az.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\bg.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\ca.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\cs.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\cy.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\da.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\de.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\de-ch.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\el.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\en.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\en-au.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\en-ca.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\en-gb.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\eo.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\es.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\es-mx.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\et.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\eu.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\fa.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\fi.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\fr.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\fr-ca.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\gl.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\he.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\hr.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\hu.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\id.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\it.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\ja.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\km.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\ko.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\ku.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\lt.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\lv.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\nb.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\nl.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\no.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\oc.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\pl.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\pt.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\pt-br.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\ro.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\ru.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\si.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\sk.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\sl.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\sq.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\sr.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\sr-latn.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\sv.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\th.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\tr.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\tt.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\ug.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\uk.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\vi.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\zh.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\lang\zh-cn.js
+wwwroot\ckeditor\plugins\specialchar\dialogs\specialchar.js
+wwwroot\ckeditor\plugins\table\dialogs\table.js
+wwwroot\ckeditor\plugins\tableselection\styles\tableselection.css
+wwwroot\ckeditor\plugins\tabletools\dialogs\tableCell.js
+wwwroot\ckeditor\plugins\templates\dialogs\templates.css
+wwwroot\ckeditor\plugins\templates\dialogs\templates.js
+wwwroot\ckeditor\plugins\templates\templatedefinition.js
+wwwroot\ckeditor\plugins\templates\templates\default.js
+wwwroot\ckeditor\plugins\templates\templates\images\template1.gif
+wwwroot\ckeditor\plugins\templates\templates\images\template2.gif
+wwwroot\ckeditor\plugins\templates\templates\images\template3.gif
+wwwroot\ckeditor\plugins\widget\images\handle.png
+wwwroot\ckeditor\README.md
+wwwroot\ckeditor\samples\css\samples.css
+wwwroot\ckeditor\samples\img\github-top.png
+wwwroot\ckeditor\samples\img\header-bg.png
+wwwroot\ckeditor\samples\img\header-separator.png
+wwwroot\ckeditor\samples\img\logo.png
+wwwroot\ckeditor\samples\img\logo.svg
+wwwroot\ckeditor\samples\img\navigation-tip.png
+wwwroot\ckeditor\samples\index.html
+wwwroot\ckeditor\samples\js\sample.js
+wwwroot\ckeditor\samples\js\sf.js
+wwwroot\ckeditor\samples\old\ajax.html
+wwwroot\ckeditor\samples\old\api.html
+wwwroot\ckeditor\samples\old\appendto.html
+wwwroot\ckeditor\samples\old\assets\inlineall\logo.png
+wwwroot\ckeditor\samples\old\assets\outputxhtml\outputxhtml.css
+wwwroot\ckeditor\samples\old\assets\posteddata.php
+wwwroot\ckeditor\samples\old\assets\sample.jpg
+wwwroot\ckeditor\samples\old\assets\uilanguages\languages.js
+wwwroot\ckeditor\samples\old\datafiltering.html
+wwwroot\ckeditor\samples\old\dialog\assets\my_dialog.js
+wwwroot\ckeditor\samples\old\dialog\dialog.html
+wwwroot\ckeditor\samples\old\divreplace.html
+wwwroot\ckeditor\samples\old\emoji\emoji.html
+wwwroot\ckeditor\samples\old\enterkey\enterkey.html
+wwwroot\ckeditor\samples\old\htmlwriter\outputhtml.html
+wwwroot\ckeditor\samples\old\index.html
+wwwroot\ckeditor\samples\old\inlineall.html
+wwwroot\ckeditor\samples\old\inlinebycode.html
+wwwroot\ckeditor\samples\old\inlinetextarea.html
+wwwroot\ckeditor\samples\old\jquery.html
+wwwroot\ckeditor\samples\old\magicline\magicline.html
+wwwroot\ckeditor\samples\old\readonly.html
+wwwroot\ckeditor\samples\old\replacebyclass.html
+wwwroot\ckeditor\samples\old\replacebycode.html
+wwwroot\ckeditor\samples\old\sample.css
+wwwroot\ckeditor\samples\old\sample.js
+wwwroot\ckeditor\samples\old\sample_posteddata.php
+wwwroot\ckeditor\samples\old\tabindex.html
+wwwroot\ckeditor\samples\old\toolbar\toolbar.html
+wwwroot\ckeditor\samples\old\uicolor.html
+wwwroot\ckeditor\samples\old\uilanguages.html
+wwwroot\ckeditor\samples\old\wysiwygarea\fullpage.html
+wwwroot\ckeditor\samples\old\xhtmlstyle.html
+wwwroot\ckeditor\samples\toolbarconfigurator\css\fontello.css
+wwwroot\ckeditor\samples\toolbarconfigurator\font\config.json
+wwwroot\ckeditor\samples\toolbarconfigurator\font\fontello.eot
+wwwroot\ckeditor\samples\toolbarconfigurator\font\fontello.svg
+wwwroot\ckeditor\samples\toolbarconfigurator\font\fontello.ttf
+wwwroot\ckeditor\samples\toolbarconfigurator\font\fontello.woff
+wwwroot\ckeditor\samples\toolbarconfigurator\font\LICENSE.txt
+wwwroot\ckeditor\samples\toolbarconfigurator\index.html
+wwwroot\ckeditor\samples\toolbarconfigurator\js\abstracttoolbarmodifier.js
+wwwroot\ckeditor\samples\toolbarconfigurator\js\fulltoolbareditor.js
+wwwroot\ckeditor\samples\toolbarconfigurator\js\toolbarmodifier.js
+wwwroot\ckeditor\samples\toolbarconfigurator\js\toolbartextmodifier.js
+wwwroot\ckeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.css
+wwwroot\ckeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.js
+wwwroot\ckeditor\samples\toolbarconfigurator\lib\codemirror\javascript.js
+wwwroot\ckeditor\samples\toolbarconfigurator\lib\codemirror\LICENSE
+wwwroot\ckeditor\samples\toolbarconfigurator\lib\codemirror\neo.css
+wwwroot\ckeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.css
+wwwroot\ckeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.js
+wwwroot\ckeditor\SECURITY.md
+wwwroot\ckeditor\skins\moono-lisa\dialog.css
+wwwroot\ckeditor\skins\moono-lisa\dialog_ie.css
+wwwroot\ckeditor\skins\moono-lisa\dialog_ie8.css
+wwwroot\ckeditor\skins\moono-lisa\dialog_iequirks.css
+wwwroot\ckeditor\skins\moono-lisa\editor.css
+wwwroot\ckeditor\skins\moono-lisa\editor_gecko.css
+wwwroot\ckeditor\skins\moono-lisa\editor_ie.css
+wwwroot\ckeditor\skins\moono-lisa\editor_ie8.css
+wwwroot\ckeditor\skins\moono-lisa\editor_iequirks.css
+wwwroot\ckeditor\skins\moono-lisa\icons.png
+wwwroot\ckeditor\skins\moono-lisa\icons_hidpi.png
+wwwroot\ckeditor\skins\moono-lisa\images\arrow.png
+wwwroot\ckeditor\skins\moono-lisa\images\close.png
+wwwroot\ckeditor\skins\moono-lisa\images\hidpi\close.png
+wwwroot\ckeditor\skins\moono-lisa\images\hidpi\lock.png
+wwwroot\ckeditor\skins\moono-lisa\images\hidpi\lock-open.png
+wwwroot\ckeditor\skins\moono-lisa\images\hidpi\refresh.png
+wwwroot\ckeditor\skins\moono-lisa\images\lock.png
+wwwroot\ckeditor\skins\moono-lisa\images\lock-open.png
+wwwroot\ckeditor\skins\moono-lisa\images\refresh.png
+wwwroot\ckeditor\skins\moono-lisa\images\spinner.gif
+wwwroot\ckeditor\skins\moono-lisa\readme.md
+wwwroot\ckeditor\styles.js
+wwwroot\ckeditor\vendor\promise.js
+wwwroot\CKEditorClassic\ckeditor.js
+wwwroot\CKEditorClassic\New folder\ckeditor.js
+wwwroot\CKEditorClassic\New folder\translations\af.js
+wwwroot\CKEditorClassic\New folder\translations\ar.js
+wwwroot\CKEditorClassic\New folder\translations\ast.js
+wwwroot\CKEditorClassic\New folder\translations\az.js
+wwwroot\CKEditorClassic\New folder\translations\bg.js
+wwwroot\CKEditorClassic\New folder\translations\bn.js
+wwwroot\CKEditorClassic\New folder\translations\bs.js
+wwwroot\CKEditorClassic\New folder\translations\ca.js
+wwwroot\CKEditorClassic\New folder\translations\cs.js
+wwwroot\CKEditorClassic\New folder\translations\da.js
+wwwroot\CKEditorClassic\New folder\translations\de.js
+wwwroot\CKEditorClassic\New folder\translations\de-ch.js
+wwwroot\CKEditorClassic\New folder\translations\el.js
+wwwroot\CKEditorClassic\New folder\translations\en.js
+wwwroot\CKEditorClassic\New folder\translations\en-au.js
+wwwroot\CKEditorClassic\New folder\translations\en-gb.js
+wwwroot\CKEditorClassic\New folder\translations\eo.js
+wwwroot\CKEditorClassic\New folder\translations\es.js
+wwwroot\CKEditorClassic\New folder\translations\es-co.js
+wwwroot\CKEditorClassic\New folder\translations\et.js
+wwwroot\CKEditorClassic\New folder\translations\eu.js
+wwwroot\CKEditorClassic\New folder\translations\fi.js
+wwwroot\CKEditorClassic\New folder\translations\fr.js
+wwwroot\CKEditorClassic\New folder\translations\gl.js
+wwwroot\CKEditorClassic\New folder\translations\gu.js
+wwwroot\CKEditorClassic\New folder\translations\he.js
+wwwroot\CKEditorClassic\New folder\translations\hi.js
+wwwroot\CKEditorClassic\New folder\translations\hr.js
+wwwroot\CKEditorClassic\New folder\translations\hu.js
+wwwroot\CKEditorClassic\New folder\translations\hy.js
+wwwroot\CKEditorClassic\New folder\translations\id.js
+wwwroot\CKEditorClassic\New folder\translations\it.js
+wwwroot\CKEditorClassic\New folder\translations\ja.js
+wwwroot\CKEditorClassic\New folder\translations\jv.js
+wwwroot\CKEditorClassic\New folder\translations\kk.js
+wwwroot\CKEditorClassic\New folder\translations\km.js
+wwwroot\CKEditorClassic\New folder\translations\kn.js
+wwwroot\CKEditorClassic\New folder\translations\ko.js
+wwwroot\CKEditorClassic\New folder\translations\ku.js
+wwwroot\CKEditorClassic\New folder\translations\lt.js
+wwwroot\CKEditorClassic\New folder\translations\lv.js
+wwwroot\CKEditorClassic\New folder\translations\ms.js
+wwwroot\CKEditorClassic\New folder\translations\nb.js
+wwwroot\CKEditorClassic\New folder\translations\ne.js
+wwwroot\CKEditorClassic\New folder\translations\nl.js
+wwwroot\CKEditorClassic\New folder\translations\no.js
+wwwroot\CKEditorClassic\New folder\translations\oc.js
+wwwroot\CKEditorClassic\New folder\translations\pl.js
+wwwroot\CKEditorClassic\New folder\translations\pt.js
+wwwroot\CKEditorClassic\New folder\translations\pt-br.js
+wwwroot\CKEditorClassic\New folder\translations\ro.js
+wwwroot\CKEditorClassic\New folder\translations\ru.js
+wwwroot\CKEditorClassic\New folder\translations\si.js
+wwwroot\CKEditorClassic\New folder\translations\sk.js
+wwwroot\CKEditorClassic\New folder\translations\sl.js
+wwwroot\CKEditorClassic\New folder\translations\sq.js
+wwwroot\CKEditorClassic\New folder\translations\sr.js
+wwwroot\CKEditorClassic\New folder\translations\sr-latn.js
+wwwroot\CKEditorClassic\New folder\translations\sv.js
+wwwroot\CKEditorClassic\New folder\translations\th.js
+wwwroot\CKEditorClassic\New folder\translations\tk.js
+wwwroot\CKEditorClassic\New folder\translations\tr.js
+wwwroot\CKEditorClassic\New folder\translations\tt.js
+wwwroot\CKEditorClassic\New folder\translations\ug.js
+wwwroot\CKEditorClassic\New folder\translations\uk.js
+wwwroot\CKEditorClassic\New folder\translations\ur.js
+wwwroot\CKEditorClassic\New folder\translations\uz.js
+wwwroot\CKEditorClassic\New folder\translations\vi.js
+wwwroot\CKEditorClassic\New folder\translations\zh.js
+wwwroot\CKEditorClassic\New folder\translations\zh-cn.js
+wwwroot\CKEditorClassic\translations\af.js
+wwwroot\CKEditorClassic\translations\ar.js
+wwwroot\CKEditorClassic\translations\ast.js
+wwwroot\CKEditorClassic\translations\az.js
+wwwroot\CKEditorClassic\translations\bg.js
+wwwroot\CKEditorClassic\translations\bn.js
+wwwroot\CKEditorClassic\translations\bs.js
+wwwroot\CKEditorClassic\translations\ca.js
+wwwroot\CKEditorClassic\translations\cs.js
+wwwroot\CKEditorClassic\translations\da.js
+wwwroot\CKEditorClassic\translations\de.js
+wwwroot\CKEditorClassic\translations\de-ch.js
+wwwroot\CKEditorClassic\translations\el.js
+wwwroot\CKEditorClassic\translations\en.js
+wwwroot\CKEditorClassic\translations\en-au.js
+wwwroot\CKEditorClassic\translations\en-gb.js
+wwwroot\CKEditorClassic\translations\eo.js
+wwwroot\CKEditorClassic\translations\es.js
+wwwroot\CKEditorClassic\translations\es-co.js
+wwwroot\CKEditorClassic\translations\et.js
+wwwroot\CKEditorClassic\translations\eu.js
+wwwroot\CKEditorClassic\translations\fi.js
+wwwroot\CKEditorClassic\translations\fr.js
+wwwroot\CKEditorClassic\translations\gl.js
+wwwroot\CKEditorClassic\translations\gu.js
+wwwroot\CKEditorClassic\translations\he.js
+wwwroot\CKEditorClassic\translations\hi.js
+wwwroot\CKEditorClassic\translations\hr.js
+wwwroot\CKEditorClassic\translations\hu.js
+wwwroot\CKEditorClassic\translations\hy.js
+wwwroot\CKEditorClassic\translations\id.js
+wwwroot\CKEditorClassic\translations\it.js
+wwwroot\CKEditorClassic\translations\ja.js
+wwwroot\CKEditorClassic\translations\jv.js
+wwwroot\CKEditorClassic\translations\kk.js
+wwwroot\CKEditorClassic\translations\km.js
+wwwroot\CKEditorClassic\translations\kn.js
+wwwroot\CKEditorClassic\translations\ko.js
+wwwroot\CKEditorClassic\translations\ku.js
+wwwroot\CKEditorClassic\translations\lt.js
+wwwroot\CKEditorClassic\translations\lv.js
+wwwroot\CKEditorClassic\translations\ms.js
+wwwroot\CKEditorClassic\translations\nb.js
+wwwroot\CKEditorClassic\translations\ne.js
+wwwroot\CKEditorClassic\translations\nl.js
+wwwroot\CKEditorClassic\translations\no.js
+wwwroot\CKEditorClassic\translations\oc.js
+wwwroot\CKEditorClassic\translations\pl.js
+wwwroot\CKEditorClassic\translations\pt.js
+wwwroot\CKEditorClassic\translations\pt-br.js
+wwwroot\CKEditorClassic\translations\ro.js
+wwwroot\CKEditorClassic\translations\ru.js
+wwwroot\CKEditorClassic\translations\si.js
+wwwroot\CKEditorClassic\translations\sk.js
+wwwroot\CKEditorClassic\translations\sl.js
+wwwroot\CKEditorClassic\translations\sq.js
+wwwroot\CKEditorClassic\translations\sr.js
+wwwroot\CKEditorClassic\translations\sr-latn.js
+wwwroot\CKEditorClassic\translations\sv.js
+wwwroot\CKEditorClassic\translations\th.js
+wwwroot\CKEditorClassic\translations\tk.js
+wwwroot\CKEditorClassic\translations\tr.js
+wwwroot\CKEditorClassic\translations\tt.js
+wwwroot\CKEditorClassic\translations\ug.js
+wwwroot\CKEditorClassic\translations\uk.js
+wwwroot\CKEditorClassic\translations\ur.js
+wwwroot\CKEditorClassic\translations\uz.js
+wwwroot\CKEditorClassic\translations\vi.js
+wwwroot\CKEditorClassic\translations\zh.js
+wwwroot\CKEditorClassic\translations\zh-cn.js
+wwwroot\css\apexcharts.css
+wwwroot\css\app-dark.css
+wwwroot\css\app-light.css
+wwwroot\css\app-rtl.css
+wwwroot\css\bootstrap.css
+wwwroot\css\bootstrap.css.map
+wwwroot\css\bootstrap.min.css
+wwwroot\css\bootstrap-theme.css
+wwwroot\css\bootstrap-theme.css.map
+wwwroot\css\bootstrap-theme.min.css
+wwwroot\css\course\style.css
+wwwroot\css\dataTables.bootstrap4.css
+wwwroot\css\datepiker\jalalidatepicker.min.css
+wwwroot\css\dropzone.css
+wwwroot\css\dropzone.min.css
+wwwroot\css\feather.css
+wwwroot\css\fontsite.css
+wwwroot\css\fullcalendar.css
+wwwroot\css\Home\bootstrap.min.css
+wwwroot\css\Home\CKEditor.css
+wwwroot\css\Home\countactus.css
+wwwroot\css\Home\crousel.css
+wwwroot\css\Home\error.css
+wwwroot\css\Home\form.css
+wwwroot\css\Home\gallery.css
+wwwroot\css\Home\mdb.min.css
+wwwroot\css\Home\rejister.css
+wwwroot\css\Home\Responsive\style.css
+wwwroot\css\Home\style.css
+wwwroot\css\Home\stylenew.css
+wwwroot\css\Home\video.css
+wwwroot\css\jquery.steps.css
+wwwroot\css\jquery.timepicker.css
+wwwroot\css\Panel\chat.css
+wwwroot\css\Panel\login.css
+wwwroot\css\Panel\panel.css
+wwwroot\css\Panel\styleFactor.css
+wwwroot\css\panelStyle.css
+wwwroot\css\perfect-scrollbar.css
+wwwroot\css\quill.snow.css
+wwwroot\css\select2.css
+wwwroot\css\select2-bootstrap4.css
+wwwroot\css\simplebar.css
+wwwroot\css\site.css
+wwwroot\css\Stylepanel.css
+wwwroot\css\uppy.min.css
+wwwroot\empty-state.gif
+wwwroot\favicon.ico
+wwwroot\file\gharardad.pdf
+wwwroot\file\Status-face\0b682340dd7b4e3c901399da6ef3ebf3.pdf
+wwwroot\file\Status-face\10c549282b774cb08035e7399f0b92bf.pdf
+wwwroot\file\Status-face\28ac84557ea645b3b011492d00106b85
+wwwroot\file\Status-face\33d03682dc27498b8e45d1efb6e83c13.pdf
+wwwroot\file\Status-face\45318b9b6fda4e0cade3f081914a004b.pdf
+wwwroot\file\Status-face\48dfee62455a4926a7f207e05615028e.pdf
+wwwroot\file\Status-face\494debf74dab4e39b666b4a4187bdd08.pdf
+wwwroot\file\Status-face\a1f8bd6477de4094a6e79d6cdd7ad3b7.pdf
+wwwroot\file\Status-face\bf71144cd1be4e3393c62b526e40366c.pdf
+wwwroot\file\Status-face\c49809d99b5b4008aaa2c8307ad38e86.pdf
+wwwroot\file\Status-face\c996174059d44052976409eefba8c529.pdf
+wwwroot\file\Status-face\dbff5dec1a3e4bf380edac76bdd8264c.pdf
+wwwroot\file\Status-face\fffe7b44bbba4f9aae6c45089eeca7ac.pdf
+wwwroot\FileDownload\File\f.mp4
+wwwroot\FileDownload\File\r.mp4
+wwwroot\FileDownload\File\s.mp4
+wwwroot\FileDownload\File\y.zip
+wwwroot\FileDownload\File\تست.mp4
+wwwroot\fonts\feather.eot
+wwwroot\fonts\feather.svg
+wwwroot\fonts\feather.ttf
+wwwroot\fonts\feather.woff
+wwwroot\fonts\font\BLotus.ttf
+wwwroot\fonts\font\BMitra.ttf
+wwwroot\fonts\font\BNazanin.ttf
+wwwroot\fonts\font\Consolas.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-Black.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-Bold.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-DemiBold.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-ExtraBlack.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-ExtraBold.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-Heavy.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-Light.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-Medium.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-Regular.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-Thin.ttf
+wwwroot\fonts\font\Iran Sans X Pro\IRANSansXFaNum-UltraLight.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-Black.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-Bold.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-DemiBold.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-ExtraBlack.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-ExtraBold.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-Heavy.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-Light.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-Medium.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-Regular.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-Thin.ttf
+wwwroot\fonts\font\Iran Yekan X Pro\IRANYekanXFaNum-UltraLight.ttf
+wwwroot\fonts\font\IranNastaliq.ttf
+wwwroot\fonts\font\IRANSans(FaNum)_Medium.eot
+wwwroot\fonts\font\IRANSansWeb(FaNum)_Medium.ttf
+wwwroot\fonts\font\IRANSansWeb(FaNum)_Medium.woff2
+wwwroot\fonts\font\RokhFaNum-Bold.ttf
+wwwroot\fonts\font\RokhFaNum-SemiBold.ttf
+wwwroot\fonts\font\RokhFaNum-UltraBold.ttf
+wwwroot\fonts\font\times_0.ttf
+wwwroot\fonts\font\Yekan.eot
+wwwroot\fonts\font\Yekan.ttf
+wwwroot\fonts\font\Yekan.woff
+wwwroot\fonts\font\yekannumbers-regular.eot
+wwwroot\fonts\font\yekannumbers-regular.ttf
+wwwroot\fonts\font\yekannumbers-regular.woff
+wwwroot\fonts\IranNastaliq.ttf
+wwwroot\icon\Backup.png
+wwwroot\icon\catd.png
+wwwroot\icon\Climate Change.png
+wwwroot\icon\Countactus\contact us.png
+wwwroot\icon\Countactus\Email.png
+wwwroot\icon\Countactus\Location.png
+wwwroot\icon\Countactus\Phone Number.png
+wwwroot\icon\Countactus\Phone.png
+wwwroot\icon\Countactus\Profile.png
+wwwroot\icon\Countactus\Tag.png
+wwwroot\icon\Countactus\Yellow Email.png
+wwwroot\icon\Countactus\Yellow Profile.png
+wwwroot\icon\FAQ.png
+wwwroot\icon\GIS.png
+wwwroot\icon\Instagram.png
+wwwroot\icon\login\Back15.jpg
+wwwroot\icon\login\backlogin.jpg
+wwwroot\icon\login\finger.png
+wwwroot\icon\login\Google.png
+wwwroot\icon\login\Icon.png
+wwwroot\icon\login\Lock.png
+wwwroot\icon\login\Logo.png
+wwwroot\icon\login\Profile.png
+wwwroot\icon\login\Refresh.png
+wwwroot\icon\login\Sumbit.png
+wwwroot\icon\Machine Learning.png
+wwwroot\icon\Picture.png
+wwwroot\icon\profile.png
+wwwroot\icon\Programming.png
+wwwroot\icon\Rating 2.png
+wwwroot\icon\Rating.png
+wwwroot\icon\Science.png
+wwwroot\icon\Search icon.png
+wwwroot\icon\Show More.png
+wwwroot\icon\Species.png
+wwwroot\icon\Statics.png
+wwwroot\icon\Telegram.png
+wwwroot\icon\Thumbs.db
+wwwroot\icon\View.png
+wwwroot\icon\Whatsapp.png
+wwwroot\Img\automation.png
+wwwroot\Img\baner\083faa209a97427283c95be3e0573bcd.gif
+wwwroot\Img\baner\0c5a44181eaa454bb2856b09e502f280.gif
+wwwroot\Img\baner\22ba31195f1549648e32c123f059104b.gif
+wwwroot\Img\baner\2c5ad89c68454d27be68e624d8e846bf.webp
+wwwroot\Img\baner\42c09b197ca34d2792f3e2e298eddd74.gif
+wwwroot\Img\baner\57209111e4e94919bdf20c9fe6da23f6.jpg
+wwwroot\Img\baner\669a0a7d11114606809449f9ac78f7c4.webp
+wwwroot\Img\baner\875972413ca048ca92e205331126ec65.jpg
+wwwroot\Img\baner\8991b8426d0c4c34b77fd46b79a12adf.jpg
+wwwroot\Img\baner\bb6601bfe1154001aafa98e6ebf53456.jpg
+wwwroot\Img\baner\bc23f0f9fdca4df38772f5e2be095388.jpg
+wwwroot\Img\baner\c6ac3d2955c44f6eb308411272dc5b6a.gif
+wwwroot\Img\course\landing.jpg
+wwwroot\Img\course\Org\09276490a2c940ccba24df924a1adfce.jpg
+wwwroot\Img\course\Org\0fb8ce9371af427fad1474a012311cbc.png
+wwwroot\Img\course\Org\2291186395454779a4ac08243b66b761.jpg
+wwwroot\Img\course\Org\4a20bac0739540889a009c665579c775.jpg
+wwwroot\Img\course\Org\935fb232bec0443d81c1682b3a87a148.jpg
+wwwroot\Img\course\Org\9fdfb2a9a7a542efb0b6d887a41ec3e8.jpg
+wwwroot\Img\course\Org\adeb7c2fc8d9454398707847a64cd9a5.jpg
+wwwroot\Img\course\Org\c357c4043c774de1ae743612a40d38fe.jpg
+wwwroot\Img\course\Org\DefultImage.jpg
+wwwroot\Img\course\Org\e8412d99e18a4812a62c1a7dc3215b64.jpg
+wwwroot\Img\course\Org\ee195c02ab6f41868aea8f5b74a77ce7.jpg
+wwwroot\Img\course\Org\f6a6e6de82f6440689187b7ab23dc779.jpg
+wwwroot\Img\course\pyton.jpg
+wwwroot\Img\course\thum\09276490a2c940ccba24df924a1adfce.jpg
+wwwroot\Img\course\thum\0fb8ce9371af427fad1474a012311cbc.png
+wwwroot\Img\course\thum\2291186395454779a4ac08243b66b761.jpg
+wwwroot\Img\course\thum\4a20bac0739540889a009c665579c775.jpg
+wwwroot\Img\course\thum\935fb232bec0443d81c1682b3a87a148.jpg
+wwwroot\Img\course\thum\9fdfb2a9a7a542efb0b6d887a41ec3e8.jpg
+wwwroot\Img\course\thum\c357c4043c774de1ae743612a40d38fe.jpg
+wwwroot\Img\course\thum\DefultImage.jpg
+wwwroot\Img\course\thum\e8412d99e18a4812a62c1a7dc3215b64.jpg
+wwwroot\Img\course\thum\ee195c02ab6f41868aea8f5b74a77ce7.jpg
+wwwroot\Img\course\thum\f6a6e6de82f6440689187b7ab23dc779.jpg
+wwwroot\Img\default.jpg
+wwwroot\Img\FileDownload\Org\780e10a652f14f54861bc84d3de80369.webp
+wwwroot\Img\FileDownload\Org\f0de71329246443bb720aca3dc719f47.jpg
+wwwroot\Img\FileDownload\Org\fb8e1d0e8677425fa55b642a55fa8a50.webp
+wwwroot\Img\FileDownload\thum\f0de71329246443bb720aca3dc719f47.jpg
+wwwroot\Img\Gallery\Org\0efea28243fb4e85bb2766f762c94fcc.jpg
+wwwroot\Img\Gallery\thum\0efea28243fb4e85bb2766f762c94fcc.jpg
+wwwroot\Img\imgmenu\1.jpg
+wwwroot\Img\imgmenu\2.png
+wwwroot\Img\imgmenu\3.jpeg
+wwwroot\Img\imgmenu\4.JPG
+wwwroot\Img\imgmenu\5.jpg
+wwwroot\Img\imgmenu\6.png
+wwwroot\Img\imgmenu\7.jpeg
+wwwroot\Img\imgmenu\8.JPG
+wwwroot\Img\Logo.png
+wwwroot\Img\More\32653f1257824273b3aba203aafff7f5.jpg
+wwwroot\Img\More\704fbae197e247608e64ea68e7785699.jpg
+wwwroot\Img\More\a818c06de7cacaecde49602dd615ed76f222fbda.jpg
+wwwroot\Img\More\animal.jpg
+wwwroot\Img\More\article-pattern.png
+wwwroot\Img\More\autumn.jpg
+wwwroot\Img\More\back1.jpg
+wwwroot\Img\More\Backgroundlogin.jpg
+wwwroot\Img\More\backinfo1.jpeg
+wwwroot\Img\More\baghi.jpg
+wwwroot\Img\More\basket.svg
+wwwroot\Img\More\bird.jpg
+wwwroot\Img\More\d2b3881b62234a4687baeb819d65fbd1.w_824,h_682,r_k.png
+wwwroot\Img\More\daro.jpg
+wwwroot\Img\More\dribbble_1.gif
+wwwroot\Img\More\enamad-logo.ac482e80.jpeg
+wwwroot\Img\More\favicon.ico
+wwwroot\Img\More\flag\Ar.png
+wwwroot\Img\More\flag\England.jpg
+wwwroot\Img\More\flag\iran.png
+wwwroot\Img\More\flag\rusian.jpg
+wwwroot\Img\More\flo.jpg
+wwwroot\Img\More\footerimg.png
+wwwroot\Img\More\gone.jpg
+wwwroot\Img\More\headerBackgroundPicture.webp
+wwwroot\Img\More\home-hero.png
+wwwroot\Img\More\img2.JPG
+wwwroot\Img\More\index.html
+wwwroot\Img\More\Loader.png
+wwwroot\Img\More\Loader1.png
+wwwroot\Img\More\Loader2.png
+wwwroot\Img\More\logo2.png
+wwwroot\Img\More\logo-footer.png
+wwwroot\Img\More\mgtri.png
+wwwroot\Img\More\mohajem.jpg
+wwwroot\Img\More\MSClogo.png
+wwwroot\Img\More\pdflogo.png
+wwwroot\Img\More\Pr.News.001221.1.jpg
+wwwroot\Img\More\samar.jpg
+wwwroot\Img\More\slidehome.webp
+wwwroot\Img\News\Org\41be8e38a33a4d9fbeccdcbad878e112.JPG
+wwwroot\Img\News\Org\49cb1fd56912484598915e616ca9a119.JPG
+wwwroot\Img\News\Org\67b944e7e05d4e37a35ad23f32e7dd16.jpg
+wwwroot\Img\News\Org\74f76e4d9a384a32bb5fce4b5c37d63c.jpg
+wwwroot\Img\News\Org\893d939ebd094672ab2fb0a763cf6d75.jpg
+wwwroot\Img\News\Org\8a981e2ca79b427591bb9d3b61e73a4f.jpeg
+wwwroot\Img\News\Org\950acdb7bdae4892b0f129d4c7585b14.jpg
+wwwroot\Img\News\Org\aaa98c28d17543ed9cb6d116eb399b73.JPG
+wwwroot\Img\News\Org\c73a52a449dd446a9049ea04f31f9cff.JPG
+wwwroot\Img\News\Org\dfc40a39978c4da781197f63e18c9e34.jpg
+wwwroot\Img\News\Org\e80d1457d65f44abac674039a04517b1.jpg
+wwwroot\Img\News\Org\f8e998fd7f9a4041a5da3f0b7b47e471.jpg
+wwwroot\Img\News\thum\41be8e38a33a4d9fbeccdcbad878e112.JPG
+wwwroot\Img\News\thum\49cb1fd56912484598915e616ca9a119.JPG
+wwwroot\Img\News\thum\67b944e7e05d4e37a35ad23f32e7dd16.jpg
+wwwroot\Img\News\thum\74f76e4d9a384a32bb5fce4b5c37d63c.jpg
+wwwroot\Img\News\thum\893d939ebd094672ab2fb0a763cf6d75.jpg
+wwwroot\Img\News\thum\8a981e2ca79b427591bb9d3b61e73a4f.jpeg
+wwwroot\Img\News\thum\950acdb7bdae4892b0f129d4c7585b14.jpg
+wwwroot\Img\News\thum\aaa98c28d17543ed9cb6d116eb399b73.JPG
+wwwroot\Img\News\thum\c73a52a449dd446a9049ea04f31f9cff.JPG
+wwwroot\Img\News\thum\dfc40a39978c4da781197f63e18c9e34.jpg
+wwwroot\Img\News\thum\e80d1457d65f44abac674039a04517b1.jpg
+wwwroot\Img\News\thum\f8e998fd7f9a4041a5da3f0b7b47e471.jpg
+wwwroot\Img\Picture 2.png
+wwwroot\Img\Sample image.jpg
+wwwroot\Img\Slider.jpg
+wwwroot\Img\Slider\Org\c5b119304492459c929243db84f1ab42.jpg
+wwwroot\Img\Slider\Org\e16e4d1d5b694d81960939dff338fb13.jpg
+wwwroot\Img\Slider\Org\ff0136c4798046edb91ac9d14a963e9a.jpg
+wwwroot\Img\Slider\thum\c5b119304492459c929243db84f1ab42.jpg
+wwwroot\Img\Slider\thum\e16e4d1d5b694d81960939dff338fb13.jpg
+wwwroot\Img\Slider\thum\ff0136c4798046edb91ac9d14a963e9a.jpg
+wwwroot\Img\tree.jpg
+wwwroot\Img\update.png
+wwwroot\Img\Userprofile\404374a514e342a0ab2a071bf5cb6484.jpg
+wwwroot\Img\Userprofile\7496847bbf4248e9a0673bb831932e86.jpg
+wwwroot\Img\Userprofile\894ef906bf3149c2a52422525f0c1410.jpg
+wwwroot\Img\Userprofile\bca2a778c04c4b7aba8e1f0ed861453a.jpg
+wwwroot\Img\Userprofile\DefultAvatar.jpg
+wwwroot\Img\Userprofile\f7e8ca46bfba46b0af84e29fdafba17d.jpg
+wwwroot\js\_ValidationScriptsPartial.js
+wwwroot\js\apexcharts.custom.js
+wwwroot\js\apexcharts.min.js
+wwwroot\js\apps.js
+wwwroot\js\bootstrap.min.js
+wwwroot\js\Ceditor\CKpanel.js
+wwwroot\js\Ceditor\CKUser.js
+wwwroot\js\chapcha\jquery.unobtrusive-ajax.js
+wwwroot\js\Chart.min.js
+wwwroot\js\config.js
+wwwroot\js\course\script.js
+wwwroot\js\d3.min.js
+wwwroot\js\datamaps.all.min.js
+wwwroot\js\datamaps.custom.js
+wwwroot\js\datamaps-zoomto.js
+wwwroot\js\dataTables.bootstrap4.min.js
+wwwroot\js\datepiker\apppiker.js
+wwwroot\js\datepiker\jalalidatepicker.min.js
+wwwroot\js\datepiker\jquery-1.10.2.min.js
+wwwroot\js\datepiker\kendo.all.min.js
+wwwroot\js\datepiker\PersianDatePicker.js
+wwwroot\js\datepiker\PersianDatePicker.min.js
+wwwroot\js\datepiker\script.js
+wwwroot\js\daterangepicker.js
+wwwroot\js\dropzone.min.js
+wwwroot\js\fullcalendar.custom.js
+wwwroot\js\fullcalendar.js
+wwwroot\js\gauge.min.js
+wwwroot\js\Home\crousel.js
+wwwroot\js\Home\home.js
+wwwroot\js\Home\jquery.unobtrusive-ajax.js
+wwwroot\js\Home\jquery.unobtrusive-ajax.min.js
+wwwroot\js\Home\jssite.js
+wwwroot\js\Home\NumberpagePanel.js
+wwwroot\js\jquery.dataTables.min.js
+wwwroot\js\jquery.mask.min.js
+wwwroot\js\jquery.min.js
+wwwroot\js\jquery.sparkline.min.js
+wwwroot\js\jquery.steps.min.js
+wwwroot\js\jquery.stickOnScroll.js
+wwwroot\js\jquery.timepicker.js
+wwwroot\js\jquery.validate.js
+wwwroot\js\jquery.validate.min.js
+wwwroot\js\jquery.validate.unobtrusive.js
+wwwroot\js\jquery.validate.unobtrusive.min.js
+wwwroot\js\jquery-1.9.1.min.js
+wwwroot\js\jquery-2.1.4.intellisense.js
+wwwroot\js\jquery-2.1.4.js
+wwwroot\js\jquery-2.1.4.min.js
+wwwroot\js\jquery-2.1.4.min.map
+wwwroot\js\moment.min.js
+wwwroot\js\panel.js
+wwwroot\js\perfect-scrollbar.min.js
+wwwroot\js\popper.min.js
+wwwroot\js\quill.min.js
+wwwroot\js\scripts.js
+wwwroot\js\select2.min.js
+wwwroot\js\signalr\Agentchat.js
+wwwroot\js\signalr\Chat.js
+wwwroot\js\signalr\dist\browser\signalr.js
+wwwroot\js\signalr\dist\browser\signalr.min.js
+wwwroot\js\simplebar.min.js
+wwwroot\js\site.js
+wwwroot\js\tinycolor-min.js
+wwwroot\js\topojson.min.js
+wwwroot\js\uppy.min.js
+wwwroot\lib\bootstrap\dist\css\bootstrap.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-reboot.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.min.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.css.map
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css
+wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.rtl.min.css.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.esm.min.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
+wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
+wwwroot\lib\bootstrap\LICENSE
+wwwroot\lib\jquery\dist\jquery.js
+wwwroot\lib\jquery\dist\jquery.min.js
+wwwroot\lib\jquery\dist\jquery.min.map
+wwwroot\lib\jquery\LICENSE.txt
+wwwroot\lib\jquery-validation\dist\additional-methods.js
+wwwroot\lib\jquery-validation\dist\additional-methods.min.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.js
+wwwroot\lib\jquery-validation\dist\jquery.validate.min.js
+wwwroot\lib\jquery-validation\LICENSE.md
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.js
+wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
+wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
+wwwroot\robots.txt
+wwwroot\sitemap.xml
+wwwroot\Status-face\document.docx
+wwwroot\Status-face\Group\085de513739145f5af23b003971e5e8c.docx
+wwwroot\Status-face\Group\1d968d498c9948a8ab8bc818c17f2039.docx
+wwwroot\Status-face\Group\40110ae5a1c742c9a27421fb47e513d6.docx
+wwwroot\Status-face\Group\95306b487fc34e4ca7aa1efeb80e165c.docx
+wwwroot\Status-face\Group\b6c25398e00640a7a20269734b0694b2.docx
+wwwroot\Status-face\Group\document.docx
+wwwroot\Status-face\Group\Pdf\085de513739145f5af23b003971e5e8c.pdf
+wwwroot\Status-face\Group\Pdf\1d968d498c9948a8ab8bc818c17f2039.pdf
+wwwroot\Status-face\Group\Pdf\40110ae5a1c742c9a27421fb47e513d6.pdf
+wwwroot\Status-face\Group\Pdf\95306b487fc34e4ca7aa1efeb80e165c.pdf
+wwwroot\Status-face\Group\Pdf\b6c25398e00640a7a20269734b0694b2.pdf
+wwwroot\Status-face\pricelist\Pricelist.xlsx
+wwwroot\video\Course\f.dll
+wwwroot\video\Course\re.dll
+wwwroot\video\Course\re.jpg
+wwwroot\video\Course\اتقال قالب به پروژه.mp4
+wwwroot\video\Course\اتقال قالب به پروژه.rar
+wwwroot\video\CourseDemo\Asp.Net Core پیشرفته.mp4
+wwwroot\video\CourseDemo\AspNet Core پیشرفته.rar
+wwwroot\video\CourseDemo\برنامه نویسی سی شارپ پیشرفته.mp4
+wwwroot\video\FileCode\codere.dll
+wwwroot\video\FileCode\codere.jpg
+wwwroot\video\FileCode\codere.png
